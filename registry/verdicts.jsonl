@@ -9,3 +9,4 @@
 {"ts": "2026-11-10T13:39:43Z", "mission": "m4-momentum-ml", "name": "ts_mom-w2-crypto12-1d", "config_hash": "8a79d28b4be2eb41", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
 {"ts": "2026-11-10T13:39:43Z", "mission": "m4-momentum-ml", "name": "xs_mom-w3k3-crypto12-1d", "config_hash": "85cb2ce514086b11", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
 {"ts": "2026-11-10T13:42:00Z", "mission": "m4-momentum-ml", "name": "panel_ml-h2-crypto12-1d", "config_hash": "905fd31f256d9ccc", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T15:09:53Z", "mission": "g1-xauusd", "name": "E1-break-basket", "config_hash": "412b49744bae62e9", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.1.1"}
