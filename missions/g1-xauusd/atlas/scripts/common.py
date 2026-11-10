@@ -267,10 +267,11 @@ def _fmt(v, colname: str = "") -> str:
 
 def to_md(df: pd.DataFrame) -> str:
     cols = list(df.columns)
-    lines = ["| " + " | ".join(str(c) for c in cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
+    esc = lambda x: str(x).replace("|", "\\|")  # noqa: E731
+    lines = ["| " + " | ".join(esc(c) for c in cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
     cols_data = {c: df[c].tolist() for c in cols}
     for i in range(len(df)):
-        lines.append("| " + " | ".join(_fmt(cols_data[c][i], str(c)) for c in cols) + " |")
+        lines.append("| " + " | ".join(esc(_fmt(cols_data[c][i], str(c))) for c in cols) + " |")
     return "\n".join(lines)
 
 

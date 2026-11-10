@@ -2,7 +2,7 @@
 
 A vendor clock off by an hour in part of the year would flatten the 09:30/09:15 ratio (about 2-3 when aligned) in that part.
 
-| sample | bars | |r|_08:30 | |r|_09:15 | |r|_09:30 | |r|_09:45 | |r|_10:30 | ratio_0930_over_0915 | ratio_0830_over_0815 |
+| sample | bars | \|r\|_08:30 | \|r\|_09:15 | \|r\|_09:30 | \|r\|_09:45 | \|r\|_10:30 | ratio_0930_over_0915 | ratio_0830_over_0815 |
 |---|---|---|---|---|---|---|---|---|
 | 2015 | 23,442 | 9.36 | 6.00 | 19.1 | 11.8 | 12.4 | 3.19 | 1.93 |
 | 2016 | 23,422 | 6.96 | 5.17 | 14.3 | 11.2 | 10.2 | 2.77 | 1.44 |

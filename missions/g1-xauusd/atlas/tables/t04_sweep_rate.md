@@ -2,7 +2,7 @@
 
 Cells tested (largest |t| expected by chance alone, independent cells): K=10: E[max|t|]=1.88, 95th pct 2.80; K=30: E[max|t|]=2.32, 95th pct 3.14.
 
-| family | n_events | P(sweep | first touch) real | P(sweep) matched baseline | diff | t | share_dir_up | diff_2015-17 | t_2015-17 | diff_2018-19 | t_2018-19 | diff_2020-21 | t_2020-21 |
+| family | n_events | P(sweep \| first touch) real | P(sweep) matched baseline | diff | t | share_dir_up | diff_2015-17 | t_2015-17 | diff_2018-19 | t_2018-19 | diff_2020-21 | t_2020-21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | PDH | 748 | 0.417 | 0.507 | -0.090 | -5.11 | 0.992 | -0.123 | -4.56 | -0.088 | -2.66 | -0.046 | -1.42 |
 | PDL | 761 | 0.451 | 0.528 | -0.077 | -4.39 | 0.004 | -0.109 | -4.11 | -0.050 | -1.51 | -0.055 | -1.65 |

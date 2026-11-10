@@ -2,7 +2,7 @@
 
 The last row simulates a driftless Gaussian random walk (276 steps a day, constant volatility) to show what these classes would give by chance.
 
-| period | days | P(trend) | P(mixed) | P(range) | P(trend) alt 0.6/0.2 | P(mixed) alt 0.6/0.2 | P(range) alt 0.6/0.2 | mean_efficiency | mean_range_over_ATR14 | P(trend day closes up | trend) |
+| period | days | P(trend) | P(mixed) | P(range) | P(trend) alt 0.6/0.2 | P(mixed) alt 0.6/0.2 | P(range) alt 0.6/0.2 | mean_efficiency | mean_range_over_ATR14 | P(trend day closes up \| trend) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | all | 1,738 | 0.424 | 0.314 | 0.262 | 0.300 | 0.495 | 0.204 | 0.442 | 1.03 | 0.506 |
 | 2015-17 | 738 | 0.427 | 0.335 | 0.238 | 0.308 | 0.503 | 0.190 | 0.449 | 1.01 | 0.473 |

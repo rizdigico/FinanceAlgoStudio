@@ -1,6 +1,6 @@
 **Lag-1 return autocorrelation by session at 1m, 5m, 1h**
 
-Cells tested (largest |t| expected by chance alone, independent cells): K=15: E[max|t|]=2.05, 95th pct 2.93; K=45: E[max|t|]=2.47, 95th pct 3.25.
+Cells tested (largest |t| expected by chance alone, independent cells): K=14: E[max|t|]=2.02, 95th pct 2.91; K=42: E[max|t|]=2.45, 95th pct 3.23.
 
 Consecutive bars inside the same session only.
 
@@ -16,7 +16,6 @@ Consecutive bars inside the same session only.
 | 5m | london | 105,018 | -0.038 | -4.20 | 45,019 | -0.026 | -2.85 | 30,024 | -0.036 | -4.05 | 29,975 | -0.049 | -2.73 |
 | 5m | overlap | 84,758 | -0.024 | -3.37 | 36,317 | -0.013 | -1.32 | 24,252 | -0.021 | -1.89 | 24,189 | -0.035 | -2.72 |
 | 5m | nypm | 103,988 | -0.044 | -5.04 | 44,558 | -0.029 | -2.83 | 29,727 | -0.032 | -2.26 | 29,703 | -0.062 | -3.63 |
-| 1h | roll | 0 | - | - | 0 | - | - | 0 | - | - | 0 | - | - |
 | 1h | asia | 10,947 | 0.020 | 0.621 | 4,686 | 0.079 | 1.16 | 3,130 | -0.027 | -0.927 | 3,131 | -0.024 | -0.714 |
 | 1h | london | 7,097 | 0.020 | 0.599 | 3,043 | -0.001 | -0.052 | 2,029 | -0.014 | -0.584 | 2,025 | 0.048 | 0.721 |
 | 1h | overlap | 5,408 | 0.024 | 1.04 | 2,319 | 6.6e-04 | 0.022 | 1,548 | 0.025 | 0.458 | 1,541 | 0.043 | 1.12 |

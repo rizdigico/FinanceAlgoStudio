@@ -4,7 +4,7 @@ Cells tested (largest |t| expected by chance alone, independent cells): K=8: E[m
 
 Features: Asian range and overnight range (log, ATR units), |Asian move|, Asian efficiency, prior-day efficiency and range, volatility regime rank, opening gap, weekday dummies. AUC 0.5 = no skill. 95% interval from 400 day-resampling bootstraps (ignores serial dependence).
 
-| target | OOS sample | n_days | base rate | AUC | AUC_ci_lo | AUC_ci_hi | Brier skill vs base rate | P(event | top-20% forecast) | P(event | bottom-20% forecast) |
+| target | OOS sample | n_days | base rate | AUC | AUC_ci_lo | AUC_ci_hi | Brier skill vs base rate | P(event \| top-20% forecast) | P(event \| bottom-20% forecast) |
 |---|---|---|---|---|---|---|---|---|---|
 | trend day | 2017-21 (all OOS) | 1,250 | 0.436 | 0.539 | 0.506 | 0.572 | -0.003 | 0.504 | 0.412 |
 | trend day | 2017 | 250 | 0.492 | 0.615 | 0.543 | 0.680 | 0.041 | 0.720 | 0.460 |
