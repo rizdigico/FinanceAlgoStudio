@@ -193,6 +193,8 @@ def scan(
             row[f"sharpe_{m:g}x"] = round(st["sharpe"], 3)
             means[m] = float(ev.ret.mean()) if len(ev.ret) else 0.0
             if m == 1.0:
+                timing = ev.ret - ev.static_return()
+                row["sharpe_timing_1x"] = round(summary(timing, ev.daily.day)["sharpe"], 3)
                 ledger.log(mission=mission, strategy=strat.name, params=p, symbols=symbols,
                            freq=freq, data_hash=dh, daily=ev.daily, n_trades=ev.n_trades)  # fmt: skip
                 row.update(

@@ -405,7 +405,18 @@ def simulate(
                             sc2 = 0.0
                             r2 = REASON_TAKE
                         else:
-                            px2 = cur_stop - slip * sign
+                            # If the entry itself filled beyond the stop (a gap through both
+                            # the limit and the stop), the stop is already breached: the exit
+                            # is an immediate market order from the entry price, across the
+                            # spread. Exiting at the stop level would book a profit that never
+                            # existed.
+                            spr = ask_o[j] - bid_o[j]
+                            if sign > 0 and px <= cur_stop:
+                                px2 = px - spr - slip
+                            elif sign < 0 and px >= cur_stop:
+                                px2 = px + spr + slip
+                            else:
+                                px2 = cur_stop - slip * sign
                             sc2 = slip * qf * q2a[j]
                             r2 = REASON_STOP
                         comm2 = (comm_unit * qf + comm_bps * 1e-4 * px2 * qf) * q2a[j]

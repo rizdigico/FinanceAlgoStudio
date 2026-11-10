@@ -178,6 +178,8 @@ C.save_table(FV, "t03_forecast_next_day_vol", title="Out-of-sample forecast of n
              note="R2_oos = 1 - SSE(model)/SSE(expanding mean). Origins 2017-01 .. 2021-12 (training window grows from 2015; HAR coefficients refit every 21 days). "
              "t_DM = Diebold-Mariano style t of the squared-error difference vs the benchmark (Newey-West, 10 lags). Raw log forecasts of "
              "naive/EWMA/trailing means carry a level bias, which lowers their R2; HAR re-estimates the level.")
+pd.DataFrame({"tday": pd.DatetimeIndex(origin_date[eval_idx]), "pred_log_rv_next_day": fc["HAR"][eval_idx], "actual_log_rv_next_day": yt,
+              "next_day_tday": pd.DatetimeIndex(origin_date[eval_idx + 1])}).to_csv(C.TABLES / "har_oos_forecast.csv", index=False)
 # R2 in variance levels for HAR vs naive
 lev = np.exp(fc["HAR"][eval_idx]) * np.mean(np.exp(yt - fc["HAR"][eval_idx]))
 act = np.exp(yt)

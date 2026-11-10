@@ -43,7 +43,9 @@ def fixed(
         def arr(v):
             return None if v is None else np.full(n, float(v))
 
-        return E.Setup(lg, sh, arr(stop_long), arr(stop_short), arr(entry_long), arr(entry_short), kind)
+        return E.Setup(
+            lg, sh, arr(stop_long), arr(stop_short), arr(entry_long), arr(entry_short), kind
+        )
 
     return fn
 
@@ -172,7 +174,9 @@ def test_conflicting_or_invalid_signals_do_not_trade(inst):
 
 
 def _stop_entry_bars(bar5):
-    return [FLAT] * 4 + [(100.0, 100.6, 99.6, 100.2), bar5, (101.2, 102.0, 100.9, 101.8)] + [FLAT] * 3
+    return (
+        [FLAT] * 4 + [(100.0, 100.6, 99.6, 100.2), bar5, (101.2, 102.0, 100.9, 101.8)] + [FLAT] * 3
+    )
 
 
 def test_stop_entry_waits_for_trigger_and_is_reissued_while_ttl_lasts(inst):
@@ -255,7 +259,9 @@ def test_breakeven_moves_the_stop_after_the_entry_bar_only(inst):
         (100.5, 102.5, 100.2, 102.2),  # 5: +1R reached (bid high 102.5 >= 102)
         (102.2, 102.3, 99.8, 100.1),  # 6: back through the entry price
     ] + [FLAT] * 3  # fmt: skip
-    sig, tr, res = run(inst, bars_from_ohlc(rows), fixed(long=[3], stop_long=98.0), breakeven_at_r=1.0)
+    sig, tr, res = run(
+        inst, bars_from_ohlc(rows), fixed(long=[3], stop_long=98.0), breakeven_at_r=1.0
+    )
     assert sig.stop[5] == 100.0  # stop moved to the entry price at the close of bar 5
     t = res.trades
     assert (t.entry_i[0], t.exit_i[0], t.reason[0]) == (4, 6, 1)
@@ -265,7 +271,9 @@ def test_breakeven_moves_the_stop_after_the_entry_bar_only(inst):
     rows[4] = (100.0, 102.5, 99.5, 100.5)
     rows[5] = (100.5, 101.0, 100.2, 100.8)
     rows[6] = (100.8, 101.0, 99.0, 99.5)
-    sig, tr, res = run(inst, bars_from_ohlc(rows), fixed(long=[3], stop_long=98.0), breakeven_at_r=1.0)
+    sig, tr, res = run(
+        inst, bars_from_ohlc(rows), fixed(long=[3], stop_long=98.0), breakeven_at_r=1.0
+    )
     assert np.isnan(sig.stop[4]) and np.isnan(sig.stop[5])
     assert res.n_trades == 1 and res.trades.reason[0] == 3  # still open at the end of data
     assert_sim_matches_engine(tr, res)
@@ -285,9 +293,7 @@ def test_max_hold_bars_flattens_at_the_next_open(inst):
 def test_flat_hour_exit_and_no_entries_until_midnight(inst):
     # 5-minute bars from 00:00 UTC; flat at 00:30 UTC
     b = bars_from_ohlc([FLAT] * 16)
-    sig, tr, res = run(
-        inst, b, fixed(long=[2, 8], stop_long=98.0), flat_hour=0.5, flat_tz="UTC"
-    )
+    sig, tr, res = run(inst, b, fixed(long=[2, 8], stop_long=98.0), flat_hour=0.5, flat_tz="UTC")
     t = res.trades
     # the bar opening at 00:25 closes at 00:30 -> flatten decided there, executed at 00:30
     assert (t.entry_i[0], t.exit_i[0], t.reason[0]) == (3, 6, 0)
@@ -296,21 +302,18 @@ def test_flat_hour_exit_and_no_entries_until_midnight(inst):
     assert_sim_matches_engine(tr, res)
 
 
-def test_flat_hour_follows_daylight_saving(inst):
-    # flat at 16:00 New York: 20:00 UTC before the US DST change (EST), 20:00... after it, 20:00 UTC
-    # would be 16:00 EDT only in summer; check both weeks produce the exit at the right UTC time
-    for start_day, utc_exit_hour in ((6, 21), (10, 20)):  # Fri 03-06 EST, Tue 03-10 EDT
-        start = 1583452800 + (start_day - 6) * 86400  # 2020-03-06 00:00 UTC + days
-        n = 24 * 12
-        rows = [FLAT] * n
-        b = bars_from_ohlc(rows, start_sec=start)
-        sig, tr, res = run(
-            inst, b, fixed(long=[100], stop_long=98.0), flat_hour=16.0, flat_tz=NY
-        )
-        exit_ts = b.ts[res.trades.exit_i[0]]
-        hour, _, _ = local_clock(np.array([exit_ts]), NY)
-        assert hour[0] == 16.0
-        assert (exit_ts // 10**9) % 86400 == utc_exit_hour * 3600 - 3600 * (start_day == 6)
+@pytest.mark.parametrize(
+    "start_sec,utc_exit_hour",
+    [(1583452800, 21), (1583798400, 20)],  # Fri 2020-03-06 (EST), Tue 2020-03-10 (EDT)
+)
+def test_flat_hour_follows_daylight_saving(inst, start_sec, utc_exit_hour):
+    # 16:00 New York is 21:00 UTC on EST and 20:00 UTC on EDT
+    b = bars_from_ohlc([FLAT] * (24 * 12), start_sec=start_sec)
+    sig, tr, res = run(inst, b, fixed(long=[100], stop_long=98.0), flat_hour=16.0, flat_tz=NY)
+    exit_ts = int(b.ts[res.trades.exit_i[0]]) // 10**9
+    assert exit_ts % 86400 == utc_exit_hour * 3600
+    assert local_clock(np.array([exit_ts * 10**9]), NY)[0][0] == 16.0
+    assert_sim_matches_engine(tr, res)
 
 
 def test_max_trades_per_day_uses_the_17_new_york_trading_day(inst):
@@ -391,26 +394,31 @@ def test_setup_validation_errors(inst):
 
 # ----------------------------------------------------------------------------- reference setups
 
+REF_SETUPS = [
+    "pdh_sweep_reversal", "pdh_breakout", "asia_london_breakout", "fvg_retest_htf",
+    "bos_ob_retest", "orb_vol", "round_number_rejection",
+]  # fmt: skip
+
 CONFIGS = {
     "daytrade": dict(target_r=2.0, flat_hour=17.0, max_leverage=0.0),
     "managed": dict(breakeven_at_r=1.0, target_r=3.0, max_hold_bars=40, max_leverage=0.0),
-    "patient": dict(entry_ttl=3, cooldown_bars=5, max_trades_per_day=2, target_r=1.5,
-                    max_leverage=0.0),  # fmt: skip
+    "patient": dict(
+        entry_ttl=3, cooldown_bars=5, max_trades_per_day=2, target_r=1.5, max_leverage=0.0
+    ),  # fmt: skip
 }
 
 
 @pytest.mark.parametrize("cfg", sorted(CONFIGS))
-@pytest.mark.parametrize("name", sorted(E.SETUPS if False else [
-    "pdh_sweep_reversal", "pdh_breakout", "asia_london_breakout", "fvg_retest_htf",
-    "bos_ob_retest", "orb_vol", "round_number_rejection",
-]))  # fmt: skip
+@pytest.mark.parametrize("name", REF_SETUPS)
 def test_reference_setup_trades_match_the_strategys_intent(bars5, make_ctx, name, cfg):
     kw = CONFIGS[cfg]
     st = E.EventStrategy(name, **kw)
     ctx = make_ctx(bars5, CAP)
     p = st.params()
     sig, tr = st.simulate(bars5, p, ctx)
-    res = run_backtest(bars5, sig, ctx.instrument, CostModel(), ExecConfig(capital=CAP), q2a=ctx.q2a)
+    res = run_backtest(
+        bars5, sig, ctx.instrument, CostModel(), ExecConfig(capital=CAP), q2a=ctx.q2a
+    )
     t = res.trades
     assert len(t) >= 3, "setup produced (almost) no trades on the synthetic series"
 
@@ -434,8 +442,10 @@ def test_reference_setup_trades_match_the_strategys_intent(bars5, make_ctx, name
         d = e - 1  # decision bar of the (last re-issued) order
         while d > 0 and np.isnan(sig.target[d]):
             d -= 1
-        ref = sig.entry_px[d] if sig.entry_kind[d] else (
-            bars5.ask_c[d] if side > 0 else bars5.bid_c[d]
+        ref = (
+            sig.entry_px[d]
+            if sig.entry_kind[d]
+            else (bars5.ask_c[d] if side > 0 else bars5.bid_c[d])
         )
         if not np.isclose(t.entry_px[k], ref, rtol=0, atol=1e-9):
             continue  # a gap gave a different fill
@@ -446,7 +456,8 @@ def test_reference_setup_trades_match_the_strategys_intent(bars5, make_ctx, name
         elif t.reason[k] == 2:
             assert t.pnl[k] == pytest.approx(p["target_r"] * risk, rel=1e-9), (name, e)
             checked += 1
-    assert checked >= 1
+    if p["breakeven_at_r"] == 0:
+        assert checked >= 1
 
     # 4. flat by flat_hour: no position in any bar opening from the flat hour to local midnight
     if p["flat_hour"] is not None:

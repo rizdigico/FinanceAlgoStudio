@@ -204,3 +204,23 @@ def test_deterministic_and_skip_reduces_trades(inst):
     b = run_backtest(bars, s, inst, CostModel(), ExecConfig(skip_prob=0.2, seed=3))
     assert np.array_equal(a.equity, b.equity)
     assert 0.7 * full.n_trades < a.n_trades < 0.9 * full.n_trades
+
+
+def test_limit_entry_gapping_through_its_own_stop_cannot_profit(inst):
+    from rizalgo.core.types import BarData
+
+    # buy limit 100 with stop 99; the next bar gaps down and opens at 97 (ask 97.1, bid 96.9)
+    ts = (np.arange(4) * 60 * 10**9).astype(np.int64)
+    o = np.array([101.0, 97.0, 97.0, 97.0])
+    bars = BarData.from_mid("TEST", "1m", ts, o, o + 0.5, o - 0.5, o, spread=0.2)
+    s = sig(
+        [10, NAN, NAN, NAN],
+        entry_kind=np.array([2, 0, 0, 0], dtype=np.int8),
+        entry_px=[100.0, NAN, NAN, NAN],
+        stop=[99.0, NAN, NAN, NAN],
+    )
+    r = run_backtest(bars, s, inst, CostModel())
+    assert r.n_trades == 1
+    assert r.trades.entry_px == pytest.approx([97.1])  # filled at the better open
+    assert r.trades.exit_px == pytest.approx([96.9])  # and out at the bid, not at the stop level
+    assert r.trades.pnl[0] == pytest.approx(-0.2 * 10)

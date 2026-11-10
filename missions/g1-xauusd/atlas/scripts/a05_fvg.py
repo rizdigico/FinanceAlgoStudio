@@ -294,6 +294,8 @@ for tf, o in OUT.items():
             te = e.loc[e["tau_e"] > 0, "tau_e"]
             row["median_bars_to_enter_(entered)"] = te.median() if len(te) else np.nan
             row["median_minutes_to_enter"] = te.median() * (o["step"] / 6e10) if len(te) else np.nan
+            tfill = e.loc[e["tau_f"] > 0, "tau_f"]
+            row["median_minutes_to_fill"] = tfill.median() * (o["step"] / 6e10) if len(tfill) else np.nan
             rows.append(row)
 FL = pd.DataFrame(rows)
 FL.to_csv(C.TABLES / "t05_fvg_fill_long.csv", index=False)
@@ -306,7 +308,8 @@ for tf in CFG:
     row = {"tf": tf, "n_gaps": int(r["n_gaps"]), "W_bars": W, "P(enter within 1 bar)": r["P_enter_1"], "P(enter within W)": r[f"P_enter_{W}"],
            "B1 random times": r[f"P_enter_{W}_B1"], "B2 displacement matched": r[f"P_enter_{W}_B2"], "diff vs B2": r[f"diff_vs_B2_{W}"], "t vs B2": r[f"t_vs_B2_{W}"],
            "P(fill within W)": r[f"P_fill_{W}"], "fill B1": r[f"P_fill_{W}_B1"], "fill B2": r[f"P_fill_{W}_B2"], "fill diff vs B2": r[f"fdiff_vs_B2_{W}"],
-           "fill t vs B2": r[f"ft_vs_B2_{W}"], "median minutes to enter": r["median_minutes_to_enter"]}
+           "fill t vs B2": r[f"ft_vs_B2_{W}"], "median minutes to enter": r["median_minutes_to_enter"],
+           "median minutes to fill": r["median_minutes_to_fill"]}
     for lab_ in C.PLABELS:
         rp = FL[(FL["tf"] == tf) & (FL["dir"] == "all") & (FL["period"] == lab_)]
         row[f"t_enter_vs_B2_{lab_}"] = rp[f"t_vs_B2_{W}"].iloc[0] if len(rp) else np.nan

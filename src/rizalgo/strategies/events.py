@@ -813,6 +813,8 @@ class EventStrategy(Strategy):
         name = params.get("setup", self.defaults["setup"])
         p = {**MGMT_DEFAULTS, **self._setup_defaults(name), **params, "setup": name}
         n = len(bars)
+        if n == 0:
+            return Signals(np.empty(0)), SimTrace(np.empty(0), np.empty(0, np.int8), np.empty(0))
         spec = SETUPS[name]
         su = spec.fn(bars, ctx, p)
         kind = _kind_code(su.entry_kind)
@@ -829,8 +831,8 @@ class EventStrategy(Strategy):
         for nm in ("long", "short"):
             if len(getattr(su, nm)) != n:
                 raise ValueError(f"setup array {nm} has wrong length")
-        if kind != ENTRY_MARKET and (su.entry_long is None or su.entry_short is None):
-            raise ValueError("stop/limit entries need entry_long and entry_short arrays")
+        if kind != ENTRY_MARKET and su.entry_long is None and su.entry_short is None:
+            raise ValueError("stop/limit entries need entry_long and/or entry_short arrays")
 
         bar_ns = bar_ns_of(bars)
         ts = bars.ts

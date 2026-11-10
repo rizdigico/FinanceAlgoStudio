@@ -58,7 +58,8 @@ def true_range(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndarr
     h, l, c = _f(high), _f(low), _f(close)
     pc = shift(c, 1)
     tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc)))
-    tr[0] = h[0] - l[0]
+    if len(tr):
+        tr[0] = h[0] - l[0]
     return tr
 
 
