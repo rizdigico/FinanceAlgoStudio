@@ -10,3 +10,14 @@ max_confirmations: 8
 # exposure. Gold rose strongly after 2022, which any AI proposing ideas "knows"; a long bias
 # must not be mistaken for skill.
 net_of_exposure: true
+
+# Pre-history: gold before the discovery period. Nothing in the programme loaded it, so a
+# frozen candidate can be replicated on it as an independent test (lab.confirm with
+# window="prehistory"), charged as a look against the same budget. Added 2026-11-10 after the
+# first two confirmation looks were positive but too short to be conclusive. The first six
+# months are warm-up for indicators and are not judged. Caveats: older market structure, and
+# real spreads in 2003-2008 were wider than the modelled estimate, so read the 2x-cost figure.
+prehistory:
+  start: "2003-01-01"
+  judge_from: "2003-07-01"
+  end: "2014-12-31"

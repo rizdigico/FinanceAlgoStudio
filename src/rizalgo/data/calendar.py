@@ -1,4 +1,4 @@
-"""Point-in-time US economic event calendar (scheduled releases, 2015-2026).
+"""Point-in-time US economic event calendar (scheduled releases, 2003-2026).
 
 The calendar lives in ``configs/calendar/us_events.csv``: one row per release with its exact
 UTC timestamp, the New York wall-clock time it was scheduled for, an event code, a tier and
@@ -12,9 +12,11 @@ known before the bar (true here by construction) and must not use the release *c
 Tiers: 1 = NFP, CPI, FOMC decisions; 2 = PPI, retail sales, GDP, PCE, ISM, FOMC minutes;
 3 = weekly jobless claims, JOLTS, University of Michigan sentiment.
 
-Coverage is 2015-01-01 through 2026-12-31 (``COVERAGE_START_NS`` / ``COVERAGE_END_NS``, end exclusive). Timestamps
-outside that range have no calendar at all, so the window helpers warn instead of silently
-returning "no news".
+Coverage is read from the file (``coverage_ns``) and depends on ``tier_max``: tier 1 alone (NFP,
+CPI, FOMC decisions) runs from 2003-01-01, but tiers 2 and 3 are only in the file from 2015-01-01,
+so any ``tier_max`` of 2 or 3 is covered from 2015-01-01; all end 2026-12-31 (end exclusive).
+Timestamps outside the covered range have no calendar at all, so the window helpers warn instead
+of silently returning "no news".
 """
 
 from __future__ import annotations
@@ -30,8 +32,6 @@ from rizalgo.core import config as _cfg
 
 CSV_NAME = "us_events.csv"
 NS_PER_S = 10**9
-COVERAGE_START_NS = int(np.datetime64("2015-01-01T00:00:00", "ns").astype(np.int64))
-COVERAGE_END_NS = int(np.datetime64("2027-01-01T00:00:00", "ns").astype(np.int64))
 
 # How much to trust each ``source`` value (see docs/data/CALENDAR.md).
 #   official_actual   date and time read from the agency's own document for that very release
@@ -42,6 +42,9 @@ COVERAGE_END_NS = int(np.datetime64("2027-01-01T00:00:00", "ns").astype(np.int64
 SOURCE_STATUS: dict[str, str] = {
     "fed_fomc": "official_actual",
     "fed_fomc_schedule": "official_schedule",
+    "fed_fomc_minutes_time": "official_schedule",
+    "fed_fomc_std_time": "official_schedule",
+    "bls_fraser_pdf": "official_actual",
     "bea_release_page": "official_actual",
     "bea_schedule": "official_schedule",
     "dol_bls_pdf": "official_actual",
@@ -115,10 +118,34 @@ def _as_ns(ts_ns: np.ndarray) -> np.ndarray:
     return ts.astype(np.int64, copy=False)
 
 
-def _warn_outside_coverage(ts: np.ndarray) -> None:
-    if ts.size and (ts.min() < COVERAGE_START_NS or ts.max() >= COVERAGE_END_NS):
+def coverage_ns(tier_max: int = 1) -> tuple[int, int]:
+    """``(start, end)`` in int64 ns UTC of the span in which the file has events for every tier up to ``tier_max``.
+
+    Per tier, start is 1 January of the UTC year of its earliest row and end (exclusive) is 1 January
+    after the year of its latest row; the span is the intersection over tiers 1..``tier_max``. It
+    follows the file: tier 1 alone starts in 2003, but with tier 2 or 3 included it starts in 2015,
+    because tier-2 and tier-3 events are not in the file before that.
+    """
+    df = load_events(tier_max)
+    per_tier = df.group_by("tier").agg(
+        pl.col("ts_utc").min().alias("lo"), pl.col("ts_utc").max().alias("hi")
+    )
+    start_year = max(per_tier["lo"].dt.year().to_list())
+    end_year = min(per_tier["hi"].dt.year().to_list()) + 1
+    start = np.datetime64(f"{start_year:04d}-01-01T00:00:00", "ns").astype(np.int64)
+    end = np.datetime64(f"{end_year:04d}-01-01T00:00:00", "ns").astype(np.int64)
+    return int(start), int(end)
+
+
+def _warn_outside_coverage(ts: np.ndarray, tier_max: int) -> None:
+    if not ts.size:
+        return
+    start, end = coverage_ns(tier_max)
+    if ts.min() < start or ts.max() >= end:
+        lo = np.datetime64(start, "ns").astype("datetime64[D]")
+        hi = np.datetime64(end - 1, "ns").astype("datetime64[D]")
         warnings.warn(
-            "timestamps outside the event calendar coverage (2015-01-01..2026-12-31): "
+            f"timestamps outside the event calendar coverage for tier <= {tier_max} ({lo}..{hi}): "
             "no events are known there, so they are treated as 'no news'",
             stacklevel=3,
         )
@@ -153,14 +180,14 @@ def in_news_window(ts_ns: np.ndarray, before_s: int, after_s: int, tier_max: int
     this function tests the timestamp only.
     """
     ts = _as_ns(ts_ns)
-    _warn_outside_coverage(ts)
+    _warn_outside_coverage(ts, tier_max)
     return window_mask(ts, event_times_ns(tier_max), before_s, after_s)
 
 
 def next_event_in_s(ts_ns: np.ndarray, tier_max: int = 1) -> np.ndarray:
     """Seconds from each timestamp to the next event at or after it (NaN after the last one)."""
     ts = _as_ns(ts_ns)
-    _warn_outside_coverage(ts)
+    _warn_outside_coverage(ts, tier_max)
     ev = event_times_ns(tier_max)
     i = np.searchsorted(ev, ts, side="left")
     out = np.full(ts.shape, np.nan)
@@ -172,7 +199,7 @@ def next_event_in_s(ts_ns: np.ndarray, tier_max: int = 1) -> np.ndarray:
 def since_last_event_s(ts_ns: np.ndarray, tier_max: int = 1) -> np.ndarray:
     """Seconds since the most recent event at or before each timestamp (NaN before the first)."""
     ts = _as_ns(ts_ns)
-    _warn_outside_coverage(ts)
+    _warn_outside_coverage(ts, tier_max)
     ev = event_times_ns(tier_max)
     i = np.searchsorted(ev, ts, side="right") - 1
     out = np.full(ts.shape, np.nan)

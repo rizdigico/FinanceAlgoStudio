@@ -182,3 +182,52 @@ def test_crypto_funding_is_a_real_cash_flow_and_scan_maps_costs(lab_env):
     assert len(rows) == 2 and {"sharpe_0x", "sharpe_1x", "breakeven_cost_mult"} <= set(rows[0])
     assert all(r["sharpe_0x"] >= r["sharpe_1x"] for r in rows)
     assert "breakeven_cost_mult" in lab.scan_table(rows)
+
+
+def test_confirmation_and_prehistory_looks_are_separate_and_budgeted(lab_env):
+    import json
+
+    from rizalgo import lab
+
+    write_synthetic("EURUSD", "2012-01-01", "2023-12-31", seed=9, step_min=60)
+    lab.new_mission("m-hold", "holdout protocol test")
+    (lab_env / "missions" / "m-hold" / "mission.yaml").write_text(
+        'start: "2016-01-01"\ndiscovery_end: "2020-12-31"\nconfirm_start: "2021-01-01"\n'
+        "max_confirmations: 2\nnet_of_exposure: true\n"
+        'prehistory:\n  start: "2012-01-01"\n  judge_from: "2012-07-01"\n  end: "2015-12-31"\n'
+    )
+    # exploration is confined to discovery data
+    ev, _ = lab.trial("m-hold", "trend_ema", None, ["EURUSD"], "1h")
+    assert str(ev.daily.day.astype("datetime64[D]").max()) <= "2020-12-31"
+    with pytest.raises(lab.MissionError):
+        lab.trial("m-hold", "trend_ema", None, ["EURUSD"], "1h", provider=lab.StoreProvider())
+
+    r1 = lab.confirm("m-hold", "trend_ema", None, ["EURUSD"], "1h", name="c1")
+    r2 = lab.confirm(
+        "m-hold", "trend_ema", None, ["EURUSD"], "1h", name="c1-pre", window="prehistory"
+    )
+    assert r1.stats["holdout"] and r2.stats["holdout"]
+    days2 = r2.daily.day.astype("datetime64[D]")
+    # trading days roll at 22:00 UTC, so the first one is labelled the evening before
+    assert str(days2.max()) <= "2015-12-31" and str(days2.min()) >= "2011-12-31"
+    rows = [
+        json.loads(x)
+        for x in (lab_env / "registry" / "confirmations.jsonl").read_text().splitlines()
+    ]
+    assert [r["window"] for r in rows] == ["confirmation", "prehistory"]
+    # asking again spends nothing; a third distinct look exceeds the budget of 2
+    lab.confirm("m-hold", "trend_ema", None, ["EURUSD"], "1h", name="c1")
+    assert len((lab_env / "registry" / "confirmations.jsonl").read_text().splitlines()) == 2
+    with pytest.raises(lab.MissionError):
+        lab.confirm("m-hold", "trend_ema", {"fast": 10}, ["EURUSD"], "1h", name="c2")
+    with pytest.raises(lab.MissionError):
+        lab.confirm(
+            "m-hold",
+            "trend_ema",
+            None,
+            ["EURUSD"],
+            "1h",
+            name="x",
+            window="prehistory",
+            open_lockbox=True,
+        )

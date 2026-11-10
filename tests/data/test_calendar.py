@@ -71,9 +71,12 @@ def test_file_loads_sorted_unique(df):
 
 
 def test_coverage_window(df):
+    """Tier 1 starts in January 2003, tiers 2 and 3 in January 2015; everything ends in 2026."""
     lo, hi = df["ts_utc"].min(), df["ts_utc"].max()
-    assert dt.datetime(2015, 1, 1, tzinfo=UTC) <= lo < dt.datetime(2015, 2, 1, tzinfo=UTC)
+    assert dt.datetime(2003, 1, 1, tzinfo=UTC) <= lo < dt.datetime(2003, 2, 1, tzinfo=UTC)
     assert dt.datetime(2026, 12, 1, tzinfo=UTC) <= hi < dt.datetime(2027, 1, 1, tzinfo=UTC)
+    lo2 = df.filter(pl.col("tier") >= 2)["ts_utc"].min()
+    assert dt.datetime(2015, 1, 1, tzinfo=UTC) <= lo2 < dt.datetime(2015, 2, 1, tzinfo=UTC)
 
 
 def test_local_time_matches_utc_for_every_row(df):
@@ -113,10 +116,13 @@ def test_tier_assignment_by_event(df):
 
 
 def test_standard_release_times_in_new_york(df):
-    """Fixed wall-clock times, except documented exceptions."""
+    """Fixed wall-clock times, except documented exceptions (2015 onward; 2003-2014 FOMC times
+    changed over the years and are tested separately)."""
 
     def hhmm(ev):
-        sub = df.filter(pl.col("event") == ev)
+        sub = df.filter(
+            (pl.col("event") == ev) & (pl.col("ts_utc") >= dt.datetime(2015, 1, 1, tzinfo=UTC))
+        )
         return sub["local_time_ny"].str.slice(11, 5).value_counts().sort("count", descending=True)
 
     for ev in ("NFP", "CPI", "PPI", "RETAIL_SALES", "CLAIMS"):
@@ -160,8 +166,8 @@ EXCEPTIONS_12 = {2025: 11}
 @pytest.mark.parametrize("event", ["NFP", "CPI"])
 def test_nfp_cpi_counts_per_year(df, event):
     got = per_year(df, event)
-    assert sorted(got) == list(range(2015, 2027))
-    for y in range(2015, 2027):
+    assert sorted(got) == list(range(2003, 2027))
+    for y in range(2003, 2027):
         assert got[y] == EXCEPTIONS_12.get(y, 12), (event, y, got[y])
 
 
@@ -169,14 +175,17 @@ def test_fomc_decisions_per_year(df):
     """8 scheduled decisions a year; 2020 had 7 (the 17-18 March meeting was replaced by the
     unscheduled 15 March meeting) plus two emergency decisions (3 and 15 March)."""
     got = per_year(df, "FOMC")
-    for y in range(2015, 2027):
+    assert sorted(got) == list(range(2003, 2027))
+    for y in range(2003, 2027):
         assert got[y] == (7 if y == 2020 else 8), (y, got[y])
     unsched = per_year(df, "FOMC_UNSCHED")
-    assert unsched == {2020: 2}
+    assert unsched == {2008: 2, 2020: 2}
 
 
 def test_fomc_press_conference_flag(df):
-    f = df.filter(pl.col("event") == "FOMC")
+    f = df.filter(
+        (pl.col("event") == "FOMC") & (pl.col("ts_utc") >= dt.datetime(2015, 1, 1, tzinfo=UTC))
+    )
     year = f["ts_utc"].dt.year()
     # 2015-2018: press conference only at SEP meetings (Mar, Jun, Sep, Dec)
     old = f.filter(year <= 2018)
@@ -191,7 +200,13 @@ def test_fomc_press_conference_flag(df):
 def test_fomc_minutes_three_weeks_after_decision(df):
     """Minutes come out 3 weeks after the decision; holidays move a few by 1-2 days
     (2018-07-05, 2020-01-03 after the New Year holiday; 2024-11-26 before Thanksgiving)."""
-    dec = df.filter(pl.col("event") == "FOMC")["ts_utc"].dt.date().to_list()
+    dec = (
+        df.filter(
+            (pl.col("event") == "FOMC") & (pl.col("ts_utc") >= dt.datetime(2015, 1, 1, tzinfo=UTC))
+        )["ts_utc"]
+        .dt.date()
+        .to_list()
+    )  # minutes are only in the file from 2015 (tier 2)
     minutes = df.filter(pl.col("event") == "FOMC_MINUTES")["ts_utc"].dt.date().to_list()
     for d in dec:
         expected = d + dt.timedelta(days=21)
@@ -518,6 +533,242 @@ def test_nan_outside_the_calendar_and_warning():
     with pytest.warns(UserWarning):
         assert np.isnan(cal.since_last_event_s(before, 1)[0])
     with pytest.warns(UserWarning):
-        assert not cal.in_news_window(np.array([ts_ns("2010-01-04T13:30")]), 60, 60)[0]
+        assert not cal.in_news_window(np.array([ts_ns("2002-06-03T13:30")]), 60, 60)[0]
     with pytest.raises(ValueError):
         cal.load_events(0)
+
+
+# ----------------------------------------------------------------------------- 2003-2014 tier 1
+
+Y0314 = range(2003, 2015)
+EARLY = (pl.col("ts_utc") >= dt.datetime(2003, 1, 1, tzinfo=UTC)) & (
+    pl.col("ts_utc") < dt.datetime(2015, 1, 1, tzinfo=UTC)
+)
+
+# FOMC statements with a press conference, 2011-04 to 2014-12 (Fed press-conference pages)
+FOMC_PRESS_CONF_2011_2014 = [
+    "2011-04-27",
+    "2011-06-22",
+    "2011-11-02",
+    "2012-01-25",
+    "2012-04-25",
+    "2012-06-20",
+    "2012-09-13",
+    "2012-12-12",
+    "2013-03-20",
+    "2013-06-19",
+    "2013-09-18",
+    "2013-12-18",
+    "2014-03-19",
+    "2014-06-18",
+    "2014-09-17",
+    "2014-12-17",
+]
+# statements released at 12:30 p.m. (press-conference meetings of 2011-04 .. 2012-12)
+FOMC_1230 = FOMC_PRESS_CONF_2011_2014[:8]
+
+
+def local_dates(df: pl.DataFrame, event: str) -> list[str]:
+    sub = df.filter((pl.col("event") == event) & EARLY)
+    return [s[:10] for s in sub["local_time_ny"].to_list()]
+
+
+def test_2003_2014_only_tier1_rows_before_2015(df):
+    """Tier 2 and 3 were not extended backwards."""
+    early = df.filter(EARLY)
+    assert set(early["event"].unique()) == {"NFP", "CPI", "FOMC", "FOMC_UNSCHED"}
+    assert early["tier"].unique().to_list() == [1]
+    assert early.height == 144 + 144 + 96 + 2
+
+
+def test_2003_2014_counts_per_year(df):
+    for ev in ("NFP", "CPI"):
+        got = per_year(df, ev)
+        for y in Y0314:
+            assert got[y] == 12, (ev, y, got[y])  # 2013 stays 12: the shutdown only moved dates
+    fomc = per_year(df, "FOMC")
+    for y in Y0314:
+        assert fomc[y] == 8, (y, fomc[y])
+    unsched = df.filter((pl.col("event") == "FOMC_UNSCHED") & EARLY)
+    assert [s[:16] for s in unsched["local_time_ny"].to_list()] == [
+        "2008-01-22T08:30",
+        "2008-10-08T07:00",
+    ]
+
+
+def test_2003_2014_trust_classes(df):
+    early = df.filter(EARLY)
+    assert early.filter(pl.col("status").is_in(["rule", "unverified"])).is_empty()
+    for ev in ("NFP", "CPI"):
+        sub = early.filter(pl.col("event") == ev)
+        assert (sub["source"] == "bls_fraser_pdf").all()
+        assert (sub["status"] == "official_actual").all()
+    fomc = early.filter(pl.col("tier") == 1).filter(pl.col("event").str.starts_with("FOMC"))
+    by_src = dict(fomc.group_by("source").len().iter_rows())
+    assert by_src == {"fed_fomc": 13, "fed_fomc_minutes_time": 57, "fed_fomc_std_time": 28}
+    assert fomc.filter(pl.col("source") == "fed_fomc")["status"].unique().to_list() == [
+        "official_actual"
+    ]
+    for src in ("fed_fomc_minutes_time", "fed_fomc_std_time"):
+        assert fomc.filter(pl.col("source") == src)["status"].unique().to_list() == [
+            "official_schedule"
+        ]
+    # the 28 meetings before the minutes started to state a release time (2003-01 .. 2006-06)
+    std = fomc.filter(pl.col("source") == "fed_fomc_std_time")
+    assert std["ts_utc"].min() == dt.datetime(2003, 1, 29, 19, 15, tzinfo=UTC)
+    assert std["ts_utc"].max() == dt.datetime(2006, 6, 29, 18, 15, tzinfo=UTC)
+    # press-conference pages agree with the minutes except in the four 2012 statements below
+    disagree = fomc.filter(
+        (pl.col("source") == "fed_fomc_minutes_time") & pl.col("note").str.contains("disagrees")
+    )
+    assert [s[:10] for s in disagree["local_time_ny"].to_list()] == [
+        "2012-01-25",
+        "2012-04-25",
+        "2012-06-20",
+        "2012-09-13",
+    ]
+    # no tier-1 row before 2015 mentions a "rule" source
+    assert "rule" not in set(early["source"].unique())
+
+
+def test_nfp_cpi_2003_2014_are_0830_new_york(df):
+    for ev in ("NFP", "CPI"):
+        sub = df.filter((pl.col("event") == ev) & EARLY)
+        assert set(sub["local_time_ny"].str.slice(11, 5)) == {"08:30"}
+    # DST: 08:30 EST is 13:30Z, 08:30 EDT is 12:30Z
+    assert at(df, "NFP", "2003-01-10T13:30").height == 1  # first row, EST
+    assert at(df, "NFP", "2003-05-02T12:30").height == 1  # EDT
+    assert at(df, "NFP", "2008-12-05T13:30").height == 1  # November 2008 jobs report (-533k)
+    assert at(df, "NFP", "2009-01-09T13:30").height == 1
+    assert at(df, "NFP", "2014-12-05T13:30").height == 1  # last NFP before the 2015 rows
+    assert at(df, "CPI", "2003-01-16T13:30").height == 1
+    assert at(df, "CPI", "2008-10-16T12:30").height == 1
+    assert at(df, "CPI", "2014-12-17T13:30").height == 1  # last CPI before the 2015 rows
+
+
+def test_nfp_cpi_2003_2014_holiday_shifts(df):
+    """Releases that are not on the usual weekday (read in the BLS release PDFs)."""
+    # July 4 on a Friday: the jobs report came out on Thursday
+    for d in ("2003-07-03", "2008-07-03", "2009-07-02", "2014-07-03"):
+        assert at(df, "NFP", f"{d}T12:30").height == 1, d
+    assert at(df, "CPI", "2003-04-16T12:30").height == 1
+    # NFP is a Friday except four Thursdays (July 4 on a Friday) and the shutdown-delayed Tuesday
+    local = df.filter((pl.col("event") == "NFP") & EARLY)["ts_utc"].dt.convert_time_zone(
+        "America/New_York"
+    )
+    assert sorted(d.strftime("%Y-%m-%d") for d in local.filter(local.dt.weekday() != 5)) == [
+        "2003-07-03",
+        "2008-07-03",
+        "2009-07-02",
+        "2013-10-22",
+        "2014-07-03",
+    ]
+
+
+def test_shutdown_2013_shifted_releases(df):
+    """1-16 Oct 2013 federal shutdown: BLS moved the September and October reports."""
+    assert at(df, "NFP", "2013-10-22T12:30").height == 1  # September jobs report, planned 10-04
+    assert at(df, "NFP", "2013-11-08T13:30").height == 1  # October jobs report, planned 11-01
+    assert at(df, "CPI", "2013-10-30T12:30").height == 1  # September CPI, planned 10-16
+    assert at(df, "CPI", "2013-11-20T13:30").height == 1  # October CPI, planned 11-15
+    for ev, days in (("NFP", ("2013-10-04", "2013-11-01")), ("CPI", ("2013-10-16", "2013-11-15"))):
+        for d in days:
+            assert df.filter(
+                (pl.col("event") == ev) & (pl.col("ts_utc").dt.date() == dt.date.fromisoformat(d))
+            ).is_empty(), (ev, d)
+    notes = df.filter(
+        pl.col("event").is_in(["NFP", "CPI"])
+        & pl.col("ts_utc").dt.date().is_in([dt.date(2013, 10, 22), dt.date(2013, 10, 30)])
+    )["note"]
+    assert notes.str.contains("shutdown").all()
+
+
+def test_fomc_statement_time_history_2003_2014(df):
+    """2:15 p.m. standing time to 2013-01-30, 12:30 p.m. at the 2011-04 .. 2012-12 press-conference
+    meetings, 2:00 p.m. from 2013-03-20 (Bernanke at the March 2013 meeting: 'The statement will now
+    come out at 2:00 for every meeting')."""
+    sub = df.filter((pl.col("event") == "FOMC") & EARLY)
+    for loc in sub["local_time_ny"].to_list():
+        d, hhmm = loc[:10], loc[11:16]
+        if d in FOMC_1230:
+            want = "12:30"
+        elif d <= "2013-01-30":
+            want = "14:15"
+        else:
+            want = "14:00"
+        assert hhmm == want, (d, hhmm, want)
+    # the non-press-conference meetings between the 12:30 ones stayed at 2:15
+    for d in ("2011-08-09", "2011-09-21", "2011-12-13", "2012-03-13", "2012-08-01", "2012-10-24"):
+        assert any(s.startswith(f"{d}T14:15") for s in sub["local_time_ny"].to_list()), d
+    # DST in UTC: 2:15 p.m. EST is 19:15Z, EDT 18:15Z; 12:30 EDT is 16:30Z, EST 17:30Z
+    assert at(df, "FOMC", "2008-12-16T19:15").height == 1  # target range cut to 0-0.25%
+    assert at(df, "FOMC", "2008-10-29T18:15").height == 1
+    assert at(df, "FOMC", "2008-01-30T19:15").height == 1
+    assert at(df, "FOMC", "2011-04-27T16:30").height == 1  # first press conference
+    assert at(df, "FOMC", "2012-12-12T17:30").height == 1
+    assert at(df, "FOMC", "2013-03-20T18:00").height == 1
+    assert at(df, "FOMC", "2013-12-18T19:00").height == 1
+
+
+def test_fomc_decision_dates_2003_2014(df):
+    """Rate decisions (statement dates) on the Fed's historical FOMC pages."""
+    got = local_dates(df, "FOMC")
+    for y, want in {
+        2003: "01-29 03-18 05-06 06-25 08-12 09-16 10-28 12-09",
+        2007: "01-31 03-21 05-09 06-28 08-07 09-18 10-31 12-11",
+        2008: "01-30 03-18 04-30 06-25 08-05 09-16 10-29 12-16",
+        2013: "01-30 03-20 05-01 06-19 07-31 09-18 10-30 12-18",
+        2014: "01-29 03-19 04-30 06-18 07-30 09-17 10-29 12-17",
+    }.items():
+        assert [d for d in got if d.startswith(str(y))] == [f"{y}-{md}" for md in want.split()], y
+    # calls with no rate decision are not in the file: 2007-08-10, 2007-08-17 (liquidity and
+    # discount-rate statements), 2008-03-11 (TSLF), 2010-05-09 (swap lines)
+    for d in ("2007-08-10", "2007-08-17", "2008-03-11", "2010-05-09"):
+        assert d not in got and d not in local_dates(df, "FOMC_UNSCHED"), d
+
+
+def test_fomc_unscheduled_2008(df):
+    """22 Jan 2008 (75 bp cut, minutes: released at 8:30 a.m.) and 8 Oct 2008 (coordinated 50 bp
+    cut, statement page: 'For release at 7:00 a.m. EDT')."""
+    jan = at(df, "FOMC_UNSCHED", "2008-01-22T13:30")
+    assert jan.height == 1
+    assert jan["local_time_ny"][0] == "2008-01-22T08:30-05:00"
+    assert jan["source"][0] == "fed_fomc_minutes_time" and jan["status"][0] == "official_schedule"
+    octo = at(df, "FOMC_UNSCHED", "2008-10-08T11:00")
+    assert octo.height == 1
+    assert octo["local_time_ny"][0] == "2008-10-08T07:00-04:00"
+    assert octo["source"][0] == "fed_fomc" and octo["status"][0] == "official_actual"
+    assert not jan["press_conf"][0] and not octo["press_conf"][0]
+
+
+def test_fomc_press_conference_flag_2003_2014(df):
+    f = df.filter((pl.col("event") == "FOMC") & EARLY)
+    yes = [s[:10] for s, p in zip(f["local_time_ny"], f["press_conf"], strict=True) if p]
+    assert yes == FOMC_PRESS_CONF_2011_2014
+    assert not f.filter(pl.col("ts_utc") < dt.datetime(2011, 1, 1, tzinfo=UTC))["press_conf"].any()
+
+
+def test_coverage_follows_the_file_by_tier():
+    s1, e1 = cal.coverage_ns(1)
+    s2, e2 = cal.coverage_ns(2)
+    s3, e3 = cal.coverage_ns(3)
+    # tier-2 and tier-3 events are only in the file from 2015
+    assert s1 == ts_ns("2003-01-01T00:00") and s2 == s3 == ts_ns("2015-01-01T00:00")
+    assert e1 == e2 == e3 == ts_ns("2027-01-01T00:00")
+    import warnings
+
+    x = np.array([ts_ns("2010-01-04T13:30"), ts_ns("2010-06-02T12:30")])
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # 2010 is inside tier-1 coverage: no warning
+        cal.in_news_window(x, 60, 60, tier_max=1)
+        cal.next_event_in_s(x, tier_max=1)
+    # ... but not inside tier-2 coverage: tier 2 and 3 events are only in the file from 2015, so
+    # asking for them in 2010 must warn instead of silently reporting "no news"
+    with pytest.warns(UserWarning, match="tier <= 2"):
+        cal.in_news_window(x, 60, 60, tier_max=2)
+    with pytest.warns(UserWarning, match="tier <= 3"):
+        cal.since_last_event_s(x, tier_max=3)
+    # tier 1 in 2003-2014 is found by the helpers
+    nfp = ts_ns("2008-12-05T13:30")
+    assert cal.in_news_window(np.array([nfp]), 0, 0, 1)[0]
+    assert cal.next_event_in_s(np.array([nfp - 60 * NS]), 1)[0] == 60.0

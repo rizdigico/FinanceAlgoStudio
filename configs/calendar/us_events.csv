@@ -1,4 +1,390 @@
 ts_utc,local_time_ny,event,tier,source,note
+2003-01-10T13:30:00Z,2003-01-10T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2002; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-01-16T13:30:00Z,2003-01-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2002; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-01-29T19:15:00Z,2003-01-29T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-02-07T13:30:00Z,2003-02-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-02-21T13:30:00Z,2003-02-21T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-03-07T13:30:00Z,2003-03-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-03-18T19:15:00Z,2003-03-18T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-03-21T13:30:00Z,2003-03-21T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-04-04T13:30:00Z,2003-04-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-04-16T12:30:00Z,2003-04-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-05-02T12:30:00Z,2003-05-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-05-06T18:15:00Z,2003-05-06T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-05-16T12:30:00Z,2003-05-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-06-06T12:30:00Z,2003-06-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-06-17T12:30:00Z,2003-06-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-06-25T18:15:00Z,2003-06-25T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-07-03T12:30:00Z,2003-07-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-07-16T12:30:00Z,2003-07-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-08-01T12:30:00Z,2003-08-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-08-12T18:15:00Z,2003-08-12T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-08-15T12:30:00Z,2003-08-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-09-05T12:30:00Z,2003-09-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-09-16T12:30:00Z,2003-09-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-09-16T18:15:00Z,2003-09-16T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-10-03T12:30:00Z,2003-10-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-10-16T12:30:00Z,2003-10-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2003; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2003-10-28T19:15:00Z,2003-10-28T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-11-07T13:30:00Z,2003-11-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-11-18T13:30:00Z,2003-11-18T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-12-05T13:30:00Z,2003-12-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2003-12-09T19:15:00Z,2003-12-09T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2003-12-16T13:30:00Z,2003-12-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-01-09T13:30:00Z,2004-01-09T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-01-15T13:30:00Z,2004-01-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2003; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-01-28T19:15:00Z,2004-01-28T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-02-06T13:30:00Z,2004-02-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-02-20T13:30:00Z,2004-02-20T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-03-05T13:30:00Z,2004-03-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-03-16T19:15:00Z,2004-03-16T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-03-17T13:30:00Z,2004-03-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-04-02T13:30:00Z,2004-04-02T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-04-14T12:30:00Z,2004-04-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-05-04T18:15:00Z,2004-05-04T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-05-07T12:30:00Z,2004-05-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-05-14T12:30:00Z,2004-05-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-06-04T12:30:00Z,2004-06-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-06-15T12:30:00Z,2004-06-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-06-30T18:15:00Z,2004-06-30T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-07-02T12:30:00Z,2004-07-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-07-16T12:30:00Z,2004-07-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-08-06T12:30:00Z,2004-08-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-08-10T18:15:00Z,2004-08-10T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-08-17T12:30:00Z,2004-08-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-09-03T12:30:00Z,2004-09-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-09-16T12:30:00Z,2004-09-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-09-21T18:15:00Z,2004-09-21T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-10-08T12:30:00Z,2004-10-08T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-10-19T12:30:00Z,2004-10-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2004; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2004-11-05T13:30:00Z,2004-11-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-11-10T19:15:00Z,2004-11-10T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-11-17T13:30:00Z,2004-11-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-12-03T13:30:00Z,2004-12-03T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2004-12-14T19:15:00Z,2004-12-14T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2004-12-17T13:30:00Z,2004-12-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-01-07T13:30:00Z,2005-01-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-01-19T13:30:00Z,2005-01-19T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2004; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-02-02T19:15:00Z,2005-02-02T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-02-04T13:30:00Z,2005-02-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-02-23T13:30:00Z,2005-02-23T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-03-04T13:30:00Z,2005-03-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-03-22T19:15:00Z,2005-03-22T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-03-23T13:30:00Z,2005-03-23T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-04-01T13:30:00Z,2005-04-01T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-04-20T12:30:00Z,2005-04-20T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-05-03T18:15:00Z,2005-05-03T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-05-06T12:30:00Z,2005-05-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-05-18T12:30:00Z,2005-05-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-06-03T12:30:00Z,2005-06-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-06-15T12:30:00Z,2005-06-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-06-30T18:15:00Z,2005-06-30T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-07-08T12:30:00Z,2005-07-08T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-07-14T12:30:00Z,2005-07-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-08-05T12:30:00Z,2005-08-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-08-09T18:15:00Z,2005-08-09T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-08-16T12:30:00Z,2005-08-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-09-02T12:30:00Z,2005-09-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-09-15T12:30:00Z,2005-09-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-09-20T18:15:00Z,2005-09-20T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-10-07T12:30:00Z,2005-10-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-10-14T12:30:00Z,2005-10-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2005; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2005-11-01T19:15:00Z,2005-11-01T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-11-04T13:30:00Z,2005-11-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-11-16T13:30:00Z,2005-11-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-12-02T13:30:00Z,2005-12-02T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2005-12-13T19:15:00Z,2005-12-13T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2005-12-15T13:30:00Z,2005-12-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-01-06T13:30:00Z,2006-01-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-01-18T13:30:00Z,2006-01-18T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2005; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-01-31T19:15:00Z,2006-01-31T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2006-02-03T13:30:00Z,2006-02-03T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-02-22T13:30:00Z,2006-02-22T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-03-10T13:30:00Z,2006-03-10T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-03-16T13:30:00Z,2006-03-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-03-28T19:15:00Z,2006-03-28T14:15-05:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2006-04-07T12:30:00Z,2006-04-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-04-19T12:30:00Z,2006-04-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-05-05T12:30:00Z,2006-05-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-05-10T18:15:00Z,2006-05-10T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2006-05-17T12:30:00Z,2006-05-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-06-02T12:30:00Z,2006-06-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-06-14T12:30:00Z,2006-06-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-06-29T18:15:00Z,2006-06-29T14:15-04:00,FOMC,1,fed_fomc_std_time,"press_conf=N; time is the standing 2:15 p.m. release practice described in FOMC transcripts (2003-08-12, 2003-10-28, 2005-05-03, 2006-06-29); the minutes and the statement page print no release time"
+2006-07-07T12:30:00Z,2006-07-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-07-19T12:30:00Z,2006-07-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-08-04T12:30:00Z,2006-08-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-08-08T18:15:00Z,2006-08-08T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2006-08-16T12:30:00Z,2006-08-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-09-01T12:30:00Z,2006-09-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-09-15T12:30:00Z,2006-09-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-09-20T18:15:00Z,2006-09-20T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2006-10-06T12:30:00Z,2006-10-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-10-18T12:30:00Z,2006-10-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2006; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2006-10-25T18:15:00Z,2006-10-25T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2006-11-03T13:30:00Z,2006-11-03T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-11-16T13:30:00Z,2006-11-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-12-08T13:30:00Z,2006-12-08T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2006-12-12T19:15:00Z,2006-12-12T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2006-12-15T13:30:00Z,2006-12-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-01-05T13:30:00Z,2007-01-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-01-18T13:30:00Z,2007-01-18T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2006; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-01-31T19:15:00Z,2007-01-31T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-02-02T13:30:00Z,2007-02-02T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-02-21T13:30:00Z,2007-02-21T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-03-09T13:30:00Z,2007-03-09T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-03-16T12:30:00Z,2007-03-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-03-21T18:15:00Z,2007-03-21T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-04-06T12:30:00Z,2007-04-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-04-17T12:30:00Z,2007-04-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-05-04T12:30:00Z,2007-05-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-05-09T18:15:00Z,2007-05-09T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-05-15T12:30:00Z,2007-05-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-06-01T12:30:00Z,2007-06-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-06-15T12:30:00Z,2007-06-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-06-28T18:15:00Z,2007-06-28T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-07-06T12:30:00Z,2007-07-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-07-18T12:30:00Z,2007-07-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-08-03T12:30:00Z,2007-08-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-08-07T18:15:00Z,2007-08-07T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-08-15T12:30:00Z,2007-08-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-09-07T12:30:00Z,2007-09-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-09-18T18:15:00Z,2007-09-18T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-09-19T12:30:00Z,2007-09-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-10-05T12:30:00Z,2007-10-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-10-17T12:30:00Z,2007-10-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-10-31T18:15:00Z,2007-10-31T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-11-02T12:30:00Z,2007-11-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2007; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2007-11-15T13:30:00Z,2007-11-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-12-07T13:30:00Z,2007-12-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2007-12-11T19:15:00Z,2007-12-11T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2007-12-14T13:30:00Z,2007-12-14T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-01-04T13:30:00Z,2008-01-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-01-16T13:30:00Z,2008-01-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2007; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-01-22T13:30:00Z,2008-01-22T08:30-05:00,FOMC_UNSCHED,1,fed_fomc_minutes_time,"press_conf=N; unscheduled decision after the 2008-01-21 conference call, target cut 75 bp to 3-1/2%; minutes of the 29-30 Jan meeting: statement ""to be released at 8:30 a.m. on Tuesday, January 22""; the statement page prints only ""For immediate release"""
+2008-01-30T19:15:00Z,2008-01-30T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-02-01T13:30:00Z,2008-02-01T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-02-20T13:30:00Z,2008-02-20T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-03-07T13:30:00Z,2008-03-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-03-14T12:30:00Z,2008-03-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-03-18T18:15:00Z,2008-03-18T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-04-04T12:30:00Z,2008-04-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-04-16T12:30:00Z,2008-04-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-04-30T18:15:00Z,2008-04-30T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-05-02T12:30:00Z,2008-05-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-05-14T12:30:00Z,2008-05-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-06-06T12:30:00Z,2008-06-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-06-13T12:30:00Z,2008-06-13T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-06-25T18:15:00Z,2008-06-25T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-07-03T12:30:00Z,2008-07-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-07-16T12:30:00Z,2008-07-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-08-01T12:30:00Z,2008-08-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-08-05T18:15:00Z,2008-08-05T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-08-14T12:30:00Z,2008-08-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-09-05T12:30:00Z,2008-09-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-09-16T12:30:00Z,2008-09-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-09-16T18:15:00Z,2008-09-16T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-10-03T12:30:00Z,2008-10-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-10-08T11:00:00Z,2008-10-08T07:00-04:00,FOMC_UNSCHED,1,fed_fomc,"press_conf=N; unscheduled decision after the 2008-10-07 conference call, target cut 50 bp to 1-1/2%, joint action with five other central banks; statement page: ""For release at 7:00 a.m. EDT"""
+2008-10-16T12:30:00Z,2008-10-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2008; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2008-10-29T18:15:00Z,2008-10-29T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2008-11-07T13:30:00Z,2008-11-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-11-19T13:30:00Z,2008-11-19T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-12-05T13:30:00Z,2008-12-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-12-16T13:30:00Z,2008-12-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2008-12-16T19:15:00Z,2008-12-16T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-01-09T13:30:00Z,2009-01-09T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-01-16T13:30:00Z,2009-01-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2008; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-01-28T19:15:00Z,2009-01-28T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-02-06T13:30:00Z,2009-02-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-02-20T13:30:00Z,2009-02-20T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-03-06T13:30:00Z,2009-03-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-03-18T12:30:00Z,2009-03-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-03-18T18:15:00Z,2009-03-18T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-04-03T12:30:00Z,2009-04-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-04-15T12:30:00Z,2009-04-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-04-29T18:15:00Z,2009-04-29T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-05-08T12:30:00Z,2009-05-08T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-05-15T12:30:00Z,2009-05-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-06-05T12:30:00Z,2009-06-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-06-17T12:30:00Z,2009-06-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-06-24T18:15:00Z,2009-06-24T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-07-02T12:30:00Z,2009-07-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-07-15T12:30:00Z,2009-07-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-08-07T12:30:00Z,2009-08-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-08-12T18:15:00Z,2009-08-12T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-08-14T12:30:00Z,2009-08-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-09-04T12:30:00Z,2009-09-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-09-16T12:30:00Z,2009-09-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-09-23T18:15:00Z,2009-09-23T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-10-02T12:30:00Z,2009-10-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-10-15T12:30:00Z,2009-10-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2009; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2009-11-04T19:15:00Z,2009-11-04T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2009-11-06T13:30:00Z,2009-11-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-11-18T13:30:00Z,2009-11-18T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-12-04T13:30:00Z,2009-12-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-12-16T13:30:00Z,2009-12-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2009-12-16T19:15:00Z,2009-12-16T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-01-08T13:30:00Z,2010-01-08T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-01-15T13:30:00Z,2010-01-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2009; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-01-27T19:15:00Z,2010-01-27T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-02-05T13:30:00Z,2010-02-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-02-19T13:30:00Z,2010-02-19T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-03-05T13:30:00Z,2010-03-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-03-16T18:15:00Z,2010-03-16T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-03-18T12:30:00Z,2010-03-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-04-02T12:30:00Z,2010-04-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-04-14T12:30:00Z,2010-04-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-04-28T18:15:00Z,2010-04-28T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-05-07T12:30:00Z,2010-05-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-05-19T12:30:00Z,2010-05-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-06-04T12:30:00Z,2010-06-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-06-17T12:30:00Z,2010-06-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-06-23T18:15:00Z,2010-06-23T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-07-02T12:30:00Z,2010-07-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-07-16T12:30:00Z,2010-07-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-08-06T12:30:00Z,2010-08-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-08-10T18:15:00Z,2010-08-10T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-08-13T12:30:00Z,2010-08-13T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-09-03T12:30:00Z,2010-09-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-09-17T12:30:00Z,2010-09-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-09-21T18:15:00Z,2010-09-21T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-10-08T12:30:00Z,2010-10-08T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-10-15T12:30:00Z,2010-10-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-11-03T18:15:00Z,2010-11-03T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-11-05T12:30:00Z,2010-11-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2010; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2010-11-17T13:30:00Z,2010-11-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-12-03T13:30:00Z,2010-12-03T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2010-12-14T19:15:00Z,2010-12-14T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2010-12-15T13:30:00Z,2010-12-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-01-07T13:30:00Z,2011-01-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-01-14T13:30:00Z,2011-01-14T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2010; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-01-26T19:15:00Z,2011-01-26T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2011-02-04T13:30:00Z,2011-02-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-02-17T13:30:00Z,2011-02-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-03-04T13:30:00Z,2011-03-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-03-15T18:15:00Z,2011-03-15T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2011-03-17T12:30:00Z,2011-03-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-04-01T12:30:00Z,2011-04-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-04-15T12:30:00Z,2011-04-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-04-27T16:30:00Z,2011-04-27T12:30-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 12:30 p.m."") and in the minutes (""to be released at 12:30 p.m."")"
+2011-05-06T12:30:00Z,2011-05-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-05-13T12:30:00Z,2011-05-13T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-06-03T12:30:00Z,2011-06-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-06-15T12:30:00Z,2011-06-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-06-22T16:30:00Z,2011-06-22T12:30-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 12:30 p.m."") and in the minutes (""to be released at 12:30 p.m."")"
+2011-07-08T12:30:00Z,2011-07-08T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-07-15T12:30:00Z,2011-07-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-08-05T12:30:00Z,2011-08-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-08-09T18:15:00Z,2011-08-09T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2011-08-18T12:30:00Z,2011-08-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-09-02T12:30:00Z,2011-09-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-09-15T12:30:00Z,2011-09-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-09-21T18:15:00Z,2011-09-21T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2011-10-07T12:30:00Z,2011-10-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-10-19T12:30:00Z,2011-10-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-11-02T16:30:00Z,2011-11-02T12:30-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 12:30 p.m."") and in the minutes (""to be released at 12:30 p.m."")"
+2011-11-04T12:30:00Z,2011-11-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2011; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2011-11-16T13:30:00Z,2011-11-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-12-02T13:30:00Z,2011-12-02T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2011-12-13T19:15:00Z,2011-12-13T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2011-12-16T13:30:00Z,2011-12-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-01-06T13:30:00Z,2012-01-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-01-19T13:30:00Z,2012-01-19T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2011; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-01-25T17:30:00Z,2012-01-25T12:30-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=Y; minutes: statement ""to be released at 12:30 p.m.""; the Fed press-conference page prints 12:20 p.m. (disagrees, minutes time used)"
+2012-02-03T13:30:00Z,2012-02-03T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-02-17T13:30:00Z,2012-02-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-03-09T13:30:00Z,2012-03-09T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-03-13T18:15:00Z,2012-03-13T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2012-03-16T12:30:00Z,2012-03-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-04-06T12:30:00Z,2012-04-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-04-13T12:30:00Z,2012-04-13T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-04-25T16:30:00Z,2012-04-25T12:30-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=Y; minutes: statement ""to be released at 12:30 p.m.""; the Fed press-conference page prints 12:35 p.m. (disagrees, minutes time used)"
+2012-05-04T12:30:00Z,2012-05-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-05-15T12:30:00Z,2012-05-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-06-01T12:30:00Z,2012-06-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-06-14T12:30:00Z,2012-06-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-06-20T16:30:00Z,2012-06-20T12:30-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=Y; minutes: statement ""to be released at 12:30 p.m.""; the Fed press-conference page prints 12:35 p.m. (disagrees, minutes time used)"
+2012-07-06T12:30:00Z,2012-07-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-07-17T12:30:00Z,2012-07-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-08-01T18:15:00Z,2012-08-01T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2012-08-03T12:30:00Z,2012-08-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-08-15T12:30:00Z,2012-08-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-09-07T12:30:00Z,2012-09-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-09-13T16:30:00Z,2012-09-13T12:30-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=Y; minutes: statement ""to be released at 12:30 p.m.""; the Fed press-conference page prints 12:35 p.m. (disagrees, minutes time used)"
+2012-09-14T12:30:00Z,2012-09-14T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-10-05T12:30:00Z,2012-10-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-10-16T12:30:00Z,2012-10-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-10-24T18:15:00Z,2012-10-24T14:15-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2012-11-02T12:30:00Z,2012-11-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2012; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2012-11-15T13:30:00Z,2012-11-15T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-12-07T13:30:00Z,2012-12-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2012-12-12T17:30:00Z,2012-12-12T12:30-05:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 12:30 p.m."") and in the minutes (""to be released at 12:30 p.m."")"
+2012-12-14T13:30:00Z,2012-12-14T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-01-04T13:30:00Z,2013-01-04T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-01-16T13:30:00Z,2013-01-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2012; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-01-30T19:15:00Z,2013-01-30T14:15-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:15 p.m.""; the statement page prints only ""For immediate release"""
+2013-02-01T13:30:00Z,2013-02-01T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-02-21T13:30:00Z,2013-02-21T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-03-08T13:30:00Z,2013-03-08T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-03-15T12:30:00Z,2013-03-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-03-20T18:00:00Z,2013-03-20T14:00-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2013-04-05T12:30:00Z,2013-04-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-04-16T12:30:00Z,2013-04-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-05-01T18:00:00Z,2013-05-01T14:00-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2013-05-03T12:30:00Z,2013-05-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-05-16T12:30:00Z,2013-05-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-06-07T12:30:00Z,2013-06-07T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-06-18T12:30:00Z,2013-06-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-06-19T18:00:00Z,2013-06-19T14:00-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2013-07-05T12:30:00Z,2013-07-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-07-16T12:30:00Z,2013-07-16T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-07-31T18:00:00Z,2013-07-31T14:00-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2013-08-02T12:30:00Z,2013-08-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-08-15T12:30:00Z,2013-08-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-09-06T12:30:00Z,2013-09-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-09-17T12:30:00Z,2013-09-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2013-09-18T18:00:00Z,2013-09-18T14:00-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2013-10-22T12:30:00Z,2013-10-22T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER; delayed from 2013-10-04 (date given in the BLS August 2013 release) by the October 2013 federal government shutdown
+2013-10-30T12:30:00Z,2013-10-30T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2013; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER; delayed from 2013-10-16 (date given in the BLS August 2013 release) by the October 2013 federal government shutdown
+2013-10-30T18:00:00Z,2013-10-30T14:00-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2013-11-08T13:30:00Z,2013-11-08T08:30-05:00,NFP,1,bls_fraser_pdf,"BLS Employment Situation for October 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER; originally scheduled 2013-11-01, rescheduled because of the shutdown (BLS September 2013 release)"
+2013-11-20T13:30:00Z,2013-11-20T08:30-05:00,CPI,1,bls_fraser_pdf,"BLS Consumer Price Index for October 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER; originally scheduled 2013-11-15, rescheduled because of the shutdown (BLS release of 2013-10-30)"
+2013-12-06T13:30:00Z,2013-12-06T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-12-17T13:30:00Z,2013-12-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2013-12-18T19:00:00Z,2013-12-18T14:00-05:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2014-01-10T13:30:00Z,2014-01-10T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for December 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-01-16T13:30:00Z,2014-01-16T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for December 2013; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-01-29T19:00:00Z,2014-01-29T14:00-05:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2014-02-07T13:30:00Z,2014-02-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for January 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-02-20T13:30:00Z,2014-02-20T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for January 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-03-07T13:30:00Z,2014-03-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for February 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-03-18T12:30:00Z,2014-03-18T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for February 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-03-19T18:00:00Z,2014-03-19T14:00-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2014-04-04T12:30:00Z,2014-04-04T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for March 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-04-15T12:30:00Z,2014-04-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for March 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-04-30T18:00:00Z,2014-04-30T14:00-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2014-05-02T12:30:00Z,2014-05-02T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for April 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-05-15T12:30:00Z,2014-05-15T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for April 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-06-06T12:30:00Z,2014-06-06T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for May 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-06-17T12:30:00Z,2014-06-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for May 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-06-18T18:00:00Z,2014-06-18T14:00-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2014-07-03T12:30:00Z,2014-07-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for June 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-07-22T12:30:00Z,2014-07-22T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for June 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-07-30T18:00:00Z,2014-07-30T14:00-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2014-08-01T12:30:00Z,2014-08-01T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for July 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-08-19T12:30:00Z,2014-08-19T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for July 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-09-05T12:30:00Z,2014-09-05T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for August 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-09-17T12:30:00Z,2014-09-17T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for August 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-09-17T18:00:00Z,2014-09-17T14:00-04:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
+2014-10-03T12:30:00Z,2014-10-03T08:30-04:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for September 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-10-22T12:30:00Z,2014-10-22T08:30-04:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for September 2014; embargo line (8:30 a.m. EDT) read in the BLS release PDF archived on FRASER
+2014-10-29T18:00:00Z,2014-10-29T14:00-04:00,FOMC,1,fed_fomc_minutes_time,"press_conf=N; minutes: statement ""to be released at 2:00 p.m.""; the statement page prints only ""For immediate release"""
+2014-11-07T13:30:00Z,2014-11-07T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for October 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-11-20T13:30:00Z,2014-11-20T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for October 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-12-05T13:30:00Z,2014-12-05T08:30-05:00,NFP,1,bls_fraser_pdf,BLS Employment Situation for November 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-12-17T13:30:00Z,2014-12-17T08:30-05:00,CPI,1,bls_fraser_pdf,BLS Consumer Price Index for November 2014; embargo line (8:30 a.m. EST) read in the BLS release PDF archived on FRASER
+2014-12-17T19:00:00Z,2014-12-17T14:00-05:00,FOMC,1,fed_fomc,"press_conf=Y; statement time read on the Fed press-conference page (""Released ... at 2:00 p.m."") and in the minutes (""to be released at 2:00 p.m."")"
 2015-01-05T15:00:00Z,2015-01-05T10:00-05:00,ISM_MFG,2,rule,first business day (rule; Jan 2 treated as holiday)
 2015-01-07T15:00:00Z,2015-01-07T10:00-05:00,ISM_SVC,2,rule,third business day (rule; Jan 2 treated as holiday)
 2015-01-08T13:30:00Z,2015-01-08T08:30-05:00,CLAIMS,3,dol_oui_archive,UI weekly claims release listed in DOL OUI archive calendar
