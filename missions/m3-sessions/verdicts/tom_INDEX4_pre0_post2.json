@@ -1,0 +1,147 @@
+{
+ "name": "tom_INDEX4_pre0_post2",
+ "mission": "m3-sessions",
+ "strategy": "turn_of_month",
+ "params": {
+  "pre": 0,
+  "post": 2,
+  "ann_vol": 0.1
+ },
+ "symbols": [
+  "US500",
+  "USTEC",
+  "UK100",
+  "JP225"
+ ],
+ "freq": "15m",
+ "config_hash": "32db38dfab0d1785",
+ "standard_version": "1.0",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": -0.37039535932075185,
+    "placebo_max_sr": 0.2631045754547318,
+    "timing_p": 0.047619047619047616,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_1x": 5.415488230739989e-05,
+    "mean_ret_1.5x": 4.3812495148917785e-05,
+    "mean_ret_2x": 3.3470107990435363e-05,
+    "mean_ret_optimistic": 5.415488230739989e-05,
+    "breakeven_cost_mult": 3.6181036098124117
+   },
+   "notes": []
+  },
+  "G3": {
+   "gate": "G3",
+   "status": "fail",
+   "metrics": {
+    "sharpe_annual": 0.5704021129910567,
+    "sharpe_se_annual": 0.3586949266021156,
+    "skew": 0.15241878784599422,
+    "kurtosis": 31.624916073756676,
+    "autocorr": 0.09836723698739454,
+    "trials_logged": 62,
+    "trials_avg_corr": 0.0871188772383769,
+    "trials_effective": 14.530011324260165,
+    "deflated_sharpe": 1.8746353509579607e-12,
+    "psr_vs_zero": 0.9443842874146198,
+    "trimmed_sharpe_positive": false,
+    "min_track_record_days": 2615.2700383456913
+   },
+   "notes": [
+    "profit depends on the best 1% of days"
+   ]
+  },
+  "G4": {
+   "gate": "G4",
+   "status": "pass",
+   "metrics": {
+    "configs": 6,
+    "pbo": 0.014296814296814297,
+    "median_oos_sharpe": 0.5070096477657814,
+    "oos_sharpe_p10": -0.11411244143248545,
+    "oos_sharpe_p90": 1.2642807730398802,
+    "oos_negative_share": 0.17857142857142858,
+    "cpcv_splits": 28
+   },
+   "notes": []
+  },
+  "G5": {
+   "gate": "G5",
+   "status": "warn",
+   "metrics": {
+    "max_year_share": 0.4801046691035369,
+    "positive_years": "7/10",
+    "mean_ret_delay": 4.242430389515535e-05,
+    "mean_ret_slippage": 5.1084561835168755e-05,
+    "mean_ret_missed_trades": 4.880643269048477e-05,
+    "worst_neighbour_ratio": -0.010382167481416245,
+    "fails": 1
+   },
+   "notes": [
+    "sign flips under a small parameter change: pre=1"
+   ]
+  },
+  "G6": {
+   "gate": "G6",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "lockbox not opened"
+   ]
+  }
+ },
+ "stats": {
+  "n_days": 2452,
+  "n_trades": 454,
+  "ppy": 258.17036609974053,
+  "sr_ann": 0.5704021129910567,
+  "mean_ret": 5.415488230739989e-05,
+  "g1_ok": true,
+  "placebo_mean_sr": -0.37039535932075185,
+  "timing_p": 0.047619047619047616,
+  "g2_ok": true,
+  "breakeven_cost_mult": 3.6181036098124117,
+  "thin": false,
+  "has_grid": true,
+  "pbo": 0.014296814296814297,
+  "median_oos_sr": 0.5070096477657814,
+  "oos_neg_share": 0.17857142857142858,
+  "dsr": 1.8746353509579607e-12,
+  "psr0": 0.9443842874146198,
+  "trim_ok": false,
+  "n_eff": 14.530011324260165,
+  "sr_se_ann": 0.3586949266021156,
+  "skew": 0.15241878784599422,
+  "kurt": 31.624916073756676,
+  "rho": 0.09836723698739454,
+  "var_trials": 0.007826838720091357,
+  "n_used": 62.0,
+  "trials_avg_corr": 0.0871188772383769,
+  "g5_fails": 1,
+  "max_year_share": 0.4801046691035369,
+  "n_selections": 62.0,
+  "selection_bias_sr": 0.8443424247517329,
+  "shrunk_sr": 0.0
+ },
+ "verdict": {
+  "label": "PARK",
+  "grade": "F",
+  "planning_sharpe": 0.0,
+  "reasons": [
+   "looks profitable alone but not after allowing for the number of trials or the length of history; needs more evidence"
+  ]
+ },
+ "created": "2026-11-10T13:35:56Z"
+}

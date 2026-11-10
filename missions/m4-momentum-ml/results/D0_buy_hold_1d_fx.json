@@ -1,0 +1,50 @@
+[
+ {
+  "params": {},
+  "sharpe_0x": 0.676,
+  "sharpe_0.25x": 0.547,
+  "sharpe_1x": 0.159,
+  "trades": 5,
+  "days": 1761,
+  "max_drawdown": 0.1976,
+  "breakeven_cost_mult": 1.31,
+  "gross_ann_return": 0.0461,
+  "strategy": "buy_hold",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 0.2,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": 0.144,
+    "sharpe_0.25x": 0.079,
+    "sharpe_1x": -0.119,
+    "trades_per_year": 0.2
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.501,
+    "sharpe_0.25x": 0.43,
+    "sharpe_1x": 0.22,
+    "trades_per_year": 0.2
+   },
+   "US500": {
+    "sharpe_0x": 0.647,
+    "sharpe_0.25x": 0.55,
+    "sharpe_1x": 0.259,
+    "trades_per_year": 0.2
+   },
+   "USTEC": {
+    "sharpe_0x": 0.989,
+    "sharpe_0.25x": 0.911,
+    "sharpe_1x": 0.679,
+    "trades_per_year": 0.2
+   },
+   "UK100": {
+    "sharpe_0x": -0.208,
+    "sharpe_0.25x": -0.298,
+    "sharpe_1x": -0.569,
+    "trades_per_year": 0.2
+   }
+  }
+ }
+]

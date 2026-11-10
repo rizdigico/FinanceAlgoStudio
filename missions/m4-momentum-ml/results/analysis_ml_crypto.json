@@ -1,0 +1,46 @@
+{
+ "rule": {
+  "sharpe_full": 1.57,
+  "sharpe_since_ml_start": 1.76
+ },
+ "ml": {
+  "sharpe_full": 0.64,
+  "sharpe_since_ml_start": 0.74
+ },
+ "ml_filter": {
+  "sharpe_full": 1.41,
+  "sharpe_since_ml_start": 1.63
+ },
+ "buy_hold": {
+  "sharpe_full": 1.33,
+  "sharpe_since_ml_start": 1.44
+ },
+ "importance": {
+  "mkt_mom_28d": 0.1941,
+  "ref_mom_28d": 0.143,
+  "mkt_mom_7d": 0.1276,
+  "ref_mom_7d": 0.112,
+  "mom_84d": 0.047,
+  "vol_level_28d": 0.0339,
+  "mom_1d": 0.0338,
+  "dist_hi_84d": 0.0325,
+  "vol_ratio_7_60": 0.0317,
+  "dow_sin": 0.0302,
+  "funding_7d_bps": 0.0299,
+  "funding_7d_minus_60d_bps": 0.0261,
+  "mom_3d": 0.023,
+  "mom_14d": 0.0226,
+  "mom_28d": 0.021,
+  "dow_cos": 0.0178,
+  "range_7d": 0.0169,
+  "dist_hi_28d": 0.0131,
+  "rel_strength_28d": 0.0095,
+  "dist_lo_28d": 0.0085,
+  "mom_56d": 0.0074,
+  "funding_now_bps": 0.007,
+  "mom_7d": 0.0063,
+  "dist_lo_84d": 0.0049
+ },
+ "agree_with_mom2w": 0.511,
+ "in_market": 0.671
+}

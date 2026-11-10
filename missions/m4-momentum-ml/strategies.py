@@ -72,8 +72,34 @@ class TSMomentum(Strategy):
         L = max(1, int(round(params["weeks"] * bars_per_week(bars, ctx))))
         mom = trailing_log_return(bars.mid_c, L)
         d = np.sign(np.nan_to_num(mom, nan=0.0))
+        side = params.get("side", "both")  # diagnostic only: long-only / short-only legs
+        if side == "long":
+            d = np.maximum(d, 0.0)
+        elif side == "short":
+            d = np.minimum(d, 0.0)
         units = vol_target_units(bars, ctx, params["ann_vol"])
         return positions_to_signals(hold_direction(d, units))
+
+
+class BuyHold(Strategy):
+    """Baseline: always long, volatility targeted, re-sized every 4 weeks. Shows beta, not skill."""
+
+    name = "buy_hold"
+    defaults = {"ann_vol": 0.10}
+    grid = None
+    tunable: list[str] = []
+
+    def signals(self, bars: BarData, params: dict, ctx: Context) -> Signals:
+        n = len(bars)
+        units = vol_target_units(bars, ctx, params["ann_vol"])
+        slot = bars.ts // (4 * NS_PER_WEEK)  # 28-day epoch-aligned lattice
+        first = np.ones(n, dtype=bool)
+        first[1:] = slot[1:] != slot[:-1]
+        idx = np.where(first, np.arange(n), 0)
+        np.maximum.accumulate(idx, out=idx)
+        pos = units[idx]
+        pos[units[idx] <= 0] = 0.0
+        return positions_to_signals(pos)
 
 
 @njit(cache=True)

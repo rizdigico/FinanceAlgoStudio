@@ -1,0 +1,190 @@
+[
+ {
+  "params": {
+   "horizon": 5,
+   "model": "logit",
+   "threshold": 0.05
+  },
+  "sharpe_0x": -0.735,
+  "sharpe_0.25x": -0.742,
+  "sharpe_1x": -0.763,
+  "trades": 384,
+  "days": 1097,
+  "max_drawdown": 0.2681,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0576,
+  "strategy": "panel_ml",
+  "universe": "crypto",
+  "freq": "1d",
+  "years": 3.0,
+  "trades_per_year_per_symbol": 10.7,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 0.053,
+    "sharpe_0.25x": 0.045,
+    "sharpe_1x": 0.024,
+    "trades_per_year": 12.7
+   },
+   "ETHUSDT": {
+    "sharpe_0x": -0.369,
+    "sharpe_0.25x": -0.373,
+    "sharpe_1x": -0.388,
+    "trades_per_year": 10.7
+   },
+   "SOLUSDT": {
+    "sharpe_0x": -0.641,
+    "sharpe_0.25x": -0.646,
+    "sharpe_1x": -0.658,
+    "trades_per_year": 11.3
+   },
+   "BNBUSDT": {
+    "sharpe_0x": -1.111,
+    "sharpe_0.25x": -1.115,
+    "sharpe_1x": -1.13,
+    "trades_per_year": 11.3
+   },
+   "XRPUSDT": {
+    "sharpe_0x": -0.29,
+    "sharpe_0.25x": -0.294,
+    "sharpe_1x": -0.306,
+    "trades_per_year": 8.7
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": -0.486,
+    "sharpe_0.25x": -0.488,
+    "sharpe_1x": -0.496,
+    "trades_per_year": 9.7
+   },
+   "ADAUSDT": {
+    "sharpe_0x": -1.003,
+    "sharpe_0.25x": -1.007,
+    "sharpe_1x": -1.019,
+    "trades_per_year": 10.7
+   },
+   "LINKUSDT": {
+    "sharpe_0x": -0.538,
+    "sharpe_0.25x": -0.543,
+    "sharpe_1x": -0.558,
+    "trades_per_year": 11.0
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": 0.035,
+    "sharpe_0.25x": 0.033,
+    "sharpe_1x": 0.026,
+    "trades_per_year": 10.3
+   },
+   "LTCUSDT": {
+    "sharpe_0x": -0.372,
+    "sharpe_0.25x": -0.376,
+    "sharpe_1x": -0.391,
+    "trades_per_year": 10.7
+   },
+   "BCHUSDT": {
+    "sharpe_0x": -0.401,
+    "sharpe_0.25x": -0.405,
+    "sharpe_1x": -0.418,
+    "trades_per_year": 9.0
+   },
+   "DOTUSDT": {
+    "sharpe_0x": -0.31,
+    "sharpe_0.25x": -0.317,
+    "sharpe_1x": -0.337,
+    "trades_per_year": 12.0
+   }
+  }
+ },
+ {
+  "params": {
+   "horizon": 5,
+   "model": "logit",
+   "threshold": 0.02
+  },
+  "sharpe_0x": -1.033,
+  "sharpe_0.25x": -1.036,
+  "sharpe_1x": -1.047,
+  "trades": 427,
+  "days": 1097,
+  "max_drawdown": 0.6392,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.1806,
+  "strategy": "panel_ml",
+  "universe": "crypto",
+  "freq": "1d",
+  "years": 3.0,
+  "trades_per_year_per_symbol": 11.8,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 0.328,
+    "sharpe_0.25x": 0.321,
+    "sharpe_1x": 0.3,
+    "trades_per_year": 13.3
+   },
+   "ETHUSDT": {
+    "sharpe_0x": -0.046,
+    "sharpe_0.25x": -0.051,
+    "sharpe_1x": -0.067,
+    "trades_per_year": 14.6
+   },
+   "SOLUSDT": {
+    "sharpe_0x": -0.861,
+    "sharpe_0.25x": -0.865,
+    "sharpe_1x": -0.878,
+    "trades_per_year": 13.7
+   },
+   "BNBUSDT": {
+    "sharpe_0x": -0.932,
+    "sharpe_0.25x": -0.939,
+    "sharpe_1x": -0.958,
+    "trades_per_year": 15.3
+   },
+   "XRPUSDT": {
+    "sharpe_0x": -0.226,
+    "sharpe_0.25x": -0.23,
+    "sharpe_1x": -0.24,
+    "trades_per_year": 8.7
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": -0.9,
+    "sharpe_0.25x": -0.9,
+    "sharpe_1x": -0.902,
+    "trades_per_year": 10.3
+   },
+   "ADAUSDT": {
+    "sharpe_0x": -1.063,
+    "sharpe_0.25x": -1.067,
+    "sharpe_1x": -1.079,
+    "trades_per_year": 11.0
+   },
+   "LINKUSDT": {
+    "sharpe_0x": -0.528,
+    "sharpe_0.25x": -0.531,
+    "sharpe_1x": -0.54,
+    "trades_per_year": 9.0
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": -0.766,
+    "sharpe_0.25x": -0.769,
+    "sharpe_1x": -0.779,
+    "trades_per_year": 13.0
+   },
+   "LTCUSDT": {
+    "sharpe_0x": -0.443,
+    "sharpe_0.25x": -0.448,
+    "sharpe_1x": -0.464,
+    "trades_per_year": 11.0
+   },
+   "BCHUSDT": {
+    "sharpe_0x": -0.387,
+    "sharpe_0.25x": -0.391,
+    "sharpe_1x": -0.402,
+    "trades_per_year": 8.3
+   },
+   "DOTUSDT": {
+    "sharpe_0x": -0.096,
+    "sharpe_0.25x": -0.101,
+    "sharpe_1x": -0.118,
+    "trades_per_year": 14.0
+   }
+  }
+ }
+]

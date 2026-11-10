@@ -1,0 +1,190 @@
+[
+ {
+  "params": {
+   "weeks": 2,
+   "horizon": 5,
+   "threshold": 0.02
+  },
+  "sharpe_0x": 1.484,
+  "sharpe_0.25x": 1.465,
+  "sharpe_1x": 1.408,
+  "trades": 677,
+  "days": 1097,
+  "max_drawdown": 0.042,
+  "breakeven_cost_mult": 19.65,
+  "gross_ann_return": 0.0743,
+  "strategy": "ml_filter_trend",
+  "universe": "crypto",
+  "freq": "1d",
+  "years": 3.0,
+  "trades_per_year_per_symbol": 18.8,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 1.127,
+    "sharpe_0.25x": 1.116,
+    "sharpe_1x": 1.082,
+    "trades_per_year": 17.0
+   },
+   "ETHUSDT": {
+    "sharpe_0x": 1.366,
+    "sharpe_0.25x": 1.356,
+    "sharpe_1x": 1.327,
+    "trades_per_year": 17.0
+   },
+   "SOLUSDT": {
+    "sharpe_0x": 1.053,
+    "sharpe_0.25x": 1.044,
+    "sharpe_1x": 1.018,
+    "trades_per_year": 19.3
+   },
+   "BNBUSDT": {
+    "sharpe_0x": 0.331,
+    "sharpe_0.25x": 0.313,
+    "sharpe_1x": 0.261,
+    "trades_per_year": 18.6
+   },
+   "XRPUSDT": {
+    "sharpe_0x": 1.358,
+    "sharpe_0.25x": 1.351,
+    "sharpe_1x": 1.329,
+    "trades_per_year": 20.3
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": 1.03,
+    "sharpe_0.25x": 1.019,
+    "sharpe_1x": 0.986,
+    "trades_per_year": 22.6
+   },
+   "ADAUSDT": {
+    "sharpe_0x": 0.405,
+    "sharpe_0.25x": 0.392,
+    "sharpe_1x": 0.353,
+    "trades_per_year": 18.3
+   },
+   "LINKUSDT": {
+    "sharpe_0x": 0.059,
+    "sharpe_0.25x": 0.046,
+    "sharpe_1x": 0.006,
+    "trades_per_year": 19.6
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": 1.055,
+    "sharpe_0.25x": 1.048,
+    "sharpe_1x": 1.027,
+    "trades_per_year": 16.6
+   },
+   "LTCUSDT": {
+    "sharpe_0x": 0.265,
+    "sharpe_0.25x": 0.252,
+    "sharpe_1x": 0.215,
+    "trades_per_year": 18.6
+   },
+   "BCHUSDT": {
+    "sharpe_0x": 0.852,
+    "sharpe_0.25x": 0.843,
+    "sharpe_1x": 0.814,
+    "trades_per_year": 16.3
+   },
+   "DOTUSDT": {
+    "sharpe_0x": 0.186,
+    "sharpe_0.25x": 0.171,
+    "sharpe_1x": 0.125,
+    "trades_per_year": 21.0
+   }
+  }
+ },
+ {
+  "params": {
+   "weeks": 2,
+   "horizon": 5,
+   "threshold": 0.0
+  },
+  "sharpe_0x": 1.07,
+  "sharpe_0.25x": 1.054,
+  "sharpe_1x": 1.004,
+  "trades": 748,
+  "days": 1097,
+  "max_drawdown": 0.0738,
+  "breakeven_cost_mult": 16.22,
+  "gross_ann_return": 0.0687,
+  "strategy": "ml_filter_trend",
+  "universe": "crypto",
+  "freq": "1d",
+  "years": 3.0,
+  "trades_per_year_per_symbol": 20.8,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 1.196,
+    "sharpe_0.25x": 1.185,
+    "sharpe_1x": 1.152,
+    "trades_per_year": 19.3
+   },
+   "ETHUSDT": {
+    "sharpe_0x": 0.957,
+    "sharpe_0.25x": 0.947,
+    "sharpe_1x": 0.916,
+    "trades_per_year": 20.0
+   },
+   "SOLUSDT": {
+    "sharpe_0x": 0.818,
+    "sharpe_0.25x": 0.809,
+    "sharpe_1x": 0.782,
+    "trades_per_year": 21.0
+   },
+   "BNBUSDT": {
+    "sharpe_0x": 0.461,
+    "sharpe_0.25x": 0.447,
+    "sharpe_1x": 0.407,
+    "trades_per_year": 20.0
+   },
+   "XRPUSDT": {
+    "sharpe_0x": 1.38,
+    "sharpe_0.25x": 1.373,
+    "sharpe_1x": 1.35,
+    "trades_per_year": 21.0
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": 0.554,
+    "sharpe_0.25x": 0.543,
+    "sharpe_1x": 0.509,
+    "trades_per_year": 25.3
+   },
+   "ADAUSDT": {
+    "sharpe_0x": 0.093,
+    "sharpe_0.25x": 0.081,
+    "sharpe_1x": 0.044,
+    "trades_per_year": 20.6
+   },
+   "LINKUSDT": {
+    "sharpe_0x": 0.077,
+    "sharpe_0.25x": 0.065,
+    "sharpe_1x": 0.032,
+    "trades_per_year": 22.0
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": 0.701,
+    "sharpe_0.25x": 0.698,
+    "sharpe_1x": 0.686,
+    "trades_per_year": 18.3
+   },
+   "LTCUSDT": {
+    "sharpe_0x": -0.192,
+    "sharpe_0.25x": -0.204,
+    "sharpe_1x": -0.237,
+    "trades_per_year": 20.6
+   },
+   "BCHUSDT": {
+    "sharpe_0x": 0.704,
+    "sharpe_0.25x": 0.694,
+    "sharpe_1x": 0.663,
+    "trades_per_year": 18.6
+   },
+   "DOTUSDT": {
+    "sharpe_0x": 0.195,
+    "sharpe_0.25x": 0.18,
+    "sharpe_1x": 0.136,
+    "trades_per_year": 22.3
+   }
+  }
+ }
+]

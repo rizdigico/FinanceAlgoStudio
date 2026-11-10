@@ -1,0 +1,108 @@
+[
+ {
+  "params": {
+   "horizon": 5,
+   "model": "lgbm_reg",
+   "label": "vsr",
+   "threshold": 0.1
+  },
+  "sharpe_0x": 0.264,
+  "sharpe_0.25x": 0.201,
+  "sharpe_1x": 0.011,
+  "trades": 291,
+  "days": 1761,
+  "max_drawdown": 0.1556,
+  "breakeven_cost_mult": 1.04,
+  "gross_ann_return": 0.0125,
+  "strategy": "panel_ml",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 9.7,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": 0.135,
+    "sharpe_0.25x": 0.079,
+    "sharpe_1x": -0.089,
+    "trades_per_year": 11.2
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.711,
+    "sharpe_0.25x": 0.659,
+    "sharpe_1x": 0.503,
+    "trades_per_year": 11.2
+   },
+   "US500": {
+    "sharpe_0x": -0.069,
+    "sharpe_0.25x": -0.102,
+    "sharpe_1x": -0.201,
+    "trades_per_year": 7.8
+   },
+   "USTEC": {
+    "sharpe_0x": 0.097,
+    "sharpe_0.25x": 0.072,
+    "sharpe_1x": -0.003,
+    "trades_per_year": 8.2
+   },
+   "UK100": {
+    "sharpe_0x": 0.162,
+    "sharpe_0.25x": 0.117,
+    "sharpe_1x": -0.019,
+    "trades_per_year": 10.2
+   }
+  }
+ },
+ {
+  "params": {
+   "horizon": 5,
+   "model": "lgbm_reg",
+   "label": "vsr",
+   "threshold": 0.05
+  },
+  "sharpe_0x": 0.023,
+  "sharpe_0.25x": -0.056,
+  "sharpe_1x": -0.293,
+  "trades": 398,
+  "days": 1761,
+  "max_drawdown": 0.2666,
+  "breakeven_cost_mult": 0.07,
+  "gross_ann_return": 0.0012,
+  "strategy": "panel_ml",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 13.3,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": 0.116,
+    "sharpe_0.25x": 0.054,
+    "sharpe_1x": -0.135,
+    "trades_per_year": 15.0
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.132,
+    "sharpe_0.25x": 0.077,
+    "sharpe_1x": -0.087,
+    "trades_per_year": 14.8
+   },
+   "US500": {
+    "sharpe_0x": -0.278,
+    "sharpe_0.25x": -0.321,
+    "sharpe_1x": -0.451,
+    "trades_per_year": 12.0
+   },
+   "USTEC": {
+    "sharpe_0x": 0.158,
+    "sharpe_0.25x": 0.127,
+    "sharpe_1x": 0.034,
+    "trades_per_year": 11.3
+   },
+   "UK100": {
+    "sharpe_0x": 0.019,
+    "sharpe_0.25x": -0.032,
+    "sharpe_1x": -0.183,
+    "trades_per_year": 13.2
+   }
+  }
+ }
+]

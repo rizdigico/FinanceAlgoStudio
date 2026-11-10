@@ -1,0 +1,11 @@
+xs_mom-w3k3-crypto12-1d: 6s
+VERDICT PARK F planning Sharpe 0.0
+  reason: looks profitable alone but not after allowing for the number of trials or the length of history; needs more evidence
+  G1: pass {'causal': True, 'deterministic': True, 'placebo_mean_sr': 0.255, 'placebo_max_sr': 2.084, 'timing_p': 0.333, 'tripwire': False}
+  G2: pass {'mean_ret_1x': 0.0, 'mean_ret_1.5x': 0.0, 'mean_ret_2x': 0.0, 'mean_ret_optimistic': 0.0, 'breakeven_cost_mult': 17.531}
+  G3: fail {'sharpe_annual': 1.479, 'sharpe_se_annual': np.float64(0.485), 'skew': 0.497, 'kurtosis': 22.718, 'autocorr': 0.033, 'trials_logged': 117, 'trials_avg_corr': 0.112, 'trials_effective': 11.609, 'deflated_sharpe': 0.256, 'psr_vs_zero': 0.999, 'trimmed_sharpe_positive': True, 'min_track_record_days': 482.598}
+  G4: fail {'configs': 8, 'pbo': 0.51, 'median_oos_sharpe': 1.161, 'oos_sharpe_p10': 0.185, 'oos_sharpe_p90': 2.023, 'oos_negative_share': 0.071, 'cpcv_splits': 28}
+      note: the best in-sample configuration does not hold up out of sample
+  G5: pass {'max_year_share': 0.371, 'positive_years': '4/6', 'mean_ret_delay': 0.0, 'mean_ret_slippage': 0.0, 'mean_ret_missed_trades': 0.0, 'worst_neighbour_ratio': None, 'fails': 0}
+  G6: n/a {}
+      note: lockbox not opened

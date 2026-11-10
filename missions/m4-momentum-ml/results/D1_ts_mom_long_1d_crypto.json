@@ -1,0 +1,53 @@
+[
+ {
+  "params": {
+   "weeks": 1,
+   "side": "long"
+  },
+  "sharpe_0x": 1.584,
+  "sharpe_0.25x": 1.57,
+  "sharpe_1x": 1.528,
+  "trades": 1005,
+  "days": 1097,
+  "max_drawdown": 0.0915,
+  "breakeven_cost_mult": 27.83,
+  "gross_ann_return": 0.1631,
+  "strategy": "ts_mom",
+  "universe": "crypto",
+  "freq": "1d"
+ },
+ {
+  "params": {
+   "weeks": 2,
+   "side": "long"
+  },
+  "sharpe_0x": 1.495,
+  "sharpe_0.25x": 1.487,
+  "sharpe_1x": 1.464,
+  "trades": 644,
+  "days": 1097,
+  "max_drawdown": 0.103,
+  "breakeven_cost_mult": 46.75,
+  "gross_ann_return": 0.1831,
+  "strategy": "ts_mom",
+  "universe": "crypto",
+  "freq": "1d"
+ },
+ {
+  "params": {
+   "weeks": 4,
+   "side": "long"
+  },
+  "sharpe_0x": 1.012,
+  "sharpe_0.25x": 1.01,
+  "sharpe_1x": 1.002,
+  "trades": 474,
+  "days": 1097,
+  "max_drawdown": 0.2656,
+  "breakeven_cost_mult": 101.6,
+  "gross_ann_return": 0.3481,
+  "strategy": "ts_mom",
+  "universe": "crypto",
+  "freq": "1d"
+ }
+]

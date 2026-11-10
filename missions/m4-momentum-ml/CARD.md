@@ -45,6 +45,10 @@ Under-reaction and slow diffusion of information, herding and flow persistence (
   - B5 ML as a filter on the best A1 rule (take the rule's side only when the model agrees):
     2 thresholds per universe. 
   - Optional small PyTorch model only if a tree model shows signal (not expected).
+- Diagnostics added 2026-11-10 after seeing the first crypto discovery scan (not selection
+  candidates; they exist to decompose the result): `buy_hold` (always long, vol targeted, re-sized
+  every 4 weeks) per universe, and `ts_mom` with `side` = long / short (one leg only) for weeks
+  in {1,2,4}. About 8 extra configurations per universe.
 - Parameters that may be searched, and their ranges: exactly the lists above and nothing else.
   Each grid is at most 12 configurations.
 - Costs: `lab.scan(cost_mults=(0.0, 0.25, 1.0))` on discovery. 0 is gross (crypto funding is

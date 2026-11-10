@@ -54,6 +54,7 @@ def run_scan(
     provider,
     win_tag: str = "",
     detail: bool = True,
+    slices: dict | None = None,
 ) -> list[dict]:
     """Scan ``configs`` at 0 / 0.25 / 1x costs, add per-symbol detail, save JSON, print a table.
 
@@ -80,6 +81,10 @@ def run_scan(
                         per[s]["trades_per_year"] = round(
                             float(d.n_trades.sum()) / max(yrs, 1e-9), 1
                         ) if d.n_trades is not None else None
+                for name, (a, b) in (slices or {}).items():
+                    r.setdefault("slices", {}).setdefault(name, {})[f"sharpe_{m:g}x"] = sharpe_from(
+                        ev, day_number(a) if a else None, day_number(b) if b else None
+                    )
                 if m == 1.0:
                     r["years"] = round(yrs, 2)
                     r["trades_per_year_per_symbol"] = round(

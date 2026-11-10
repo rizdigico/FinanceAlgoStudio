@@ -1,0 +1,192 @@
+[
+ {
+  "params": {
+   "horizon": 5,
+   "model": "lgbm_reg",
+   "label": "vsr",
+   "threshold": 0.05
+  },
+  "sharpe_0x": 0.169,
+  "sharpe_0.25x": 0.164,
+  "sharpe_1x": 0.151,
+  "trades": 358,
+  "days": 1097,
+  "max_drawdown": 0.1538,
+  "breakeven_cost_mult": 9.69,
+  "gross_ann_return": 0.0197,
+  "strategy": "panel_ml",
+  "universe": "crypto",
+  "freq": "1d",
+  "years": 3.0,
+  "trades_per_year_per_symbol": 9.9,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 0.101,
+    "sharpe_0.25x": 0.097,
+    "sharpe_1x": 0.088,
+    "trades_per_year": 6.7
+   },
+   "ETHUSDT": {
+    "sharpe_0x": -0.204,
+    "sharpe_0.25x": -0.207,
+    "sharpe_1x": -0.216,
+    "trades_per_year": 9.3
+   },
+   "SOLUSDT": {
+    "sharpe_0x": 0.274,
+    "sharpe_0.25x": 0.272,
+    "sharpe_1x": 0.264,
+    "trades_per_year": 12.0
+   },
+   "BNBUSDT": {
+    "sharpe_0x": -0.218,
+    "sharpe_0.25x": -0.221,
+    "sharpe_1x": -0.231,
+    "trades_per_year": 10.0
+   },
+   "XRPUSDT": {
+    "sharpe_0x": 0.345,
+    "sharpe_0.25x": 0.34,
+    "sharpe_1x": 0.326,
+    "trades_per_year": 10.3
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": -0.188,
+    "sharpe_0.25x": -0.191,
+    "sharpe_1x": -0.199,
+    "trades_per_year": 12.7
+   },
+   "ADAUSDT": {
+    "sharpe_0x": -0.031,
+    "sharpe_0.25x": -0.034,
+    "sharpe_1x": -0.044,
+    "trades_per_year": 11.0
+   },
+   "LINKUSDT": {
+    "sharpe_0x": -0.357,
+    "sharpe_0.25x": -0.361,
+    "sharpe_1x": -0.376,
+    "trades_per_year": 13.0
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": 1.262,
+    "sharpe_0.25x": 1.261,
+    "sharpe_1x": 1.256,
+    "trades_per_year": 8.7
+   },
+   "LTCUSDT": {
+    "sharpe_0x": -0.215,
+    "sharpe_0.25x": -0.218,
+    "sharpe_1x": -0.227,
+    "trades_per_year": 8.7
+   },
+   "BCHUSDT": {
+    "sharpe_0x": -0.262,
+    "sharpe_0.25x": -0.264,
+    "sharpe_1x": -0.272,
+    "trades_per_year": 9.3
+   },
+   "DOTUSDT": {
+    "sharpe_0x": -0.534,
+    "sharpe_0.25x": -0.537,
+    "sharpe_1x": -0.547,
+    "trades_per_year": 7.7
+   }
+  }
+ },
+ {
+  "params": {
+   "horizon": 5,
+   "model": "lgbm_reg",
+   "label": "vsr",
+   "threshold": 0.1
+  },
+  "sharpe_0x": 0.105,
+  "sharpe_0.25x": 0.1,
+  "sharpe_1x": 0.086,
+  "trades": 364,
+  "days": 1097,
+  "max_drawdown": 0.1251,
+  "breakeven_cost_mult": 5.47,
+  "gross_ann_return": 0.0108,
+  "strategy": "panel_ml",
+  "universe": "crypto",
+  "freq": "1d",
+  "years": 3.0,
+  "trades_per_year_per_symbol": 10.1,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 0.378,
+    "sharpe_0.25x": 0.374,
+    "sharpe_1x": 0.361,
+    "trades_per_year": 8.7
+   },
+   "ETHUSDT": {
+    "sharpe_0x": -0.327,
+    "sharpe_0.25x": -0.331,
+    "sharpe_1x": -0.341,
+    "trades_per_year": 9.7
+   },
+   "SOLUSDT": {
+    "sharpe_0x": 0.315,
+    "sharpe_0.25x": 0.313,
+    "sharpe_1x": 0.304,
+    "trades_per_year": 12.3
+   },
+   "BNBUSDT": {
+    "sharpe_0x": -0.267,
+    "sharpe_0.25x": -0.271,
+    "sharpe_1x": -0.281,
+    "trades_per_year": 10.7
+   },
+   "XRPUSDT": {
+    "sharpe_0x": 0.254,
+    "sharpe_0.25x": 0.25,
+    "sharpe_1x": 0.237,
+    "trades_per_year": 10.0
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": -0.114,
+    "sharpe_0.25x": -0.117,
+    "sharpe_1x": -0.125,
+    "trades_per_year": 11.7
+   },
+   "ADAUSDT": {
+    "sharpe_0x": -0.164,
+    "sharpe_0.25x": -0.168,
+    "sharpe_1x": -0.178,
+    "trades_per_year": 10.3
+   },
+   "LINKUSDT": {
+    "sharpe_0x": -0.352,
+    "sharpe_0.25x": -0.356,
+    "sharpe_1x": -0.37,
+    "trades_per_year": 11.7
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": 0.917,
+    "sharpe_0.25x": 0.916,
+    "sharpe_1x": 0.912,
+    "trades_per_year": 8.0
+   },
+   "LTCUSDT": {
+    "sharpe_0x": -0.094,
+    "sharpe_0.25x": -0.098,
+    "sharpe_1x": -0.11,
+    "trades_per_year": 9.7
+   },
+   "BCHUSDT": {
+    "sharpe_0x": -0.315,
+    "sharpe_0.25x": -0.318,
+    "sharpe_1x": -0.327,
+    "trades_per_year": 9.0
+   },
+   "DOTUSDT": {
+    "sharpe_0x": -0.399,
+    "sharpe_0.25x": -0.404,
+    "sharpe_1x": -0.418,
+    "trades_per_year": 9.7
+   }
+  }
+ }
+]

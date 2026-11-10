@@ -1,0 +1,153 @@
+{
+ "name": "xs_mom-w3k3-crypto12-1d",
+ "mission": "m4-momentum-ml",
+ "strategy": "xs_mom",
+ "params": {
+  "weeks": 3,
+  "k": 3,
+  "ann_vol": 0.1
+ },
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "BNBUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "LINKUSDT",
+  "AVAXUSDT",
+  "LTCUSDT",
+  "BCHUSDT",
+  "DOTUSDT"
+ ],
+ "freq": "1d",
+ "config_hash": "85cb2ce514086b11",
+ "standard_version": "1.0",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": 0.2554729799508676,
+    "placebo_max_sr": 2.0842118979423314,
+    "timing_p": 0.3333333333333333,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_1x": 0.00011622143246061567,
+    "mean_ret_1.5x": 0.00011270616918877338,
+    "mean_ret_2x": 0.000109190910864046,
+    "mean_ret_optimistic": 0.00011622143246061567,
+    "breakeven_cost_mult": 17.530982924129336
+   },
+   "notes": []
+  },
+  "G3": {
+   "gate": "G3",
+   "status": "fail",
+   "metrics": {
+    "sharpe_annual": 1.47874936682655,
+    "sharpe_se_annual": 0.4854386727061328,
+    "skew": 0.4970291178012245,
+    "kurtosis": 22.718104821561884,
+    "autocorr": 0.032834675555352785,
+    "trials_logged": 117,
+    "trials_avg_corr": 0.11213610563916174,
+    "trials_effective": 11.608869959281323,
+    "deflated_sharpe": 0.2561947908349773,
+    "psr_vs_zero": 0.9988008459985565,
+    "trimmed_sharpe_positive": true,
+    "min_track_record_days": 482.59818864071235
+   },
+   "notes": []
+  },
+  "G4": {
+   "gate": "G4",
+   "status": "fail",
+   "metrics": {
+    "configs": 8,
+    "pbo": 0.5104895104895105,
+    "median_oos_sharpe": 1.1607561672395792,
+    "oos_sharpe_p10": 0.18459539293626165,
+    "oos_sharpe_p90": 2.023288335982549,
+    "oos_negative_share": 0.07142857142857142,
+    "cpcv_splits": 28
+   },
+   "notes": [
+    "the best in-sample configuration does not hold up out of sample"
+   ]
+  },
+  "G5": {
+   "gate": "G5",
+   "status": "pass",
+   "metrics": {
+    "max_year_share": 0.3710940908753441,
+    "positive_years": "4/6",
+    "mean_ret_delay": 0.00010665159421747245,
+    "mean_ret_slippage": 0.0001152819216057628,
+    "mean_ret_missed_trades": 0.00010080601888116274,
+    "worst_neighbour_ratio": null,
+    "fails": 0
+   },
+   "notes": []
+  },
+  "G6": {
+   "gate": "G6",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "lockbox not opened"
+   ]
+  }
+ },
+ "stats": {
+  "n_days": 1644,
+  "n_trades": 558,
+  "ppy": 365.25,
+  "sr_ann": 1.47874936682655,
+  "mean_ret": 0.00011622143246061567,
+  "g1_ok": true,
+  "placebo_mean_sr": 0.2554729799508676,
+  "timing_p": 0.3333333333333333,
+  "g2_ok": true,
+  "breakeven_cost_mult": 17.530982924129336,
+  "thin": false,
+  "has_grid": true,
+  "pbo": 0.5104895104895105,
+  "median_oos_sr": 1.1607561672395792,
+  "oos_neg_share": 0.07142857142857142,
+  "dsr": 0.2561947908349773,
+  "psr0": 0.9988008459985565,
+  "trim_ok": true,
+  "n_eff": 11.608869959281323,
+  "sr_se_ann": 0.4854386727061328,
+  "skew": 0.4970291178012245,
+  "kurt": 22.718104821561884,
+  "rho": 0.032834675555352785,
+  "var_trials": 0.0013239125646523774,
+  "n_used": 117.0,
+  "trials_avg_corr": 0.11213610563916174,
+  "g5_fails": 0,
+  "max_year_share": 0.3710940908753441,
+  "n_selections": 117.0,
+  "selection_bias_sr": 1.25930165688173,
+  "shrunk_sr": 0.0
+ },
+ "verdict": {
+  "label": "PARK",
+  "grade": "F",
+  "planning_sharpe": 0.0,
+  "reasons": [
+   "looks profitable alone but not after allowing for the number of trials or the length of history; needs more evidence"
+  ]
+ },
+ "created": "2026-11-10T13:39:43Z"
+}

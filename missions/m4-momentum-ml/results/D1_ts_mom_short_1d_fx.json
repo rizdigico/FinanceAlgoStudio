@@ -1,0 +1,53 @@
+[
+ {
+  "params": {
+   "weeks": 1,
+   "side": "short"
+  },
+  "sharpe_0x": -0.324,
+  "sharpe_0.25x": -0.371,
+  "sharpe_1x": -0.511,
+  "trades": 788,
+  "days": 1761,
+  "max_drawdown": 0.2253,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.016,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d"
+ },
+ {
+  "params": {
+   "weeks": 4,
+   "side": "short"
+  },
+  "sharpe_0x": -0.357,
+  "sharpe_0.25x": -0.384,
+  "sharpe_1x": -0.465,
+  "trades": 397,
+  "days": 1761,
+  "max_drawdown": 0.2168,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0203,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d"
+ },
+ {
+  "params": {
+   "weeks": 2,
+   "side": "short"
+  },
+  "sharpe_0x": -0.388,
+  "sharpe_0.25x": -0.421,
+  "sharpe_1x": -0.521,
+  "trades": 551,
+  "days": 1761,
+  "max_drawdown": 0.2245,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0208,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d"
+ }
+]

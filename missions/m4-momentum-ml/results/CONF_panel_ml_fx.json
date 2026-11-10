@@ -1,0 +1,67 @@
+[
+ {
+  "params": {
+   "horizon": 5,
+   "model": "logit",
+   "threshold": 0.05,
+   "_window": "fulldev"
+  },
+  "sharpe_0x": 0.484,
+  "sharpe_0.25x": 0.403,
+  "sharpe_1x": 0.158,
+  "trades": 399,
+  "days": 2788,
+  "max_drawdown": 0.1528,
+  "breakeven_cost_mult": 1.48,
+  "gross_ann_return": 0.0235,
+  "strategy": "panel_ml",
+  "universe": "fx",
+  "freq": "1d",
+  "slices": {
+   "disc": {
+    "sharpe_0x": 0.54,
+    "sharpe_0.25x": 0.466,
+    "sharpe_1x": 0.246
+   },
+   "conf": {
+    "sharpe_0x": 0.396,
+    "sharpe_0.25x": 0.301,
+    "sharpe_1x": 0.015
+   }
+  },
+  "years": 9.5,
+  "trades_per_year_per_symbol": 8.4,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": 0.444,
+    "sharpe_0.25x": 0.394,
+    "sharpe_1x": 0.243,
+    "trades_per_year": 8.8
+   },
+   "XAUUSD": {
+    "sharpe_0x": -0.157,
+    "sharpe_0.25x": -0.212,
+    "sharpe_1x": -0.38,
+    "trades_per_year": 9.8
+   },
+   "US500": {
+    "sharpe_0x": 0.62,
+    "sharpe_0.25x": 0.564,
+    "sharpe_1x": 0.398,
+    "trades_per_year": 8.5
+   },
+   "USTEC": {
+    "sharpe_0x": 0.539,
+    "sharpe_0.25x": 0.491,
+    "sharpe_1x": 0.349,
+    "trades_per_year": 6.7
+   },
+   "UK100": {
+    "sharpe_0x": 0.037,
+    "sharpe_0.25x": -0.02,
+    "sharpe_1x": -0.19,
+    "trades_per_year": 8.1
+   }
+  }
+ }
+]

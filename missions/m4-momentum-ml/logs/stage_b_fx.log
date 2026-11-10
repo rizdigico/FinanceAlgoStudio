@@ -1,0 +1,41 @@
+
+== B1_lgbm_dir_1d_fx  [fx 1d panel_ml]  11s  -> B1_lgbm_dir_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 2, "threshold": 0.02}                            0.52   0.44   0.18     20.1   1.53    0.037
+{"horizon": 2, "threshold": 0.05}                            0.36   0.28   0.06     15.2   1.20    0.016
+{"horizon": 10, "threshold": 0.05}                           0.29   0.23   0.05      5.9   1.23    0.021
+{"horizon": 10, "threshold": 0.02}                           0.20   0.13  -0.08      7.0   0.72    0.016
+{"horizon": 5, "threshold": 0.02}                            0.06  -0.02  -0.27     11.4   0.18    0.004
+{"horizon": 5, "threshold": 0.05}                           -0.12  -0.18  -0.37      9.6   0.00   -0.007
+  per symbol, {"horizon": 2, "threshold": 0.02}
+    EURUSD    gross  -0.18  0.25x  -0.26  1x  -0.49  trades/y 25.3
+    XAUUSD    gross   0.76  0.25x   0.69  1x   0.48  trades/y 24.2
+    US500     gross   0.27  0.25x   0.22  1x   0.04  trades/y 18.0
+    USTEC     gross   0.62  0.25x   0.58  1x   0.47  trades/y 16.5
+    UK100     gross   0.10  0.25x   0.04  1x  -0.15  trades/y 16.7
+
+== B2_logit_dir_1d_fx  [fx 1d panel_ml]  2s  -> B2_logit_dir_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 5, "model": "logit", "threshold": 0.05}          0.54   0.47   0.25      9.1   1.84    0.026
+{"horizon": 5, "model": "logit", "threshold": 0.02}          0.33   0.24  -0.01     10.3   0.96    0.020
+
+== B3_lgbm_vsr_1d_fx  [fx 1d panel_ml]  2s  -> B3_lgbm_vsr_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 5, "model": "lgbm_reg", "label": "vsr", "threshold": 0.1}   0.26   0.20   0.01      9.7   1.04    0.013
+{"horizon": 5, "model": "lgbm_reg", "label": "vsr", "threshold": 0.05}   0.02  -0.06  -0.29     13.3   0.07    0.001
+
+== B4_lgbm_dir_4h_fx  [fx 4h panel_ml]  10s  -> B4_lgbm_dir_4h_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 6, "threshold": 0.03, "train_stride": 3}         0.28   0.18  -0.11     34.2   0.72    0.013
+{"horizon": 18, "threshold": 0.03, "train_stride": 3}        0.25   0.16  -0.09     16.2   0.74    0.014
+
+== B5_ml_filter_trend_1d_fx  [fx 1d ml_filter_trend]  2s  -> B5_ml_filter_trend_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 12, "horizon": 5, "threshold": 0.0}                0.29   0.19  -0.10     10.9   0.75    0.013
+{"weeks": 12, "horizon": 5, "threshold": 0.02}               0.16   0.08  -0.18      9.5   0.48    0.006
+  per symbol, {"weeks": 12, "horizon": 5, "threshold": 0.0}
+    EURUSD    gross   0.16  0.25x   0.10  1x  -0.10  trades/y 15.8
+    XAUUSD    gross   0.67  0.25x   0.62  1x   0.49  trades/y 10.8
+    US500     gross   0.06  0.25x   0.00  1x  -0.18  trades/y 9.0
+    USTEC     gross   0.29  0.25x   0.24  1x   0.09  trades/y 8.2
+    UK100     gross  -0.51  0.25x  -0.57  1x  -0.77  trades/y 10.7

@@ -1,6 +1,6 @@
 # Mission m3-sessions: Session, time-of-day and calendar effects on index CFDs, gold and EURUSD
 
-Created 2026-11-10. Status: open.
+Created 2026-11-10. Status: closed 2026-11-10 (no validated edge; one candidate parked).
 
 ## Hypothesis
 Returns on index CFDs, XAUUSD and EURUSD are not uniform over the clock and calendar (overnight vs cash-session drift, gold Asian/London drift and fixes, first-half-hour momentum, FX quiet-hour reversion, turn of month, weekday, post-gap reversal); some of this survives realistic costs.
@@ -47,7 +47,7 @@ Overnight drift in equity indices: inventory/risk-premium compensation for deale
   10. `pre_eu_drift` (L): long 07:00-08:00 London on US500+USTEC+UK100 (found as a t~4 hourly cell
      in three correlated series, one effect); 1 config.
   11. `post_fix_long` (L): long EURUSD 16:00-16:30 London (found as t=3.9 cell); 1 config.
-- Deliberately NOT traded: the hour that straddles the daily FX/CFD roll (EURUSD and gold hour 23 London,
+- Deliberately NOT traded: the hours at or just after the daily FX/CFD roll (EURUSD and gold 23:00-24:00 London,
   JP225 07:00 Tokyo; t 4-5 in the descriptive table). That is where real spreads are widest and quotes
   are least reliable, so a constant modelled spread would flatter any result; treated as a probable artifact.
   Month-end USD rebalancing flows (needs a cross-asset aux input) is descriptive only.
@@ -62,7 +62,21 @@ Dated notes: what was tried, what was learned, what was abandoned and why.
 
 - 2026-11-10: Descriptive tables on DISCOVERY data only (describe.py, verify_sessions.py, no engine, no trials):
   `tables/DESCRIPTIVE.md`. Read before writing the scope above: the L-tagged ideas come from those tables.
+- 2026-11-10: Strategies written (`strategies.py`), entry/exit local times and truncation-causality checked (`check_strategies.py`).
+  JP225 cannot be evaluated by `StoreProvider` (no USDJPY on disk): mission-local `Prov` subclass uses a constant JPY rate (return stream invariant to it).
+- 2026-11-10: Discovery scans, 62 configurations (`run1.py`..`run3.py`, `results/scan_log.jsonl`, `tables/RESULTS_ALL.md`). Best gross Sharpe
+  1.56 (EURUSD drift), 1.45 (pre-EU drift, L), 1.36 (Mon+Tue overnight, L). Only Mon+Tue overnight, turn of month and gold turn of month were
+  profitable at 1x; the literature turn-of-month window (pre 1, post 3) was the worst of its grid.
+- 2026-11-10: Confirmation, once each (`confirm.py`): weekday overnight FAILED (0.32 / 0.07 / -0.69), gold TOM FAILED (0.18 / 0.14 / 0.00),
+  EURUSD drift FAILED (0.20 / -0.24 / -1.57), TOM INDEX4 pre 0 post 2 held (1.02 / 0.97 / 0.81).
+- 2026-11-10: `validate` on TOM INDEX4 pre 0 post 2 over 2015-2024.06 at full costs, grid = the 6-config TOM grid: PARK, grade F, planning Sharpe 0
+  (G3: deflated Sharpe about 0 after 62 trials, profit depends on best 1% of days). Lockbox not opened.
 
 ## Outcome
-Verdicts are written to `verdicts/` by the gauntlet. Summarise here when the mission closes,
-including what did NOT work.
+No edge validated. 62 configurations scanned on 2015-2020 (gross, 0.25x and 1x costs), 4 candidates confirmed on 2021-2024, 1 gauntlet run.
+Confirmation: Mon+Tue index overnight (found by looking), gold turn of month (found by looking) and the EURUSD Breedon-Ranaldo European-hours drift
+all FAILED; turn of month on US500/USTEC/UK100/JP225 (first two sessions of the month) held and was PARKED (grade F, planning Sharpe 0.00) by
+`validate`. Everything with a short window (gold fixes, EURUSD quiet-hour reversion, post-fix and pre-open drifts, gap fade, opening-range breakout,
+first-to-last half-hour momentum) is unprofitable at the lab's costs (break-even 0.0x to 0.7x) and was not confirmed. Index returns accrue overnight rather
+than in the cash session in 2015-2020 (gross Sharpe 0.3 to 1.2 per index) but the lab's financing (1.5 bps/night) alone is nearly half of that edge; that
+headline idea was not given a confirmation slot because it loses at 1x. Full write-up: `REPORT.md`; verdict: `verdicts/tom_INDEX4_pre0_post2.md`.

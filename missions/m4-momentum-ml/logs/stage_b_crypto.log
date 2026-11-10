@@ -1,0 +1,55 @@
+
+== B1_lgbm_dir_1d_crypto  [crypto 1d panel_ml]  13s  -> B1_lgbm_dir_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 2, "threshold": 0.05}                            0.71   0.69   0.63     28.5   9.09    0.050
+{"horizon": 2, "threshold": 0.02}                            0.70   0.69   0.64     30.5  10.88    0.067
+{"horizon": 10, "threshold": 0.02}                           0.24   0.24   0.23      7.3  19.67    0.030
+{"horizon": 10, "threshold": 0.05}                           0.14   0.14   0.13      6.7  12.01    0.017
+{"horizon": 5, "threshold": 0.05}                            0.09   0.08   0.06     12.1   2.92    0.007
+{"horizon": 5, "threshold": 0.02}                            0.04   0.03   0.01     13.7   1.38    0.004
+  per symbol, {"horizon": 2, "threshold": 0.05}
+    BTCUSDT   gross   0.30  0.25x   0.28  1x   0.24  trades/y 26.3
+    ETHUSDT   gross   0.64  0.25x   0.62  1x   0.58  trades/y 31.0
+    SOLUSDT   gross  -0.04  0.25x  -0.05  1x  -0.08  trades/y 27.6
+    BNBUSDT   gross   0.58  0.25x   0.56  1x   0.51  trades/y 29.3
+    XRPUSDT   gross   0.44  0.25x   0.42  1x   0.38  trades/y 29.3
+    DOGEUSDT  gross   1.06  0.25x   1.05  1x   1.04  trades/y 29.3
+    ADAUSDT   gross   0.34  0.25x   0.33  1x   0.29  trades/y 26.3
+    LINKUSDT  gross   0.03  0.25x   0.02  1x  -0.02  trades/y 27.0
+    AVAXUSDT  gross   1.23  0.25x   1.22  1x   1.19  trades/y 30.0
+    LTCUSDT   gross  -0.22  0.25x  -0.24  1x  -0.29  trades/y 27.6
+    BCHUSDT   gross   0.26  0.25x   0.25  1x   0.20  trades/y 29.3
+    DOTUSDT   gross  -0.01  0.25x  -0.03  1x  -0.08  trades/y 29.3
+
+== B2_logit_dir_1d_crypto  [crypto 1d panel_ml]  2s  -> B2_logit_dir_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 5, "model": "logit", "threshold": 0.05}         -0.73  -0.74  -0.76     10.7   0.00   -0.058
+{"horizon": 5, "model": "logit", "threshold": 0.02}         -1.03  -1.04  -1.05     11.8   0.00   -0.181
+
+== B3_lgbm_vsr_1d_crypto  [crypto 1d panel_ml]  3s  -> B3_lgbm_vsr_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 5, "model": "lgbm_reg", "label": "vsr", "threshold": 0.05}   0.17   0.16   0.15      9.9   9.69    0.020
+{"horizon": 5, "model": "lgbm_reg", "label": "vsr", "threshold": 0.1}   0.10   0.10   0.09     10.1   5.47    0.011
+
+== B4_lgbm_dir_4h_crypto  [crypto 4h panel_ml]  11s  -> B4_lgbm_dir_4h_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"horizon": 6, "threshold": 0.03, "train_stride": 3}         1.03   0.98   0.85     71.7   5.71    0.076
+{"horizon": 18, "threshold": 0.03, "train_stride": 3}       -0.17  -0.18  -0.21     18.7   0.00   -0.018
+
+== B5_ml_filter_trend_1d_crypto  [crypto 1d ml_filter_trend]  2s  -> B5_ml_filter_trend_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 2, "horizon": 5, "threshold": 0.02}                1.48   1.47   1.41     18.8  19.65    0.074
+{"weeks": 2, "horizon": 5, "threshold": 0.0}                 1.07   1.05   1.00     20.8  16.22    0.069
+  per symbol, {"weeks": 2, "horizon": 5, "threshold": 0.02}
+    BTCUSDT   gross   1.13  0.25x   1.12  1x   1.08  trades/y 17.0
+    ETHUSDT   gross   1.37  0.25x   1.36  1x   1.33  trades/y 17.0
+    SOLUSDT   gross   1.05  0.25x   1.04  1x   1.02  trades/y 19.3
+    BNBUSDT   gross   0.33  0.25x   0.31  1x   0.26  trades/y 18.6
+    XRPUSDT   gross   1.36  0.25x   1.35  1x   1.33  trades/y 20.3
+    DOGEUSDT  gross   1.03  0.25x   1.02  1x   0.99  trades/y 22.6
+    ADAUSDT   gross   0.41  0.25x   0.39  1x   0.35  trades/y 18.3
+    LINKUSDT  gross   0.06  0.25x   0.05  1x   0.01  trades/y 19.6
+    AVAXUSDT  gross   1.05  0.25x   1.05  1x   1.03  trades/y 16.6
+    LTCUSDT   gross   0.27  0.25x   0.25  1x   0.21  trades/y 18.6
+    BCHUSDT   gross   0.85  0.25x   0.84  1x   0.81  trades/y 16.3
+    DOTUSDT   gross   0.19  0.25x   0.17  1x   0.12  trades/y 21.0

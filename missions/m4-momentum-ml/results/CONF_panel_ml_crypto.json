@@ -1,0 +1,108 @@
+[
+ {
+  "params": {
+   "horizon": 2,
+   "threshold": 0.02,
+   "_window": "fulldev"
+  },
+  "sharpe_0x": 0.842,
+  "sharpe_0.25x": 0.82,
+  "sharpe_1x": 0.752,
+  "trades": 1852,
+  "days": 1644,
+  "max_drawdown": 0.1401,
+  "breakeven_cost_mult": 9.36,
+  "gross_ann_return": 0.0792,
+  "strategy": "panel_ml",
+  "universe": "crypto",
+  "freq": "1d",
+  "slices": {
+   "disc": {
+    "sharpe_0x": 0.696,
+    "sharpe_0.25x": 0.68,
+    "sharpe_1x": 0.632
+   },
+   "conf": {
+    "sharpe_0x": 1.145,
+    "sharpe_0.25x": 1.109,
+    "sharpe_1x": 1.0
+   }
+  },
+  "years": 4.5,
+  "trades_per_year_per_symbol": 34.3,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": -0.313,
+    "sharpe_0.25x": -0.33,
+    "sharpe_1x": -0.382,
+    "trades_per_year": 30.0
+   },
+   "ETHUSDT": {
+    "sharpe_0x": 0.511,
+    "sharpe_0.25x": 0.492,
+    "sharpe_1x": 0.436,
+    "trades_per_year": 36.9
+   },
+   "SOLUSDT": {
+    "sharpe_0x": 0.49,
+    "sharpe_0.25x": 0.476,
+    "sharpe_1x": 0.435,
+    "trades_per_year": 36.4
+   },
+   "BNBUSDT": {
+    "sharpe_0x": 0.642,
+    "sharpe_0.25x": 0.619,
+    "sharpe_1x": 0.551,
+    "trades_per_year": 34.9
+   },
+   "XRPUSDT": {
+    "sharpe_0x": 0.765,
+    "sharpe_0.25x": 0.75,
+    "sharpe_1x": 0.703,
+    "trades_per_year": 34.9
+   },
+   "DOGEUSDT": {
+    "sharpe_0x": 1.317,
+    "sharpe_0.25x": 1.309,
+    "sharpe_1x": 1.285,
+    "trades_per_year": 32.9
+   },
+   "ADAUSDT": {
+    "sharpe_0x": 0.954,
+    "sharpe_0.25x": 0.936,
+    "sharpe_1x": 0.883,
+    "trades_per_year": 34.4
+   },
+   "LINKUSDT": {
+    "sharpe_0x": 0.155,
+    "sharpe_0.25x": 0.137,
+    "sharpe_1x": 0.081,
+    "trades_per_year": 37.8
+   },
+   "AVAXUSDT": {
+    "sharpe_0x": 0.571,
+    "sharpe_0.25x": 0.561,
+    "sharpe_1x": 0.53,
+    "trades_per_year": 30.7
+   },
+   "LTCUSDT": {
+    "sharpe_0x": 0.214,
+    "sharpe_0.25x": 0.197,
+    "sharpe_1x": 0.145,
+    "trades_per_year": 35.8
+   },
+   "BCHUSDT": {
+    "sharpe_0x": 0.341,
+    "sharpe_0.25x": 0.326,
+    "sharpe_1x": 0.282,
+    "trades_per_year": 33.5
+   },
+   "DOTUSDT": {
+    "sharpe_0x": 0.421,
+    "sharpe_0.25x": 0.403,
+    "sharpe_1x": 0.349,
+    "trades_per_year": 33.3
+   }
+  }
+ }
+]
