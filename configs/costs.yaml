@@ -29,6 +29,15 @@ asset_class:
 symbol:
   BTCUSDT: {spread_bps: 0.5, slippage_bps: 0.5}
   ETHUSDT: {spread_bps: 0.8, slippage_bps: 0.5}
+  # XAUUSD: dollar-based ESTIMATE for a typical prop / raw-spread account, set 2026-11-10 on the
+  # owner's instruction to use estimates (no measured fills exist yet). Spread $0.25 an ounce,
+  # commission $7 per 100 oz lot round turn ($0.035 an ounce a side), slippage 3 cents a fill:
+  # about $0.38 an ounce round trip. Sources and ranges: missions/g1-xauusd/research/RESEARCH.md
+  # section 6. Gold costs are closer to a fixed dollar amount than to a percentage of price,
+  # which the earlier 3 bps model overcharged at today's prices. Known optimism: spreads are
+  # wider in Asian hours, at the 17:00 New York rollover and around US releases. Gates G2
+  # (1.5x and 2x costs) and G8 (measured fills) are the checks on this number.
+  XAUUSD:  {spread_bps: 0.0, spread_abs: 0.25, commission_bps: 0.0, commission_per_unit: 0.035, slippage_ticks: 3}
   EURUSD:  {spread_bps: 1.0}
   USDJPY:  {spread_bps: 1.0}
   GBPUSD:  {spread_bps: 1.2}

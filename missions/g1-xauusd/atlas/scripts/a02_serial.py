@@ -257,6 +257,7 @@ for tf, fr in [("1m", m.assign(ret=m["r1"])), ("5m", f5), ("1h", f1h)]:
             row[f"t{key}"] = rho / se
         rows.append(row)
 SS_ = pd.DataFrame(rows)
+SS_ = SS_[SS_["n"] > 0]
 C.save_table(SS_, "t02_acf_by_session", title="Lag-1 return autocorrelation by session at 1m, 5m, 1h",
              K=[len(SS_), 3 * len(SS_)], note="Consecutive bars inside the same session only.")
 

@@ -228,17 +228,18 @@ def bars_to_frame(bars: BarData) -> pl.DataFrame:
     )
 
 
-def _apply_synthetic_spread(bars: BarData, spread_bps: float) -> BarData:
-    """bid = p - half, ask = p + half with half = spread_bps * 1e-4 * p / 2, per price field."""
-    if spread_bps == 0.0:
+def _apply_synthetic_spread(bars: BarData, spread_bps: float, spread_abs: float = 0.0) -> BarData:
+    """bid = p - half, ask = p + half with half = (spread_bps * 1e-4 * p + spread_abs) / 2."""
+    if spread_bps == 0.0 and spread_abs == 0.0:
         return bars
     k = spread_bps * 1e-4 / 2.0
+    h = spread_abs / 2.0
     out = {}
     for f in ("o", "h", "l", "c"):
         b = getattr(bars, f"bid_{f}")
         a = getattr(bars, f"ask_{f}")
-        out[f"bid_{f}"] = b - k * b
-        out[f"ask_{f}"] = a + k * a
+        out[f"bid_{f}"] = b - k * b - h
+        out[f"ask_{f}"] = a + k * a + h
     return BarData(symbol=bars.symbol, freq=bars.freq, ts=bars.ts, volume=bars.volume, **out)
 
 
@@ -263,7 +264,8 @@ def _load(
     if cap_ns is not None and len(bars) and int(bars.ts[-1]) >= cap_ns:  # belt and braces
         bars = bars.slice(0, int(np.searchsorted(bars.ts, cap_ns, side="left")))
     if not inst.bid_ask:
-        bars = _apply_synthetic_spread(bars, _cfg.cost_model(symbol).spread_bps)
+        _cm = _cfg.cost_model(symbol)
+        bars = _apply_synthetic_spread(bars, _cm.spread_bps, _cm.spread_abs)
     if freq != BASE_FREQ:
         bars = resample(bars, freq)
     return bars

@@ -364,3 +364,64 @@ def causal_regime(s: pd.Series, short: int = 5, lookback: int = 250, minp: int =
     out[(r > 1 / 3) & (r < 2 / 3)] = "mid"
     out[r >= 2 / 3] = "high"
     return out
+
+
+# ----------------------------------------------------------------------------- HAC helpers
+def nw_mean_t(x, lags: int = 5):
+    """(n, mean, se, t) with a Newey-West (Bartlett) long-run variance."""
+    x = np.asarray(x, float)
+    x = x[np.isfinite(x)]
+    n = len(x)
+    if n < 20:
+        return n, np.nan, np.nan, np.nan
+    mu = x.mean()
+    e = x - mu
+    s = np.sum(e * e) / n
+    for l in range(1, lags + 1):
+        s += 2 * (1 - l / (lags + 1.0)) * np.sum(e[l:] * e[:-l]) / n
+    se = np.sqrt(max(s, 0) / n)
+    return n, mu, se, (mu / se if se > 0 else np.nan)
+
+
+def ols_nw(y, X, lags: int = 5):
+    """OLS with intercept; returns (beta, t_stats(NW), r2). X is (n,k) or (n,)."""
+    y = np.asarray(y, float)
+    X = np.asarray(X, float)
+    if X.ndim == 1:
+        X = X[:, None]
+    ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
+    y, X = y[ok], X[ok]
+    Z = np.column_stack([np.ones(len(y)), X])
+    ZtZi = np.linalg.inv(Z.T @ Z)
+    b = ZtZi @ Z.T @ y
+    e = y - Z @ b
+    G = Z * e[:, None]
+    S = G.T @ G
+    for l in range(1, lags + 1):
+        w = 1 - l / (lags + 1.0)
+        Gl = G[l:].T @ G[:-l]
+        S += w * (Gl + Gl.T)
+    V = ZtZi @ S @ ZtZi
+    se = np.sqrt(np.diag(V))
+    r2 = 1 - np.sum(e**2) / np.sum((y - y.mean()) ** 2)
+    return b, b / se, r2
+
+
+# ----------------------------------------------------------------------------- matched baselines
+def hier_match(ev: pd.DataFrame, pool: pd.DataFrame, levels: list, valcols: list, mincnt: int = 15):
+    """Baseline means for each event row from the finest stratum (list of key columns, fine -> coarse) that holds at
+    least ``mincnt`` pool rows.  Returns a DataFrame indexed like ``ev`` with the baseline mean of each value column,
+    the pool count used ('b_cnt') and the level index used ('lvl', -1 if unmatched)."""
+    out = pd.DataFrame(np.nan, index=ev.index, columns=valcols + ["b_cnt"])
+    out["lvl"] = -1
+    for li, keys in enumerate(levels):
+        agg = pool.groupby(keys)[valcols].mean()
+        agg["b_cnt"] = pool.groupby(keys).size()
+        agg = agg.reset_index()
+        mg = ev[keys].reset_index(drop=True).merge(agg, on=keys, how="left")
+        mg.index = ev.index
+        need = (out["lvl"] < 0) & (mg["b_cnt"].fillna(0) >= mincnt)
+        for cname in valcols + ["b_cnt"]:
+            out.loc[need, cname] = mg.loc[need, cname]
+        out.loc[need, "lvl"] = li
+    return out

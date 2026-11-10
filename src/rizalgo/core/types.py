@@ -212,6 +212,7 @@ class CostModel:
     slippage_ticks: float = 0.0  # adverse ticks on market and stop fills
     slippage_bps: float = 0.0  # adverse slippage as bps of price (added to the tick figure)
     spread_bps: float = 0.0  # synthetic spread for trade-bar sources (full spread)
+    spread_abs: float = 0.0  # synthetic spread in price units (full spread), added to the bps part
     swap_long_bps_day: float = 0.0  # financing cost per day held long, bps of notional
     swap_short_bps_day: float = 0.0  # same for shorts (negative = you receive)
 

@@ -1,0 +1,11 @@
+stat,value
+AR(1) coefficient of daily log RV,0.6874461871011168
+"half-life of a log-RV shock (days), AR(1)",1.849518340951177
+"HAR forecast: R2 in variance levels (OOS, vs expanding mean)",0.4559793859368213
+HAR forecast: Mincer-Zarnowitz slope (OOS),1.0651578111917008
+"HAR forecast: Mincer-Zarnowitz R2 (OOS, log)",0.6097385980642662
+"corr(Asia move 20-03 NY, rest-of-day move 03-17 NY)",0.018160321373052526
+  robust t of that correlation,0.5360577433410811
+corr of variance profile 2015-17 vs 2018-19,0.9885588640014301
+corr of variance profile 2015-17 vs 2020-21,0.9721627413739471
+corr of variance profile 2018-19 vs 2020-21,0.9625496169474775

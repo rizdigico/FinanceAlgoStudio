@@ -166,6 +166,22 @@ made in the same change as a strategy that benefits from it.
   now a martingale, and measured financing follows the surrogate price level. No strategy's
   verdict depended on it: every m2-m4 candidate passed G1 and was parked on other grounds.
 
+- 1.1 (2026-11-10): added the **holdout path** (`lab.confirm`, `run_holdout_gauntlet`), for
+  missions that search widely. Exploration is confined to a discovery period; a candidate is
+  then judged on a confirmation window the search never saw. G1 uses all development data; G2,
+  G3 and G5 use the confirmation window only; G4 does not apply; G3 is charged for the
+  mission's declared budget of confirmation looks, not for the number of configurations
+  explored. By default the edge is measured net of holding the asset at the strategy's own
+  average exposure, so that only timing counts. Thresholds are unchanged. Calibrated with the
+  rest of the standard (best-of-100 data-mined strategies taken through the path: 3.3%
+  accepted at zero costs, 0% at real costs; planted edges accepted 13%, 38%, 67% and 82% of
+  the time at true Sharpe 0.5, 1.0, 1.5 and 2.0). `docs/CALIBRATION_REPORT.md` has the run.
+- Cost model, XAUUSD (2026-11-10): changed from 3 bps spread plus 0.35 bps commission a side
+  to a dollar-based estimate ($0.25 spread, $0.035 an ounce a side commission, 3 cents
+  slippage a fill; about $0.38 round trip), on the owner's instruction to use estimates.
+  Made before any gold candidate existed. It is an estimate from published broker and prop
+  figures, not a measurement; `configs/costs.yaml` records the basis.
+
 ## Differences from `docs/BUILD_PLAN.md` section 6
 
 1. A negative trimmed Sharpe costs one grade instead of failing outright, and each G5 failure

@@ -468,7 +468,8 @@ def test_real_config_maps_fx_metals_energy_to_lse_mid_prices():
         if i.vendor == "lse":
             m, sym = lse.split_vendor_symbol(i.vendor_symbol)
             assert m in ("forex", "commodities") and not i.bid_ask
-            assert cfg.cost_model(s).spread_bps > 0, f"{s} needs a synthetic spread"
+            cm = cfg.cost_model(s)
+            assert cm.spread_bps > 0 or cm.spread_abs > 0, f"{s} needs a synthetic spread"
     assert insts["US30"].vendor == "dukascopy" and insts["US30"].bid_ask
 
 

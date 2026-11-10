@@ -1,0 +1,6 @@
+term,coef,t_NW,note
+const,0.8361179389845931,3.5887127258424667,dependent: log next-day range; n=1733; R2=0.237
+log range today,0.10970895793419772,2.4941955565268175,dependent: log next-day range; n=1733; R2=0.237
+log 20d avg range,0.6998238904975111,12.241163291706862,dependent: log next-day range; n=1733; R2=0.237
+NR7 dummy,-0.0034256927586871076,-0.10740001062000386,dependent: log next-day range; n=1733; R2=0.237
+range<=60% dummy,0.09595366035666458,2.6172457870800283,dependent: log next-day range; n=1733; R2=0.237

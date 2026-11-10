@@ -584,8 +584,14 @@ def fair_value_gaps(
     a = np.full(n, np.nan) if atr_arr is None else _f(atr_arr)
     return FVGResult(
         *_fvg_kernel(
-            _f(high), _f(low), _f(close), a, float(min_size), float(min_atr),
-            int(max_age), int(max_active),
+            _f(high),
+            _f(low),
+            _f(close),
+            a,
+            float(min_size),
+            float(min_atr),
+            int(max_age),
+            int(max_active),
         )  # fmt: skip
     )
 
@@ -817,9 +823,18 @@ def order_blocks(
         disp = displacement(open_, high, low, close, atr_arr, k, close_frac)
     return OrderBlocks(
         *_ob_kernel(
-            _f(open_), _f(high), _f(low), _f(close), ms.bos, ms.choch,
+            _f(open_),
+            _f(high),
+            _f(low),
+            _f(close),
+            ms.bos,
+            ms.choch,
             np.ascontiguousarray(disp, dtype=np.int8),
-            int(ob_lookback), int(disp_lookback), int(max_age), int(max_active), bool(use_body),
+            int(ob_lookback),
+            int(disp_lookback),
+            int(max_age),
+            int(max_active),
+            bool(use_body),
         )  # fmt: skip
     )
 
@@ -887,7 +902,7 @@ class EqualLevels(NamedTuple):
                                   (level = highest member), its member count, and bars since its
                                   latest member was confirmed (-1 none)
     eqh_new                       a swing confirmed on this bar joined a pool (pool now >= 2)
-    eqh_swept                     a pool of >= 2 was taken out this bar (high > level)
+    eqh_swept                     a pool of >= 2 was taken out this bar (high > level + tol)
     eqh_swept_level               the level of the highest pool swept this bar (NaN none)
     eql_*                         the same for lows (level = lowest member, nearest at or below)
     """
@@ -935,7 +950,7 @@ def _eq_kernel(high, low, close, sh_new, sh_p, sl_new, sl_p, tol, max_age, max_p
         k = 0
         for g in range(hm):
             keep = True
-            if high[i] > hl[g]:
+            if high[i] > hl[g] + tol[i]:
                 keep = False
                 if hc[g] >= 2:
                     eh_sw[i] = True
@@ -980,7 +995,7 @@ def _eq_kernel(high, low, close, sh_new, sh_p, sl_new, sl_p, tol, max_age, max_p
         k = 0
         for g in range(lm):
             keep = True
-            if low[i] < ll[g]:
+            if low[i] < ll[g] - tol[i]:
                 keep = False
                 if lc[g] >= 2:
                     el_sw[i] = True
@@ -1060,8 +1075,9 @@ def equal_levels(
 
     A newly confirmed swing joins the closest tracked pool whose level is within
     ``tol + tol_atr * ATR[i]`` (``i`` = confirmation bar), else starts a new pool. A pool dies
-    when price trades beyond its level (sweep) or after ``max_age`` bars without a new member;
-    ``max_pools`` bounds the stack per side. Only pools with >= 2 members are reported.
+    when price trades more than that tolerance beyond its level (sweep: ``high > level + tol``
+    for highs) or after ``max_age`` bars without a new member; ``max_pools`` bounds the stack
+    per side. Only pools with >= 2 members are reported.
     To detect the sweep bar itself use ``eqh_swept_level`` (the pool is already gone from
     ``eqh_level`` on that bar) or ``shift(eqh_level, 1)``.
     Known at: the swing's confirmation bar (members), the sweeping bar (sweeps).
@@ -1072,8 +1088,16 @@ def equal_levels(
         t = t + tol_atr * np.nan_to_num(_f(atr_arr), nan=0.0)
     return EqualLevels(
         *_eq_kernel(
-            _f(high), _f(low), _f(close), sw.sh_new, sw.sh_price, sw.sl_new, sw.sl_price,
-            t, int(max_age), int(max_pools),
+            _f(high),
+            _f(low),
+            _f(close),
+            sw.sh_new,
+            sw.sh_price,
+            sw.sl_new,
+            sw.sl_price,
+            t,
+            int(max_age),
+            int(max_pools),
         )  # fmt: skip
     )
 
