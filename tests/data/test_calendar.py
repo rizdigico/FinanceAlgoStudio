@@ -189,16 +189,16 @@ def test_fomc_press_conference_flag(df):
 
 
 def test_fomc_minutes_three_weeks_after_decision(df):
+    """Minutes come out 3 weeks after the decision; holidays move a few by 1-2 days
+    (2018-07-05, 2020-01-03 after the New Year holiday; 2024-11-26 before Thanksgiving)."""
     dec = df.filter(pl.col("event") == "FOMC")["ts_utc"].dt.date().to_list()
     minutes = df.filter(pl.col("event") == "FOMC_MINUTES")["ts_utc"].dt.date().to_list()
     for d in dec:
-        if d == dt.date(2026, 12, 9):
-            assert dt.date(2026, 12, 30) in minutes
-            continue
         expected = d + dt.timedelta(days=21)
-        # Fed releases minutes 3 weeks after the decision, sometimes a day or two earlier
-        # (2020-06-10 -> 2020-07-01; 2024-12-18 -> 2025-01-08; 2024-11-07 -> 2024-11-26...)
-        assert any(0 <= (expected - m).days <= 3 for m in minutes), d
+        assert any(-2 <= (m - expected).days <= 2 for m in minutes), d
+    exact = sum(d + dt.timedelta(days=21) in minutes for d in dec)
+    assert exact >= 85
+    assert dt.date(2018, 7, 5) in minutes and dt.date(2024, 11, 26) in minutes
 
 
 # ----------------------------------------------------------------------------- hand checks
@@ -475,7 +475,7 @@ def test_in_news_window_accepts_datetime64_and_empty():
     assert cal.in_news_window(t, 0, 0, 1).tolist() == [True]
     assert cal.in_news_window(np.array([], dtype=np.int64), 60, 60).shape == (0,)
     with pytest.raises(ValueError):
-        cal.in_news_window(np.array([1], dtype=np.int64), -1, 0)
+        cal.in_news_window(np.array([ts_ns("2026-03-06T13:30")]), -1, 0)
 
 
 def test_window_mask_logic_with_synthetic_events():
@@ -511,8 +511,8 @@ def test_next_event_and_since_last():
 
 def test_nan_outside_the_calendar_and_warning():
     ev = cal.event_times_ns(1)
-    after = np.array([ev[-1] + 3600 * NS])
-    before = np.array([ev[0] - 3600 * NS])
+    after = np.array([ev[-1] + 400 * 86_400 * NS])
+    before = np.array([ev[0] - 400 * 86_400 * NS])
     with pytest.warns(UserWarning, match="outside the event calendar coverage"):
         assert np.isnan(cal.next_event_in_s(after, 1)[0])
     with pytest.warns(UserWarning):

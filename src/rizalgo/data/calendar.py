@@ -12,7 +12,7 @@ known before the bar (true here by construction) and must not use the release *c
 Tiers: 1 = NFP, CPI, FOMC decisions; 2 = PPI, retail sales, GDP, PCE, ISM, FOMC minutes;
 3 = weekly jobless claims, JOLTS, University of Michigan sentiment.
 
-Coverage is 2015-01-01 through 2026-12-31 (``COVERAGE_START`` / ``COVERAGE_END``). Timestamps
+Coverage is 2015-01-01 through 2026-12-31 (``COVERAGE_START_NS`` / ``COVERAGE_END_NS``, end exclusive). Timestamps
 outside that range have no calendar at all, so the window helpers warn instead of silently
 returning "no news".
 """
