@@ -1,0 +1,55 @@
+horizon 8h: mean fwd return (bps) by funding bucket (bps/8h)
+                      mean  count   h
+fb                                   
+(-1000000000.0, 0.0]   3.7   9069  8h
+(0.0, 0.99]           -6.6   4440  8h
+(0.99, 1.01]           0.6  13824  8h
+(1.01, 3.0]           13.8   2357  8h
+(3.0, 10.0]            6.8   4526  8h
+(10.0, 1000000000.0]  24.4   1663  8h
+corr(f,r)= 0.0121  spearman= -0.0037  corr(z,r)= 0.0021
+cross-sectional (demeaned) corr = -0.0049 spearman -0.019
+ k=2: long-low/short-high fwd 8h spread mean bps=5.8  t=0.90  funding-only (avg F_high-F_low) bps/8h=7.31
+ k=3: long-low/short-high fwd 8h spread mean bps=5.3  t=1.16  funding-only (avg F_high-F_low) bps/8h=5.46
+ k=4: long-low/short-high fwd 8h spread mean bps=4.9  t=1.37  funding-only (avg F_high-F_low) bps/8h=4.34
+
+horizon 24h: mean fwd return (bps) by funding bucket (bps/8h)
+                      mean  count    h
+fb                                    
+(-1000000000.0, 0.0]  14.1   9056  24h
+(0.0, 0.99]          -17.0   4430  24h
+(0.99, 1.01]          -3.4  13811  24h
+(1.01, 3.0]           19.1   2357  24h
+(3.0, 10.0]           36.3   4526  24h
+(10.0, 1000000000.0]  79.0   1663  24h
+corr(f,r)= 0.0094  spearman= -0.0027  corr(z,r)= 0.003
+cross-sectional (demeaned) corr = -0.0111 spearman -0.0235
+ k=2: long-low/short-high fwd 24h spread mean bps=18.8  t=1.56  funding-only (avg F_high-F_low) bps/8h=7.31
+ k=3: long-low/short-high fwd 24h spread mean bps=17.0  t=1.95  funding-only (avg F_high-F_low) bps/8h=5.46
+ k=4: long-low/short-high fwd 24h spread mean bps=11.4  t=1.65  funding-only (avg F_high-F_low) bps/8h=4.34
+
+horizon 72h: mean fwd return (bps) by funding bucket (bps/8h)
+                       mean  count    h
+fb                                     
+(-1000000000.0, 0.0]   42.2   9013  72h
+(0.0, 0.99]           -62.6   4405  72h
+(0.99, 1.01]           -7.3  13780  72h
+(1.01, 3.0]            73.6   2357  72h
+(3.0, 10.0]           112.6   4526  72h
+(10.0, 1000000000.0]  216.3   1663  72h
+corr(f,r)= 0.0231  spearman= 0.0127  corr(z,r)= 0.0125
+cross-sectional (demeaned) corr = -0.0411 spearman -0.0382
+ k=2: long-low/short-high fwd 72h spread mean bps=83.3  t=4.19  funding-only (avg F_high-F_low) bps/8h=7.31
+ k=3: long-low/short-high fwd 72h spread mean bps=64.8  t=4.52  funding-only (avg F_high-F_low) bps/8h=5.46
+ k=4: long-low/short-high fwd 72h spread mean bps=53.1  t=4.57  funding-only (avg F_high-F_low) bps/8h=4.34
+
+cross-sectional std of funding (bps/8h) by year:
+2020    2.96
+2021    2.51
+2022    1.48
+
+rank persistence: autocorr of cross-sectional rank at 3,9,21 lags
+1 0.568
+3 0.446
+9 0.327
+21 0.265

@@ -1,0 +1,198 @@
+
+== A1_ts_mom_1d_crypto  [crypto 1d ts_mom]  5s  -> A1_ts_mom_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 1}                                                 1.65   1.62   1.55     55.9  16.11    0.186
+{"weeks": 2}                                                 1.63   1.61   1.57     35.8  27.33    0.208
+{"weeks": 4}                                                 1.09   1.09   1.07     26.4  58.35    0.374
+{"weeks": 8}                                                 0.83   0.83   0.82     15.5  88.65    0.342
+{"weeks": 12}                                                0.34   0.34   0.34     11.7 117.58    0.341
+  per symbol, {"weeks": 1}
+    BTCUSDT   gross   0.91  0.25x   0.88  1x   0.81  trades/y 60.3
+    ETHUSDT   gross   1.08  0.25x   1.06  1x   1.00  trades/y 60.9
+    SOLUSDT   gross   1.29  0.25x   1.27  1x   1.23  trades/y 45.3
+    BNBUSDT   gross   0.64  0.25x   0.63  1x   0.60  trades/y 64.3
+    XRPUSDT   gross   1.12  0.25x   1.10  1x   1.06  trades/y 64.6
+    DOGEUSDT  gross   0.73  0.25x   0.73  1x   0.71  trades/y 48.6
+    ADAUSDT   gross   1.14  0.25x   1.12  1x   1.07  trades/y 57.3
+    LINKUSDT  gross   1.31  0.25x   1.29  1x   1.24  trades/y 58.9
+    AVAXUSDT  gross   1.38  0.25x   1.38  1x   1.35  trades/y 41.6
+    LTCUSDT   gross   0.48  0.25x   0.46  1x   0.39  trades/y 59.9
+    BCHUSDT   gross   0.59  0.25x   0.57  1x   0.50  trades/y 62.3
+    DOTUSDT   gross   0.12  0.25x   0.10  1x   0.04  trades/y 46.3
+  per symbol, {"weeks": 2}
+    BTCUSDT   gross   1.26  0.25x   1.25  1x   1.21  trades/y 38.3
+    ETHUSDT   gross   0.74  0.25x   0.73  1x   0.70  trades/y 37.3
+    SOLUSDT   gross   1.53  0.25x   1.52  1x   1.51  trades/y 28.6
+    BNBUSDT   gross   0.70  0.25x   0.69  1x   0.67  trades/y 35.6
+    XRPUSDT   gross   1.04  0.25x   1.03  1x   1.01  trades/y 39.0
+    DOGEUSDT  gross   0.74  0.25x   0.74  1x   0.72  trades/y 39.3
+    ADAUSDT   gross   1.51  0.25x   1.50  1x   1.47  trades/y 37.6
+    LINKUSDT  gross   0.18  0.25x   0.17  1x   0.14  trades/y 40.3
+    AVAXUSDT  gross   1.05  0.25x   1.05  1x   1.04  trades/y 24.6
+    LTCUSDT   gross   0.24  0.25x   0.23  1x   0.19  trades/y 40.6
+    BCHUSDT   gross   0.63  0.25x   0.61  1x   0.58  trades/y 35.6
+    DOTUSDT   gross   1.13  0.25x   1.12  1x   1.10  trades/y 33.3
+  per symbol, {"weeks": 4}
+    BTCUSDT   gross   1.14  0.25x   1.13  1x   1.11  trades/y 23.3
+    ETHUSDT   gross   0.66  0.25x   0.65  1x   0.64  trades/y 24.6
+    SOLUSDT   gross   1.60  0.25x   1.59  1x   1.58  trades/y 22.3
+    BNBUSDT   gross   0.66  0.25x   0.66  1x   0.65  trades/y 31.0
+    XRPUSDT   gross   0.96  0.25x   0.95  1x   0.93  trades/y 25.3
+    DOGEUSDT  gross   0.54  0.25x   0.54  1x   0.53  trades/y 25.0
+    ADAUSDT   gross   1.23  0.25x   1.22  1x   1.21  trades/y 24.3
+    LINKUSDT  gross   0.24  0.25x   0.23  1x   0.21  trades/y 30.6
+    AVAXUSDT  gross   0.62  0.25x   0.62  1x   0.62  trades/y 24.0
+    LTCUSDT   gross   0.21  0.25x   0.20  1x   0.18  trades/y 36.0
+    BCHUSDT   gross  -0.12  0.25x  -0.12  1x  -0.15  trades/y 30.0
+    DOTUSDT   gross   1.03  0.25x   1.03  1x   1.02  trades/y 20.6
+
+== A1_ts_mom_4h_crypto  [crypto 4h ts_mom]  4s  -> A1_ts_mom_4h_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 1}                                                 1.66   1.59   1.38    143.0   6.03    0.158
+{"weeks": 2}                                                 1.49   1.45   1.33     86.4  10.03    0.161
+{"weeks": 4}                                                 1.30   1.28   1.23     61.6  17.72    0.230
+{"weeks": 8}                                                 0.76   0.75   0.73     39.9  34.48    0.301
+{"weeks": 12}                                                0.28   0.28   0.28     29.3  53.51    0.337
+  per symbol, {"weeks": 1}
+    BTCUSDT   gross   0.74  0.25x   0.69  1x   0.52  trades/y 155.0
+    ETHUSDT   gross   1.03  0.25x   0.99  1x   0.86  trades/y 148.3
+    SOLUSDT   gross   1.07  0.25x   1.04  1x   0.95  trades/y 110.3
+    BNBUSDT   gross   1.25  0.25x   1.19  1x   1.03  trades/y 146.6
+    XRPUSDT   gross   1.40  0.25x   1.36  1x   1.25  trades/y 149.0
+    DOGEUSDT  gross   0.95  0.25x   0.93  1x   0.86  trades/y 130.6
+    ADAUSDT   gross   1.36  0.25x   1.30  1x   1.15  trades/y 166.3
+    LINKUSDT  gross   0.94  0.25x   0.89  1x   0.77  trades/y 151.0
+    AVAXUSDT  gross   1.49  0.25x   1.47  1x   1.39  trades/y 118.3
+    LTCUSDT   gross   0.27  0.25x   0.21  1x   0.03  trades/y 172.0
+    BCHUSDT   gross   0.53  0.25x   0.47  1x   0.30  trades/y 163.3
+    DOTUSDT   gross   0.31  0.25x   0.27  1x   0.14  trades/y 105.3
+  per symbol, {"weeks": 2}
+    BTCUSDT   gross   1.24  0.25x   1.21  1x   1.10  trades/y 106.3
+    ETHUSDT   gross   0.88  0.25x   0.85  1x   0.78  trades/y 88.0
+    SOLUSDT   gross   1.43  0.25x   1.41  1x   1.36  trades/y 66.0
+    BNBUSDT   gross   0.56  0.25x   0.55  1x   0.51  trades/y 82.3
+    XRPUSDT   gross   1.10  0.25x   1.09  1x   1.03  trades/y 80.0
+    DOGEUSDT  gross   0.95  0.25x   0.93  1x   0.89  trades/y 96.3
+    ADAUSDT   gross   1.02  0.25x   0.99  1x   0.91  trades/y 89.3
+    LINKUSDT  gross   0.10  0.25x   0.08  1x   0.00  trades/y 98.6
+    AVAXUSDT  gross   1.37  0.25x   1.36  1x   1.32  trades/y 59.0
+    LTCUSDT   gross   0.01  0.25x  -0.02  1x  -0.11  trades/y 91.0
+    BCHUSDT   gross   0.28  0.25x   0.25  1x   0.16  trades/y 95.0
+    DOTUSDT   gross   0.73  0.25x   0.71  1x   0.64  trades/y 85.3
+
+== A2_trend_ema_1d_crypto  [crypto 1d trend_ema]  1s  -> A2_trend_ema_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"fast": 10, "slow": 50}                                     0.48   0.48   0.48      7.5 399.10    0.969
+{"fast": 20, "slow": 100}                                    0.41   0.41   0.41      3.2 441.49    0.472
+{"fast": 20, "slow": 200}                                    0.41   0.41   0.40      2.0 437.20    0.286
+{"fast": 50, "slow": 200}                                    0.27   0.27   0.27      1.4 401.64    0.208
+  per symbol, {"fast": 10, "slow": 50}
+    BTCUSDT   gross   0.71  0.25x   0.71  1x   0.70  trades/y 7.3
+    ETHUSDT   gross   0.62  0.25x   0.62  1x   0.61  trades/y 6.0
+    SOLUSDT   gross   0.68  0.25x   0.68  1x   0.68  trades/y 5.7
+    BNBUSDT   gross   0.39  0.25x   0.39  1x   0.38  trades/y 9.7
+    XRPUSDT   gross  -0.10  0.25x  -0.11  1x  -0.11  trades/y 9.3
+    DOGEUSDT  gross   0.44  0.25x   0.44  1x   0.44  trades/y 6.3
+    ADAUSDT   gross   0.65  0.25x   0.65  1x   0.65  trades/y 5.0
+    LINKUSDT  gross  -0.10  0.25x  -0.10  1x  -0.11  trades/y 10.7
+    AVAXUSDT  gross   0.53  0.25x   0.53  1x   0.52  trades/y 7.7
+    LTCUSDT   gross   0.12  0.25x   0.12  1x   0.11  trades/y 8.0
+    BCHUSDT   gross  -0.10  0.25x  -0.10  1x  -0.11  trades/y 10.0
+    DOTUSDT   gross   0.58  0.25x   0.58  1x   0.58  trades/y 5.0
+
+== A2_donchian_1d_crypto  [crypto 1d donchian]  1s  -> A2_donchian_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"entry": 20, "exit": 10}                                    0.98   0.98   0.97      7.7 114.78    0.210
+{"entry": 100, "exit": 40}                                   0.44   0.44   0.44      1.9 549.75    0.389
+{"entry": 55, "exit": 20}                                    0.41   0.41   0.41      3.2 400.00    0.389
+  per symbol, {"entry": 20, "exit": 10}
+    BTCUSDT   gross   0.88  0.25x   0.88  1x   0.88  trades/y 7.7
+    ETHUSDT   gross   0.89  0.25x   0.89  1x   0.88  trades/y 8.3
+    SOLUSDT   gross   0.49  0.25x   0.49  1x   0.49  trades/y 6.0
+    BNBUSDT   gross   0.50  0.25x   0.49  1x   0.49  trades/y 8.7
+    XRPUSDT   gross   0.41  0.25x   0.41  1x   0.41  trades/y 9.0
+    DOGEUSDT  gross   0.41  0.25x   0.41  1x   0.41  trades/y 6.3
+    ADAUSDT   gross   0.49  0.25x   0.49  1x   0.49  trades/y 7.3
+    LINKUSDT  gross   0.04  0.25x   0.04  1x   0.03  trades/y 10.3
+    AVAXUSDT  gross   0.57  0.25x   0.57  1x   0.56  trades/y 5.3
+    LTCUSDT   gross   0.44  0.25x   0.43  1x   0.43  trades/y 8.0
+    BCHUSDT   gross   0.15  0.25x   0.14  1x   0.13  trades/y 8.7
+    DOTUSDT   gross   0.78  0.25x   0.78  1x   0.78  trades/y 6.7
+
+== A3_trend_filter_1d_crypto  [crypto 1d trend_filter]  3s  -> A3_trend_filter_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 4, "thr_in": 0.75}                                 1.33   1.33   1.32      8.9 100.90    0.207
+{"weeks": 2, "thr_in": 0.75}                                 1.25   1.24   1.22     15.2  39.29    0.125
+{"weeks": 2, "thr_in": 1.5}                                  1.04   1.04   1.02      6.7  54.00    0.070
+{"weeks": 4, "thr_in": 1.5}                                  1.04   1.04   1.03      3.9 109.85    0.091
+{"weeks": 8, "thr_in": 1.5}                                  0.81   0.81   0.80      2.4 212.76    0.128
+{"weeks": 8, "thr_in": 0.75}                                 0.78   0.78   0.77      5.2 198.81    0.262
+{"weeks": 4, "thr_in": 2.5}                                  0.76   0.75   0.75      0.9 120.06    0.020
+{"weeks": 8, "thr_in": 2.5}                                  0.71   0.71   0.71      0.6 231.97    0.026
+{"weeks": 2, "thr_in": 2.5}                                  0.59   0.59   0.58      2.0  53.50    0.019
+{"weeks": 12, "thr_in": 1.5}                                 0.35   0.35   0.34      1.9  86.30    0.040
+{"weeks": 12, "thr_in": 0.75}                                0.33   0.33   0.33      4.0 324.98    0.395
+{"weeks": 12, "thr_in": 2.5}                                 0.25   0.24   0.24      0.6 140.37    0.021
+  per symbol, {"weeks": 4, "thr_in": 0.75}
+    BTCUSDT   gross   1.02  0.25x   1.02  1x   1.01  trades/y 9.3
+    ETHUSDT   gross   0.97  0.25x   0.96  1x   0.96  trades/y 7.7
+    SOLUSDT   gross   1.19  0.25x   1.19  1x   1.18  trades/y 6.3
+    BNBUSDT   gross   0.61  0.25x   0.61  1x   0.61  trades/y 10.3
+    XRPUSDT   gross   0.77  0.25x   0.77  1x   0.76  trades/y 9.7
+    DOGEUSDT  gross   0.60  0.25x   0.60  1x   0.60  trades/y 8.3
+    ADAUSDT   gross   1.11  0.25x   1.11  1x   1.10  trades/y 9.7
+    LINKUSDT  gross  -0.10  0.25x  -0.10  1x  -0.11  trades/y 11.7
+    AVAXUSDT  gross   0.70  0.25x   0.70  1x   0.70  trades/y 7.3
+    LTCUSDT   gross   0.32  0.25x   0.32  1x   0.31  trades/y 9.3
+    BCHUSDT   gross   0.01  0.25x   0.01  1x   0.00  trades/y 10.0
+    DOTUSDT   gross   1.11  0.25x   1.11  1x   1.10  trades/y 7.3
+  per symbol, {"weeks": 2, "thr_in": 0.75}
+    BTCUSDT   gross   1.06  0.25x   1.05  1x   1.03  trades/y 15.0
+    ETHUSDT   gross   0.85  0.25x   0.84  1x   0.82  trades/y 15.6
+    SOLUSDT   gross   1.09  0.25x   1.08  1x   1.07  trades/y 11.7
+    BNBUSDT   gross   0.57  0.25x   0.57  1x   0.56  trades/y 15.6
+    XRPUSDT   gross   0.98  0.25x   0.98  1x   0.96  trades/y 15.6
+    DOGEUSDT  gross   0.83  0.25x   0.83  1x   0.82  trades/y 12.7
+    ADAUSDT   gross   0.86  0.25x   0.86  1x   0.84  trades/y 17.6
+    LINKUSDT  gross  -0.20  0.25x  -0.21  1x  -0.23  trades/y 18.6
+    AVAXUSDT  gross   1.02  0.25x   1.02  1x   1.01  trades/y 12.3
+    LTCUSDT   gross  -0.23  0.25x  -0.24  1x  -0.26  trades/y 16.0
+    BCHUSDT   gross  -0.24  0.25x  -0.25  1x  -0.27  trades/y 18.0
+    DOTUSDT   gross   0.82  0.25x   0.82  1x   0.80  trades/y 13.3
+
+== A4_xs_mom_1d_crypto  [crypto 1d xs_mom]  2s  -> A4_xs_mom_1d_crypto.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 2, "k": 2}                                         1.60   1.58   1.51      9.5  16.70    0.031
+{"weeks": 3, "k": 3}                                         1.60   1.58   1.52     10.1  20.30    0.043
+{"weeks": 3, "k": 2}                                         1.57   1.55   1.49      8.4  17.94    0.031
+{"weeks": 2, "k": 3}                                         1.46   1.44   1.39     12.0  18.70    0.045
+{"weeks": 1, "k": 2}                                         1.25   1.23   1.15     13.5  12.25    0.033
+{"weeks": 4, "k": 3}                                         0.97   0.95   0.91      9.5  15.22    0.031
+{"weeks": 4, "k": 2}                                         0.72   0.70   0.66      7.1  12.84    0.019
+{"weeks": 1, "k": 3}                                         0.54   0.51   0.43     18.0   5.00    0.018
+  per symbol, {"weeks": 2, "k": 2}
+    BTCUSDT   gross   1.52  0.25x   1.51  1x   1.49  trades/y 10.0
+    ETHUSDT   gross   1.06  0.25x   1.06  1x   1.04  trades/y 8.7
+    SOLUSDT   gross  -0.08  0.25x  -0.09  1x  -0.11  trades/y 10.3
+    BNBUSDT   gross  -0.05  0.25x  -0.06  1x  -0.07  trades/y 9.0
+    XRPUSDT   gross   0.88  0.25x   0.87  1x   0.86  trades/y 10.0
+    DOGEUSDT  gross  -0.40  0.25x  -0.40  1x  -0.41  trades/y 9.3
+    ADAUSDT   gross   0.94  0.25x   0.94  1x   0.92  trades/y 10.3
+    LINKUSDT  gross  -0.45  0.25x  -0.45  1x  -0.47  trades/y 10.3
+    AVAXUSDT  gross   0.58  0.25x   0.58  1x   0.56  trades/y 8.3
+    LTCUSDT   gross  -0.31  0.25x  -0.31  1x  -0.33  trades/y 10.3
+    BCHUSDT   gross  -0.40  0.25x  -0.41  1x  -0.43  trades/y 9.7
+    DOTUSDT   gross   0.92  0.25x   0.92  1x   0.90  trades/y 7.7
+  per symbol, {"weeks": 3, "k": 3}
+    BTCUSDT   gross   0.79  0.25x   0.78  1x   0.76  trades/y 10.7
+    ETHUSDT   gross   0.42  0.25x   0.41  1x   0.40  trades/y 10.0
+    SOLUSDT   gross   0.97  0.25x   0.97  1x   0.95  trades/y 10.3
+    BNBUSDT   gross   0.58  0.25x   0.57  1x   0.56  trades/y 10.0
+    XRPUSDT   gross   1.11  0.25x   1.11  1x   1.10  trades/y 11.0
+    DOGEUSDT  gross  -0.12  0.25x  -0.12  1x  -0.13  trades/y 9.3
+    ADAUSDT   gross   0.89  0.25x   0.88  1x   0.87  trades/y 10.0
+    LINKUSDT  gross  -0.31  0.25x  -0.32  1x  -0.33  trades/y 11.7
+    AVAXUSDT  gross   0.13  0.25x   0.12  1x   0.11  trades/y 10.0
+    LTCUSDT   gross  -0.10  0.25x  -0.11  1x  -0.13  trades/y 10.0
+    BCHUSDT   gross  -0.48  0.25x  -0.48  1x  -0.50  trades/y 10.0
+    DOTUSDT   gross   0.49  0.25x   0.48  1x   0.46  trades/y 8.3

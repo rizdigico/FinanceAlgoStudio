@@ -1,0 +1,3 @@
+A  (2,18,3) {'sharpe_price': 0.18, 'sharpe_funding': 16.53, 'sharpe_total': 0.53, 'ann_price': np.float64(0.0029), 'ann_funding': np.float64(0.0059), 'ann_turnover_x_capital': np.float64(8.23), 'corr_price_funding': -0.01}
+A2 (2,18)   {'sharpe_price': 0.3, 'sharpe_funding': 4.34, 'sharpe_total': 0.4, 'ann_price': np.float64(0.0048), 'ann_funding': np.float64(0.0016), 'ann_turnover_x_capital': np.float64(10.72), 'corr_price_funding': 0.01}
+D  (42,99)  {'sharpe_price': 2.02, 'sharpe_funding': 3.97, 'sharpe_total': 2.1, 'ann_price': np.float64(0.0379), 'ann_funding': np.float64(0.0014), 'ann_turnover_x_capital': np.float64(22.4), 'corr_price_funding': 0.03}

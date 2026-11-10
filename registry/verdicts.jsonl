@@ -4,3 +4,4 @@
 {"ts": "2026-11-10T12:16:22Z", "mission": "m1-baseline-zoo", "name": "atr_trend-1h", "config_hash": "960dd117eaa009ef", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
 {"ts": "2026-11-10T12:16:22Z", "mission": "m1-baseline-zoo", "name": "time_of_day-1h", "config_hash": "10d7f269dd88a0ba", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
 {"ts": "2026-11-10T12:16:30Z", "mission": "m1-baseline-zoo", "name": "orb-5m", "config_hash": "e4abc9579eaa921c", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T13:31:03Z", "mission": "m2-crypto-funding", "name": "m2 XS momentum L42 (w=99, funding weight ~0)", "config_hash": "47ddc3ed3d4093bb", "label": "PARK", "grade": "F", "planning_sharpe": 0.19696173655774696, "standard": "1.0"}

@@ -1,0 +1,58 @@
+[
+ {
+  "params": {
+   "hold": 1,
+   "thr_bps": 5.0
+  },
+  "sharpe_0x": 2.118,
+  "sharpe_0.25x": 1.733,
+  "sharpe_1x": 0.503,
+  "trades": 4148,
+  "days": 1097,
+  "max_drawdown": 0.0121,
+  "breakeven_cost_mult": 1.29,
+  "gross_ann_return": 0.0221
+ },
+ {
+  "params": {
+   "hold": 1,
+   "thr_bps": 10.0
+  },
+  "sharpe_0x": 2.03,
+  "sharpe_0.25x": 1.826,
+  "sharpe_1x": 1.145,
+  "trades": 1622,
+  "days": 1097,
+  "max_drawdown": 0.0026,
+  "breakeven_cost_mult": 2.09,
+  "gross_ann_return": 0.0126
+ },
+ {
+  "params": {
+   "hold": 4,
+   "thr_bps": 5.0
+  },
+  "sharpe_0x": 0.92,
+  "sharpe_0.25x": 0.697,
+  "sharpe_1x": 0.012,
+  "trades": 4148,
+  "days": 1097,
+  "max_drawdown": 0.0269,
+  "breakeven_cost_mult": 1.01,
+  "gross_ann_return": 0.0173
+ },
+ {
+  "params": {
+   "hold": 4,
+   "thr_bps": 10.0
+  },
+  "sharpe_0x": 0.85,
+  "sharpe_0.25x": 0.715,
+  "sharpe_1x": 0.294,
+  "trades": 1622,
+  "days": 1097,
+  "max_drawdown": 0.0184,
+  "breakeven_cost_mult": 1.5,
+  "gross_ann_return": 0.0091
+ }
+]

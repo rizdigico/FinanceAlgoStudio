@@ -1,0 +1,252 @@
+[
+ {
+  "params": {
+   "weeks": 12
+  },
+  "sharpe_0x": 0.212,
+  "sharpe_0.25x": 0.1,
+  "sharpe_1x": -0.238,
+  "trades": 392,
+  "days": 1761,
+  "max_drawdown": 0.1652,
+  "breakeven_cost_mult": 0.47,
+  "gross_ann_return": 0.0124,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 13.1,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": -0.324,
+    "sharpe_0.25x": -0.405,
+    "sharpe_1x": -0.649,
+    "trades_per_year": 22.7
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.438,
+    "sharpe_0.25x": 0.391,
+    "sharpe_1x": 0.252,
+    "trades_per_year": 10.5
+   },
+   "US500": {
+    "sharpe_0x": 0.254,
+    "sharpe_0.25x": 0.181,
+    "sharpe_1x": -0.04,
+    "trades_per_year": 10.2
+   },
+   "USTEC": {
+    "sharpe_0x": 0.152,
+    "sharpe_0.25x": 0.092,
+    "sharpe_1x": -0.087,
+    "trades_per_year": 9.8
+   },
+   "UK100": {
+    "sharpe_0x": 0.058,
+    "sharpe_0.25x": 0.005,
+    "sharpe_1x": -0.154,
+    "trades_per_year": 12.2
+   }
+  }
+ },
+ {
+  "params": {
+   "weeks": 1
+  },
+  "sharpe_0x": 0.171,
+  "sharpe_0.25x": 0.036,
+  "sharpe_1x": -0.371,
+  "trades": 1580,
+  "days": 1761,
+  "max_drawdown": 0.2333,
+  "breakeven_cost_mult": 0.32,
+  "gross_ann_return": 0.011,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 52.7,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": 0.217,
+    "sharpe_0.25x": 0.112,
+    "sharpe_1x": -0.203,
+    "trades_per_year": 56.2
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.28,
+    "sharpe_0.25x": 0.2,
+    "sharpe_1x": -0.042,
+    "trades_per_year": 54.2
+   },
+   "US500": {
+    "sharpe_0x": 0.187,
+    "sharpe_0.25x": 0.096,
+    "sharpe_1x": -0.179,
+    "trades_per_year": 52.5
+   },
+   "USTEC": {
+    "sharpe_0x": -0.096,
+    "sharpe_0.25x": -0.161,
+    "sharpe_1x": -0.354,
+    "trades_per_year": 49.8
+   },
+   "UK100": {
+    "sharpe_0x": -0.062,
+    "sharpe_0.25x": -0.132,
+    "sharpe_1x": -0.343,
+    "trades_per_year": 50.7
+   }
+  }
+ },
+ {
+  "params": {
+   "weeks": 2
+  },
+  "sharpe_0x": 0.023,
+  "sharpe_0.25x": -0.093,
+  "sharpe_1x": -0.442,
+  "trades": 1104,
+  "days": 1761,
+  "max_drawdown": 0.2669,
+  "breakeven_cost_mult": 0.05,
+  "gross_ann_return": 0.0015,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 36.8,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": -0.04,
+    "sharpe_0.25x": -0.134,
+    "sharpe_1x": -0.415,
+    "trades_per_year": 41.5
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.063,
+    "sharpe_0.25x": -0.008,
+    "sharpe_1x": -0.222,
+    "trades_per_year": 40.7
+   },
+   "US500": {
+    "sharpe_0x": 0.221,
+    "sharpe_0.25x": 0.145,
+    "sharpe_1x": -0.082,
+    "trades_per_year": 33.0
+   },
+   "USTEC": {
+    "sharpe_0x": -0.035,
+    "sharpe_0.25x": -0.094,
+    "sharpe_1x": -0.272,
+    "trades_per_year": 29.5
+   },
+   "UK100": {
+    "sharpe_0x": -0.141,
+    "sharpe_0.25x": -0.199,
+    "sharpe_1x": -0.371,
+    "trades_per_year": 39.3
+   }
+  }
+ },
+ {
+  "params": {
+   "weeks": 4
+  },
+  "sharpe_0x": -0.01,
+  "sharpe_0.25x": -0.113,
+  "sharpe_1x": -0.422,
+  "trades": 796,
+  "days": 1761,
+  "max_drawdown": 0.2808,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0007,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 26.5,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": -0.604,
+    "sharpe_0.25x": -0.695,
+    "sharpe_1x": -0.968,
+    "trades_per_year": 34.7
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.026,
+    "sharpe_0.25x": -0.034,
+    "sharpe_1x": -0.213,
+    "trades_per_year": 27.2
+   },
+   "US500": {
+    "sharpe_0x": 0.192,
+    "sharpe_0.25x": 0.124,
+    "sharpe_1x": -0.081,
+    "trades_per_year": 22.0
+   },
+   "USTEC": {
+    "sharpe_0x": 0.153,
+    "sharpe_0.25x": 0.098,
+    "sharpe_1x": -0.069,
+    "trades_per_year": 21.0
+   },
+   "UK100": {
+    "sharpe_0x": 0.137,
+    "sharpe_0.25x": 0.093,
+    "sharpe_1x": -0.036,
+    "trades_per_year": 27.8
+   }
+  }
+ },
+ {
+  "params": {
+   "weeks": 8
+  },
+  "sharpe_0x": -0.056,
+  "sharpe_0.25x": -0.162,
+  "sharpe_1x": -0.482,
+  "trades": 545,
+  "days": 1761,
+  "max_drawdown": 0.2791,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0035,
+  "strategy": "ts_mom",
+  "universe": "fx",
+  "freq": "1d",
+  "years": 6.0,
+  "trades_per_year_per_symbol": 18.2,
+  "per_symbol": {
+   "EURUSD": {
+    "sharpe_0x": 0.142,
+    "sharpe_0.25x": 0.063,
+    "sharpe_1x": -0.177,
+    "trades_per_year": 22.3
+   },
+   "XAUUSD": {
+    "sharpe_0x": 0.155,
+    "sharpe_0.25x": 0.104,
+    "sharpe_1x": -0.048,
+    "trades_per_year": 18.3
+   },
+   "US500": {
+    "sharpe_0x": -0.094,
+    "sharpe_0.25x": -0.169,
+    "sharpe_1x": -0.394,
+    "trades_per_year": 17.0
+   },
+   "USTEC": {
+    "sharpe_0x": 0.03,
+    "sharpe_0.25x": -0.028,
+    "sharpe_1x": -0.202,
+    "trades_per_year": 15.8
+   },
+   "UK100": {
+    "sharpe_0x": -0.409,
+    "sharpe_0.25x": -0.46,
+    "sharpe_1x": -0.612,
+    "trades_per_year": 17.3
+   }
+  }
+ }
+]

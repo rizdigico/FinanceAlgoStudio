@@ -1,0 +1,98 @@
+
+== A1_ts_mom_1d_fx  [fx 1d ts_mom]  4s  -> A1_ts_mom_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 12}                                                0.21   0.10  -0.24     13.1   0.47    0.012
+{"weeks": 1}                                                 0.17   0.04  -0.37     52.7   0.32    0.011
+{"weeks": 2}                                                 0.02  -0.09  -0.44     36.8   0.05    0.002
+{"weeks": 4}                                                -0.01  -0.11  -0.42     26.5   0.00   -0.001
+{"weeks": 8}                                                -0.06  -0.16  -0.48     18.2   0.00   -0.004
+  per symbol, {"weeks": 12}
+    EURUSD    gross  -0.32  0.25x  -0.41  1x  -0.65  trades/y 22.7
+    XAUUSD    gross   0.44  0.25x   0.39  1x   0.25  trades/y 10.5
+    US500     gross   0.25  0.25x   0.18  1x  -0.04  trades/y 10.2
+    USTEC     gross   0.15  0.25x   0.09  1x  -0.09  trades/y 9.8
+    UK100     gross   0.06  0.25x   0.01  1x  -0.15  trades/y 12.2
+  per symbol, {"weeks": 1}
+    EURUSD    gross   0.22  0.25x   0.11  1x  -0.20  trades/y 56.2
+    XAUUSD    gross   0.28  0.25x   0.20  1x  -0.04  trades/y 54.2
+    US500     gross   0.19  0.25x   0.10  1x  -0.18  trades/y 52.5
+    USTEC     gross  -0.10  0.25x  -0.16  1x  -0.35  trades/y 49.8
+    UK100     gross  -0.06  0.25x  -0.13  1x  -0.34  trades/y 50.7
+  per symbol, {"weeks": 2}
+    EURUSD    gross  -0.04  0.25x  -0.13  1x  -0.41  trades/y 41.5
+    XAUUSD    gross   0.06  0.25x  -0.01  1x  -0.22  trades/y 40.7
+    US500     gross   0.22  0.25x   0.14  1x  -0.08  trades/y 33.0
+    USTEC     gross  -0.04  0.25x  -0.09  1x  -0.27  trades/y 29.5
+    UK100     gross  -0.14  0.25x  -0.20  1x  -0.37  trades/y 39.3
+
+== A1_ts_mom_4h_fx  [fx 4h ts_mom]  3s  -> A1_ts_mom_4h_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 1}                                                 0.19  -0.01  -0.61    114.7   0.23    0.011
+{"weeks": 8}                                                 0.04  -0.10  -0.49     42.3   0.07    0.002
+{"weeks": 4}                                                -0.04  -0.18  -0.58     56.7   0.00   -0.003
+{"weeks": 12}                                               -0.11  -0.25  -0.67     30.9   0.00   -0.006
+{"weeks": 2}                                                -0.13  -0.29  -0.76     80.7   0.00   -0.008
+  per symbol, {"weeks": 1}
+    EURUSD    gross   0.13  0.25x  -0.01  1x  -0.43  trades/y 111.5
+    XAUUSD    gross   0.33  0.25x   0.19  1x  -0.23  trades/y 115.6
+    US500     gross  -0.24  0.25x  -0.37  1x  -0.76  trades/y 125.8
+    USTEC     gross   0.12  0.25x   0.02  1x  -0.27  trades/y 120.8
+    UK100     gross   0.30  0.25x   0.20  1x  -0.10  trades/y 99.8
+  per symbol, {"weeks": 8}
+    EURUSD    gross  -0.17  0.25x  -0.28  1x  -0.60  trades/y 58.0
+    XAUUSD    gross   0.44  0.25x   0.36  1x   0.14  trades/y 40.8
+    US500     gross  -0.09  0.25x  -0.17  1x  -0.40  trades/y 38.2
+    USTEC     gross   0.01  0.25x  -0.07  1x  -0.28  trades/y 39.2
+    UK100     gross  -0.10  0.25x  -0.17  1x  -0.36  trades/y 35.3
+
+== A2_trend_ema_1d_fx  [fx 1d trend_ema]  1s  -> A2_trend_ema_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"fast": 50, "slow": 200}                                    0.24   0.14  -0.14      1.5   0.63    0.017
+{"fast": 20, "slow": 200}                                    0.21   0.10  -0.23      2.3   0.47    0.011
+{"fast": 20, "slow": 100}                                   -0.07  -0.17  -0.49      3.3   0.00   -0.004
+{"fast": 10, "slow": 50}                                    -0.32  -0.42  -0.72      8.0   0.00   -0.018
+  per symbol, {"fast": 50, "slow": 200}
+    EURUSD    gross   0.01  0.25x  -0.05  1x  -0.25  trades/y 1.7
+    XAUUSD    gross   0.47  0.25x   0.43  1x   0.29  trades/y 1.0
+    US500     gross   0.10  0.25x   0.04  1x  -0.17  trades/y 1.3
+    USTEC     gross   0.25  0.25x   0.20  1x   0.06  trades/y 1.7
+    UK100     gross  -0.51  0.25x  -0.56  1x  -0.70  trades/y 2.0
+
+== A2_donchian_1d_fx  [fx 1d donchian]  1s  -> A2_donchian_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"entry": 55, "exit": 20}                                   -0.18  -0.26  -0.52      3.8   0.00   -0.009
+{"entry": 100, "exit": 40}                                  -0.38  -0.47  -0.73      2.3   0.00   -0.018
+{"entry": 20, "exit": 10}                                   -0.50  -0.59  -0.85      8.3   0.00   -0.028
+  per symbol, {"entry": 55, "exit": 20}
+    EURUSD    gross  -0.56  0.25x  -0.62  1x  -0.79  trades/y 4.5
+    XAUUSD    gross   0.12  0.25x   0.09  1x  -0.01  trades/y 3.8
+    US500     gross   0.19  0.25x   0.12  1x  -0.07  trades/y 3.2
+    USTEC     gross   0.07  0.25x   0.01  1x  -0.16  trades/y 3.7
+    UK100     gross  -0.44  0.25x  -0.48  1x  -0.60  trades/y 3.7
+
+== A3_trend_filter_1d_fx  [fx 1d trend_filter]  3s  -> A3_trend_filter_1d_fx.json
+params                                                          g  0.25x     1x tr/y/sym     BE grossRet
+{"weeks": 12, "thr_in": 1.5}                                 0.13   0.06  -0.15      1.7   0.47    0.005
+{"weeks": 4, "thr_in": 1.5}                                  0.08   0.02  -0.17      4.1   0.33    0.003
+{"weeks": 8, "thr_in": 0.75}                                 0.08  -0.00  -0.26      5.9   0.24    0.004
+{"weeks": 2, "thr_in": 2.5}                                  0.04   0.02  -0.02      1.5   0.69    0.001
+{"weeks": 12, "thr_in": 0.75}                               -0.01  -0.11  -0.39      4.4   0.00   -0.001
+{"weeks": 4, "thr_in": 0.75}                                -0.07  -0.15  -0.39     10.0   0.00   -0.004
+{"weeks": 8, "thr_in": 1.5}                                 -0.07  -0.14  -0.35      2.5   0.00   -0.003
+{"weeks": 4, "thr_in": 2.5}                                 -0.14  -0.17  -0.24      0.8   0.00   -0.002
+{"weeks": 2, "thr_in": 1.5}                                 -0.16  -0.21  -0.36      7.5   0.00   -0.006
+{"weeks": 12, "thr_in": 2.5}                                -0.17  -0.21  -0.33      0.4   0.00   -0.004
+{"weeks": 2, "thr_in": 0.75}                                -0.21  -0.29  -0.55     17.3   0.00   -0.011
+{"weeks": 8, "thr_in": 2.5}                                 -0.35  -0.38  -0.47      0.4   0.00   -0.006
+  per symbol, {"weeks": 12, "thr_in": 1.5}
+    EURUSD    gross   0.14  0.25x   0.10  1x  -0.00  trades/y 1.7
+    XAUUSD    gross   0.17  0.25x   0.14  1x   0.06  trades/y 1.7
+    US500     gross   0.04  0.25x  -0.01  1x  -0.17  trades/y 1.8
+    USTEC     gross   0.33  0.25x   0.28  1x   0.15  trades/y 1.3
+    UK100     gross  -0.43  0.25x  -0.46  1x  -0.56  trades/y 1.8
+  per symbol, {"weeks": 2, "thr_in": 2.5}
+    EURUSD    gross  -0.35  0.25x  -0.37  1x  -0.41  trades/y 1.2
+    XAUUSD    gross  -0.39  0.25x  -0.41  1x  -0.45  trades/y 2.3
+    US500     gross   0.26  0.25x   0.24  1x   0.21  trades/y 1.5
+    USTEC     gross  -0.00  0.25x  -0.01  1x  -0.04  trades/y 1.3
+    UK100     gross   0.30  0.25x   0.30  1x   0.29  trades/y 1.3

@@ -1,0 +1,122 @@
+[
+ {
+  "params": {
+   "sign": 1,
+   "thr": 1.5,
+   "window": 180
+  },
+  "sharpe_0x": 0.262,
+  "sharpe_0.25x": 0.225,
+  "sharpe_1x": 0.114,
+  "trades": 1369,
+  "days": 1096,
+  "max_drawdown": 0.0506,
+  "breakeven_cost_mult": 1.76,
+  "gross_ann_return": 0.0129
+ },
+ {
+  "params": {
+   "sign": 1,
+   "thr": 1.5,
+   "window": 540
+  },
+  "sharpe_0x": 0.2,
+  "sharpe_0.25x": 0.171,
+  "sharpe_1x": 0.085,
+  "trades": 1059,
+  "days": 1096,
+  "max_drawdown": 0.0509,
+  "breakeven_cost_mult": 1.73,
+  "gross_ann_return": 0.0095
+ },
+ {
+  "params": {
+   "sign": 1,
+   "thr": 2.5,
+   "window": 180
+  },
+  "sharpe_0x": 0.167,
+  "sharpe_0.25x": 0.138,
+  "sharpe_1x": 0.05,
+  "trades": 799,
+  "days": 1096,
+  "max_drawdown": 0.0472,
+  "breakeven_cost_mult": 1.43,
+  "gross_ann_return": 0.006
+ },
+ {
+  "params": {
+   "sign": 1,
+   "thr": 2.5,
+   "window": 540
+  },
+  "sharpe_0x": 0.147,
+  "sharpe_0.25x": 0.127,
+  "sharpe_1x": 0.068,
+  "trades": 517,
+  "days": 1096,
+  "max_drawdown": 0.0468,
+  "breakeven_cost_mult": 1.85,
+  "gross_ann_return": 0.0047
+ },
+ {
+  "params": {
+   "sign": -1,
+   "thr": 2.5,
+   "window": 540
+  },
+  "sharpe_0x": -0.147,
+  "sharpe_0.25x": -0.167,
+  "sharpe_1x": -0.227,
+  "trades": 517,
+  "days": 1096,
+  "max_drawdown": 0.0514,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0047
+ },
+ {
+  "params": {
+   "sign": -1,
+   "thr": 2.5,
+   "window": 180
+  },
+  "sharpe_0x": -0.167,
+  "sharpe_0.25x": -0.196,
+  "sharpe_1x": -0.284,
+  "trades": 799,
+  "days": 1096,
+  "max_drawdown": 0.0655,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.006
+ },
+ {
+  "params": {
+   "sign": -1,
+   "thr": 1.5,
+   "window": 540
+  },
+  "sharpe_0x": -0.2,
+  "sharpe_0.25x": -0.229,
+  "sharpe_1x": -0.316,
+  "trades": 1059,
+  "days": 1096,
+  "max_drawdown": 0.0826,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0095
+ },
+ {
+  "params": {
+   "sign": -1,
+   "thr": 1.5,
+   "window": 180
+  },
+  "sharpe_0x": -0.262,
+  "sharpe_0.25x": -0.3,
+  "sharpe_1x": -0.411,
+  "trades": 1369,
+  "days": 1096,
+  "max_drawdown": 0.101,
+  "breakeven_cost_mult": 0.0,
+  "gross_ann_return": -0.0129
+ }
+]
