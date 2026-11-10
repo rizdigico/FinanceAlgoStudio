@@ -22,7 +22,7 @@ import numpy as np
 from scipy.stats import norm
 
 from rizalgo.core.config import validation_config
-from rizalgo.core.types import ExecConfig
+from rizalgo.core.types import Daily, ExecConfig
 from rizalgo.strategies.base import Context, Strategy
 from rizalgo.validation import cv, stats
 from rizalgo.validation.evaluate import Evaluation, Provider, evaluate, surrogate_market
@@ -82,9 +82,11 @@ class Report:
     stats: dict
     verdict: Verdict
     created: str = ""
+    daily: Daily | None = None  # development-period account path at unit size (for PropSim)
 
     def to_json(self) -> str:
         d = asdict(self)
+        d.pop("daily", None)
         return json.dumps(d, default=_json_default, indent=1)
 
 
@@ -217,7 +219,7 @@ def run_gauntlet(
     if not (S["g1_ok"] and g2_ok):
         # nothing downstream can rescue a leak or a cost failure; stop here
         verdict = decide(S, cfg)
-        return _report(c, cfg, gates, S, verdict)
+        return _report(c, cfg, gates, S, verdict, ev.daily)
 
     # ---------------------------------------------------------------- G4 generalisation
     # (runs before G3 so that every configuration in the search is counted as a trial)
@@ -302,15 +304,16 @@ def run_gauntlet(
         verdict = decide(S, cfg)
     else:
         gates["G6"] = GateResult("G6", "n/a", {}, ["lockbox not opened"])
-    return _report(c, cfg, gates, S, verdict)
+    return _report(c, cfg, gates, S, verdict, ev.daily)
 
 
-def _report(c: Candidate, cfg: dict, gates, S, verdict) -> Report:
+def _report(c: Candidate, cfg: dict, gates, S, verdict, daily: Daily | None = None) -> Report:
     return Report(
         name=c.name, mission=c.mission, strategy=c.strategy.name, params=c.params,
         symbols=c.symbols, freq=c.freq, config_hash=c.config_hash,
         standard_version=str(cfg.get("version", "?")), gates=gates, stats=S, verdict=verdict,
         created=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        daily=daily,
     )  # fmt: skip
 
 
@@ -670,6 +673,9 @@ def save_report(r: Report, root: Path | None = None) -> Path:
     p = d / f"{r.name}.md"
     p.write_text(render(r))
     (d / f"{r.name}.json").write_text(r.to_json())
+    if r.daily is not None:
+        np.savez_compressed(d / f"{r.name}.npz", day=r.daily.day, ret=r.daily.ret,
+                            low=r.daily.low, high=r.daily.high)  # fmt: skip
     if root is None:
         reg = registry_dir()
         reg.mkdir(parents=True, exist_ok=True)
