@@ -171,8 +171,16 @@ def plant_signal(bars: BarData, hold: int, noise: float, seed: int, active: floa
     sig = np.zeros(n)
     starts = np.arange(0, n - hold - 2, hold)
     fwd = lo[starts + 1 + hold] - lo[starts + 1]
-    sd = fwd.std() if fwd.std() > 0 else 1.0
-    z = fwd / sd + noise * rng.standard_normal(len(starts))
+    # Scale by LOCAL volatility so the signal is equally informative in calm and wild periods.
+    # Without this the edge would be concentrated in high-volatility stretches and the "true
+    # Sharpe" of a short window could be far from the long-run figure.
+    r = np.zeros(n)
+    r[1:] = np.diff(np.log(bars.mid_c))
+    w = max(hold * 4, int(20 * 86_400 / FREQ_SECONDS[bars.freq]))
+    local = rolling_std(r, w)[np.minimum(starts + hold, n - 1)] * np.sqrt(hold)
+    fallback = fwd.std() if fwd.std() > 0 else 1.0
+    local = np.where(np.isfinite(local) & (local > 0), local, fallback)
+    z = fwd / local + noise * rng.standard_normal(len(starts))
     on = rng.random(len(starts)) < active
     val = np.where(on, np.sign(z), 0.0)
     for s, v in zip(starts, val, strict=True):
@@ -298,6 +306,7 @@ def run_case(case: Case, base: MarketData, cfg: dict, hold: int | None = None) -
              costless=case.costless, strategy=cand.strategy.name,
              target_sr=case.target_sr, leak=LEAKS[case.leak].name if case.kind == "leak" else None,
              n_trials=case.n_trials, label=v.label, grade=v.grade, planning=v.planning_sharpe,
+             reasons="; ".join(v.reasons),
              g1_notes="; ".join(rep.gates["G1"].notes), secs=round(time.time() - t0, 2))  # fmt: skip
     return S
 

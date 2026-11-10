@@ -53,6 +53,13 @@ artifacts live in the local `data/` cache (gitignored) and in external storage w
 - Knowledge cutoff caution: ideas an AI proposes may reflect knowledge of market history up to
   its training cutoff. The lockbox includes all data after mid-2026 for that reason.
 
+## Delegation
+
+The main session orchestrates, reviews and does final fixes. Bulk building and research work
+goes to subagents launched with `model: "sonnet"` and `effort: "high"` (the owner's standing
+instruction, to keep usage down). Give each one a self-contained brief, a disjoint set of files,
+and no git access; review and test what comes back before committing it.
+
 ## Map
 
 | Path | What |

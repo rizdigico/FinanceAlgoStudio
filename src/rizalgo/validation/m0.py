@@ -17,7 +17,8 @@ import numpy as np
 from rizalgo.core.config import configs_dir, missions_dir, repo_root, validation_config
 from rizalgo.validation import calibration as cal
 
-PREFERRED = ["EURUSD", "XAUUSD", "US500", "BTCUSDT", "GBPUSD", "USDJPY", "USTEC", "ETHUSDT"]
+PREFERRED = ["EURUSD", "XAUUSD", "US500", "BTCUSDT", "GBPUSD", "USDJPY", "USTEC", "ETHUSDT",
+             "SOLUSDT", "BNBUSDT", "XRPUSDT"]  # fmt: skip
 FREQ = "15m"
 HOLD = 96
 TARGETS = {"null_accept": 0.05, "null_core": 0.005, "mined_accept": 0.10, "leak_caught": 1.0,
@@ -43,6 +44,12 @@ def _worker(case_dict: dict, cfg: dict) -> dict:
         return {**case_dict, "error": f"{type(e).__name__}: {e}", "label": "ERROR"}
 
 
+def history_cells(years_full: float) -> list[float]:
+    """History lengths to test: short, medium and everything available."""
+    mid = 5.0 if years_full >= 7 else 3.0
+    return sorted({y for y in (2.0, mid, years_full) if y <= years_full})
+
+
 def build_cases(symbols: list[str], noise: dict, years_full: float, quick: bool) -> list[cal.Case]:
     k = 0.08 if quick else 1.0
     n = lambda x: max(2, int(round(x * k / len(symbols))))  # noqa: E731  per symbol
@@ -64,7 +71,7 @@ def build_cases(symbols: list[str], noise: dict, years_full: float, quick: bool)
                 add(kind="mined", symbol=sym, years=years_full, costless=costless,
                     n_mined=60 if quick else 200, hold=HOLD)  # fmt: skip
         for target, nz in noise[sym].items():
-            for years in (2.0, 5.0, years_full):
+            for years in history_cells(years_full):
                 for n_trials in (None, 20.0):
                     for _ in range(n(100)):
                         add(kind="planted", symbol=sym, years=years, noise=nz, target_sr=target,
@@ -75,7 +82,7 @@ def build_cases(symbols: list[str], noise: dict, years_full: float, quick: bool)
     return cases
 
 
-def sweep(rows: list[dict], cfg: dict) -> tuple[dict, list[dict]]:
+def sweep(rows: list[dict], cfg: dict, long_years: float = 5.0) -> tuple[dict, list[dict]]:
     """Find the most permissive thresholds that still meet the false-positive targets."""
     table = []
     best, best_power = None, -1.0
@@ -94,7 +101,9 @@ def sweep(rows: list[dict], cfg: dict) -> tuple[dict, list[dict]]:
                 mined = max(s.get(k, {}).get("accepted", 0.0) for k in ("mined", "mined_costless"))
                 cells = s.get("planted", {})
                 strong = [
-                    v["accepted"] for (sr, yrs, nt), v in cells.items() if sr >= 1.5 and yrs >= 5
+                    v["accepted"]
+                    for (sr, yrs, nt), v in cells.items()
+                    if sr >= 1.5 and yrs >= long_years
                 ]
                 power = float(np.mean(strong)) if strong else 0.0
                 ok = (fp <= TARGETS["null_accept"] and fp_core <= TARGETS["null_core"]
@@ -177,7 +186,7 @@ def write_report(rows, summary, table, chosen, meta) -> str:
                      f"{_pct(v['core'])} | {_pct(v['parked'])} | {_pct(v['rejected'])} |")  # fmt: skip
     L += ["", "## Threshold sweep", "",
           "| Grade C | Grade B | Park at | Worst false-accept rate | Worst false-Core rate | "
-          "Mined accepted | Power (Sharpe ≥ 1.5, ≥ 5 years) | Meets targets |",
+          f"Mined accepted | Power (Sharpe ≥ 1.5, ≥ {meta['long_years']:g} years) | Meets targets |",
           "|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for t in table:
         L.append(f"| {t['grade_c']:.2f} | {t['grade_b']:.2f} | {t['park_psr']:.2f} | "
@@ -188,7 +197,8 @@ def write_report(rows, summary, table, chosen, meta) -> str:
           f"at most {_pct(TARGETS['null_core'])}.",
           f"- Data-mined winners accepted: at most {_pct(TARGETS['mined_accept'])}.",
           "- Planted leaks caught by G1: 100%.",
-          f"- Planted Sharpe ≥ 1.5 with ≥ 5 years accepted: at least {_pct(TARGETS['power_sr15_5y'])}.",
+          f"- Planted Sharpe ≥ 1.5 with ≥ {meta['long_years']:g} years accepted: at least "
+          f"{_pct(TARGETS['power_sr15_5y'])}.",
           "", "## How to read this", "",
           "- A planted edge is an external signal with a known average net Sharpe on this data. "
           "Individual cases draw a random window and random signal noise, so their realised "
@@ -207,10 +217,19 @@ def run(quick: bool = False, n_jobs: int = 4, symbols: list[str] | None = None,
     from rizalgo.data.store import available
 
     t0 = time.time()
-    have = set(available()["symbol"].to_list())
-    symbols = symbols or [s for s in PREFERRED if s in have][: 2 if quick else 4]
+    df = available()
+    if symbols is None:
+        # only instruments with at least three years of development history are usable
+        lb = np.datetime64(validation_config()["lockbox"]["start"], "ns")
+        usable = set()
+        for row in df.iter_rows(named=True):
+            first = np.datetime64(row["first_ts"].replace(tzinfo=None), "ns")
+            last = min(np.datetime64(row["last_ts"].replace(tzinfo=None), "ns"), lb)
+            if (last - first) / np.timedelta64(1, "D") >= 3 * 365:
+                usable.add(row["symbol"])
+        symbols = [s for s in PREFERRED if s in usable][: 2 if quick else 4]
     if not symbols:
-        raise RuntimeError("no market data on disk; run `riz data pull` first")
+        raise RuntimeError("no instrument has three years of development data; run `riz data pull`")
     cfg = copy.deepcopy(validation_config())
     cfg["g1_integrity"]["placebo_runs"] = 3 if quick else 5  # leak detection is the truncation test
 
@@ -225,12 +244,14 @@ def run(quick: bool = False, n_jobs: int = 4, symbols: list[str] | None = None,
     errors = [r for r in rows if r.get("label") == "ERROR"]
     good = [r for r in rows if r.get("label") != "ERROR"]
 
-    chosen, table = sweep(good, validation_config())
+    long_years = min(5.0, years_full)
+    chosen, table = sweep(good, validation_config(), long_years)
     summary = cal.summarise(good, chosen)
     targets_met = any(t["meets_targets"] for t in table)
     meta = {"when": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "n_cases": len(rows),
             "errors": len(errors), "minutes": (time.time() - t0) / 60, "jobs": n_jobs,
             "symbols": symbols, "years_full": years_full, "targets_met": targets_met,
+            "long_years": long_years,
             "quick": quick, "noise": {s: {str(k): v for k, v in d.items()} for s, d in noise.items()}}  # fmt: skip
     report = write_report(good, summary, table, chosen, meta)
 

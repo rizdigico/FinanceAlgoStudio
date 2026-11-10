@@ -26,7 +26,7 @@ def test_every_planted_leak_is_caught_by_g1(world_md, leak):
 
 def test_strong_planted_edge_is_accepted(world_md):
     # low noise = a clear, real edge held for a day at a time
-    S = cal.run_case(cal.Case("planted", "SYN", 3, noise=2.0, target_sr=None), world_md, CFG, hold=96)
+    S = cal.run_case(cal.Case("planted", "SYN", 4, noise=3.0, target_sr=None), world_md, CFG, hold=96)
     assert S["g1_ok"] and S["g2_ok"]
     assert S["label"] in ("COMPONENT", "CORE")
     assert 0 < S["planning"] < S["sr_ann"]
@@ -53,7 +53,7 @@ def test_surrogate_market_keeps_volatility_and_kills_drift(world_md):
 
 
 def test_lockbox_is_single_use(world_md):
-    sig = cal.plant_signal(world_md.bars, 96, 2.0, 3)
+    sig = cal.plant_signal(world_md.bars, 96, 3.0, 4)
     md = MarketData(world_md.bars, world_md.inst, world_md.costs, world_md.q2a, {"signal": sig})
     prov = cal.world(md)
     led = Ledger.memory()
