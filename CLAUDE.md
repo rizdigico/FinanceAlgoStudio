@@ -35,7 +35,10 @@ artifacts live in the local `data/` cache (gitignored) and in external storage w
    Never describe a Park or Reject as a pass, never drop failed variants from a write-up, and
    say which checks were not run.
 7. **Costs come from `configs/costs.yaml`.** Do not lower them to rescue a strategy. They are
-   corrected only from measured live fills (gate G8), with the evidence recorded.
+   corrected only from measured live fills (gate G8), with the evidence recorded. Exploration
+   may use `lab.scan`, which runs configurations at reduced cost multiples (0 = gross) to map
+   where a gross edge exists and how much cost it can bear (the owner's instruction). A scan
+   result is never a verdict: nothing is an edge until `validate` passes it at full costs.
 8. **Secrets** (API keys, broker logins) never go in git, mission notes or chat. Use the
    environment's credential form or a gitignored `.env`.
 9. **Prop-firm rules** in `configs/propfirms/*.yaml` carry a `source.verified` flag and date.

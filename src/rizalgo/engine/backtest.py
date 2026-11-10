@@ -79,6 +79,7 @@ def run_backtest(
     exec_cfg: ExecConfig | None = None,
     fx_lookup: FxLookup | None = None,
     q2a: np.ndarray | None = None,
+    carry: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> BacktestResult:
     """Simulate one strategy on one instrument. Pure function of its inputs."""
     cfg = exec_cfg or ExecConfig()
@@ -90,7 +91,12 @@ def run_backtest(
     b = bars.widen_spread(cfg.cost_mult)
     if q2a is None:
         q2a = quote_to_account(bars, inst, fx_lookup)
-    cl, cs = carry_arrays(b, inst, c, cfg.day_roll_utc_hour)
+    if carry is not None:
+        # measured cash flows (perpetual funding): used as they are, never scaled as a "cost"
+        cl = np.ascontiguousarray(carry[0], np.float64)
+        cs = np.ascontiguousarray(carry[1], np.float64)
+    else:
+        cl, cs = carry_arrays(b, inst, c, cfg.day_roll_utc_hour)
     slip = (c.slippage_ticks * inst.tick_size + c.slippage_bps * 1e-4 * b.mid_c) * cfg.slippage_mult
     max_trades = int(np.count_nonzero(~np.isnan(sig.target))) + 2
 

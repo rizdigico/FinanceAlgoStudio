@@ -116,3 +116,69 @@ def test_non_usd_quote_converts_through_fx(lab_env):
     md = StoreProvider().dev("EURJPY", "1h")
     # PnL in yen converts at roughly 1/140 dollars per yen
     assert md.q2a == pytest.approx(1 / 140.0, rel=0.25)
+
+
+def test_crypto_funding_is_a_real_cash_flow_and_scan_maps_costs(lab_env):
+    from rizalgo import lab
+    from rizalgo.core.config import data_dir
+    from rizalgo.core.types import ExecConfig
+    from rizalgo.data import funding
+    from rizalgo.data.lockbox import lockbox_start_ns
+    from rizalgo.validation.evaluate import StoreProvider, evaluate
+
+    write_synthetic("BTCUSDT", "2023-01-01", "2024-12-31", seed=5, step_min=60, px0=30000.0)
+    t = np.arange(
+        np.datetime64("2023-01-01T00", "h"),
+        np.datetime64("2024-12-31T00", "h"),
+        np.timedelta64(8, "h"),
+    ).astype("datetime64[ns]")
+    fdir = data_dir() / "funding"
+    fdir.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame({"ts": t, "rate": np.full(len(t), 0.001)}).with_columns(
+        pl.col("ts").dt.replace_time_zone("UTC")
+    ).write_parquet(fdir / "BTCUSDT.parquet")
+
+    # the lockbox also seals funding observations
+    ts, _ = funding.funding_series("BTCUSDT")
+    assert ts.max() < lockbox_start_ns()
+
+    prov = StoreProvider()
+    md = prov.dev("BTCUSDT", "1h")
+    assert md.carry is not None and np.isfinite(md.aux["funding"][10:]).all()
+    # a settlement every 8 hours, each worth rate x price for one unit long
+    hits = np.flatnonzero(md.carry[0])
+    assert np.all(np.diff(hits) == 8)
+    assert md.carry[0][hits[5]] == pytest.approx(0.001 * md.bars.mid_o[hits[5]], rel=1e-3)
+    assert np.array_equal(md.carry[1], -md.carry[0])
+
+    # one unit held long pays rate x price at every settlement
+    from rizalgo.core.types import Signals
+    from rizalgo.strategies.base import Strategy
+
+    class HoldOne(Strategy):
+        name = "hold_one"
+
+        def signals(self, bars, params, ctx):
+            tgt = np.full(len(bars), np.nan)
+            tgt[5] = 1.0
+            return Signals(target=tgt)
+
+    paid = evaluate(HoldOne(), {}, ["BTCUSDT"], "1h", prov, ExecConfig(cost_mult=0.0))
+    expected = md.carry[0][7:].sum()  # the position exists from bar 6 on
+    md.carry = None
+    free = evaluate(HoldOne(), {}, ["BTCUSDT"], "1h", prov, ExecConfig(cost_mult=0.0))
+    assert (free.ret.sum() - paid.ret.sum()) * 100_000 == pytest.approx(expected, rel=1e-6)
+    assert expected > 0
+
+    lab.new_mission("m-scan", "scan test")
+    rows = lab.scan(
+        "m-scan",
+        "trend_ema",
+        [{"fast": 10}, {"fast": 40}],
+        ["BTCUSDT"],
+        "1h",
+        provider=StoreProvider(),
+    )
+    assert len(rows) == 2 and {"sharpe_0x", "sharpe_1x", "breakeven_cost_mult"} <= set(rows[0])
+    assert all(r["sharpe_0x"] >= r["sharpe_1x"] for r in rows)
+    assert "breakeven_cost_mult" in lab.scan_table(rows)

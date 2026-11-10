@@ -19,13 +19,15 @@ class MarketData:
     costs: CostModel
     q2a: np.ndarray
     aux: dict = field(default_factory=dict)
+    carry: tuple[np.ndarray, np.ndarray] | None = None  # measured financing, e.g. perp funding
 
     def truncated(self, k: int) -> MarketData:
         aux = {
             key: (v[:k] if isinstance(v, np.ndarray) and len(v) == len(self.bars) else v)
             for key, v in self.aux.items()
         }
-        return MarketData(self.bars.slice(0, k), self.inst, self.costs, self.q2a[:k], aux)
+        carry = None if self.carry is None else (self.carry[0][:k], self.carry[1][:k])
+        return MarketData(self.bars.slice(0, k), self.inst, self.costs, self.q2a[:k], aux, carry)
 
 
 class Provider(Protocol):
@@ -47,8 +49,9 @@ class Provider(Protocol):
 class StoreProvider:
     """Real data from the Parquet store, with the lockbox enforced by the loader."""
 
-    def __init__(self, start: str | None = None):
+    def __init__(self, start: str | None = None, end: str | None = None):
         self.start = start
+        self.end = end  # optional earlier cut-off, e.g. to keep part of development data unseen
         self._cache: dict[tuple, MarketData] = {}
 
     def _build(self, bars: BarData, symbol: str, unlock: str | None) -> MarketData:
@@ -58,14 +61,23 @@ class StoreProvider:
 
         inst = instrument(symbol)
         q2a = quote_to_account(bars, inst, lambda ccy: fx.usd_per(ccy, unlock=unlock))
-        return MarketData(bars, inst, cost_model(symbol), q2a)
+        aux: dict = {}
+        carry = None
+        if inst.asset_class == "crypto":
+            from rizalgo.data import funding
+
+            if len(funding.funding_series(symbol, unlock)[0]):
+                carry = funding.carry(bars, symbol, unlock)
+                aux["funding"] = funding.asof(bars, symbol, unlock)
+        return MarketData(bars, inst, cost_model(symbol), q2a, aux, carry)
 
     def dev(self, symbol: str, freq: str) -> MarketData:
         key = (symbol, freq, "dev")
         if key not in self._cache:
             from rizalgo.data.store import load_bars
 
-            self._cache[key] = self._build(load_bars(symbol, freq, start=self.start), symbol, None)
+            bars = load_bars(symbol, freq, start=self.start, end=self.end)
+            self._cache[key] = self._build(bars, symbol, None)
         return self._cache[key]
 
     def full(self, symbol: str, freq: str, token: str) -> tuple[MarketData, int]:
@@ -180,7 +192,7 @@ def evaluate(
             continue
         ctx = Context(instrument=md.inst, q2a=md.q2a, capital=cfg.capital, aux=md.aux)
         sig = strategy.signals(md.bars, params, ctx)
-        res = run_backtest(md.bars, sig, md.inst, md.costs, cfg, q2a=md.q2a)
+        res = run_backtest(md.bars, sig, md.inst, md.costs, cfg, q2a=md.q2a, carry=md.carry)
         d = res.daily
         tr = res.trades
         if lb_ns is not None:
@@ -249,4 +261,4 @@ def surrogate_market(md: MarketData, seed: int) -> MarketData:
         ask_c=c2 + half(b.ask_c, b.bid_c),
         volume=b.volume,
     )
-    return MarketData(bars2, md.inst, md.costs, md.q2a, md.aux)
+    return MarketData(bars2, md.inst, md.costs, md.q2a, md.aux, md.carry)

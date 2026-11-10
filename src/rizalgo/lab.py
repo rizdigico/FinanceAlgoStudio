@@ -145,3 +145,81 @@ def validate(
     if save:
         save_report(report)
     return report
+
+
+def scan(
+    mission: str,
+    strategy: str | Strategy,
+    configs: list[dict] | None,
+    symbols: list[str],
+    freq: str,
+    *,
+    cost_mults: tuple[float, ...] = (0.0, 0.25, 1.0),
+    provider: Provider | None = None,
+    ledger: Ledger | None = None,
+) -> list[dict]:
+    """Discovery scan: where could an edge live, before costs decide whether it is tradable?
+
+    Runs each configuration at several multiples of the modelled costs (0 = gross) and reports
+    the Sharpe at each, plus the cost multiple at which profit disappears. Every configuration
+    is logged as a trial. This is a MAP, not a verdict: nothing found here is an edge until it
+    passes `validate` at full costs. ``configs=None`` uses the strategy's declared grid.
+    """
+    import itertools
+
+    _require_card(mission)
+    strat = _strategy(strategy)
+    provider = provider or StoreProvider()
+    ledger = ledger or Ledger()
+    if configs is None:
+        if strat.grid:
+            keys = sorted(strat.grid)
+            configs = [
+                dict(zip(keys, v, strict=True))
+                for v in itertools.product(*(strat.grid[k] for k in keys))
+            ]
+        else:
+            configs = [{}]
+    mults = sorted(set(cost_mults) | {1.0})
+    dh = provider.data_hash(symbols)
+    rows = []
+    for over in configs:
+        p = strat.params(over)
+        row: dict = {"params": over}
+        means = {}
+        for m in mults:
+            ev = evaluate(strat, p, symbols, freq, provider, ExecConfig(cost_mult=m))
+            st = summary(ev.ret, ev.daily.day, ev.trade_ret)
+            row[f"sharpe_{m:g}x"] = round(st["sharpe"], 3)
+            means[m] = float(ev.ret.mean()) if len(ev.ret) else 0.0
+            if m == 1.0:
+                ledger.log(mission=mission, strategy=strat.name, params=p, symbols=symbols,
+                           freq=freq, data_hash=dh, daily=ev.daily, n_trades=ev.n_trades)  # fmt: skip
+                row.update(
+                    trades=st["trades"], days=st["days"], max_drawdown=round(st["max_drawdown"], 4)
+                )
+        lo, hi = mults[0], mults[-1]
+        slope = (means[lo] - means[hi]) / (hi - lo) if hi > lo else 0.0
+        if means[lo] <= 0:
+            row["breakeven_cost_mult"] = 0.0
+        elif slope <= 0:
+            row["breakeven_cost_mult"] = float("inf")
+        else:
+            row["breakeven_cost_mult"] = round(lo + means[lo] / slope, 2)
+        row["gross_ann_return"] = round(
+            means[lo] * 365 if "USDT" in symbols[0] else means[lo] * 252, 4
+        )
+        rows.append(row)
+    rows.sort(key=lambda r: -r[f"sharpe_{mults[0]:g}x"])
+    return rows
+
+
+def scan_table(rows: list[dict]) -> str:
+    """Markdown table for the output of ``scan``."""
+    if not rows:
+        return "(no rows)"
+    cols = [c for c in rows[0] if c != "params"]
+    out = ["| params | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
+    for r in rows:
+        out.append(f"| `{r['params']}` | " + " | ".join(str(r[c]) for c in cols) + " |")
+    return "\n".join(out)
