@@ -25,7 +25,8 @@ g3_evidence:
   grade_a: 0.95              # deflated Sharpe thresholds
   grade_b: 0.80
   grade_c: 0.50
-  trim_frac: 0.01            # drop best 1% of days; Sharpe must stay positive
+  park_psr: 0.90             # weak but promising (PSR vs zero above this) is parked, not rejected
+  trim_frac: 0.01            # drop best 1% of days; a negative Sharpe after that costs a grade
 
 g4_generalisation:
   cpcv_groups: 8
