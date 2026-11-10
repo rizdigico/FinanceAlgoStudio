@@ -129,6 +129,29 @@ class Evaluation:
     trade_ret: np.ndarray  # per-trade net PnL as a fraction of capital, all symbols
     n_trades: int
     per_symbol: dict[str, Daily]
+    # per symbol: (day, average signed notional exposure as a fraction of capital that day,
+    # the asset's own daily return). Lets a caller separate timing from simply holding.
+    exposure: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = field(default_factory=dict)
+
+    def static_return(self, mask_fn=None) -> np.ndarray:
+        """Daily return of holding each asset at the strategy's AVERAGE exposure.
+
+        Aligned with ``daily.day``. ``mask_fn(day_array) -> bool array`` restricts the window
+        over which the average exposure is taken (and outside which the result is zero).
+        Subtracting this from the strategy's return leaves what its timing earned.
+        """
+        out = np.zeros(len(self.daily.day))
+        if not self.exposure:
+            return out
+        w = 1.0 / len(self.exposure)
+        for day, expo, aret in self.exposure.values():
+            m = np.ones(len(day), dtype=bool) if mask_fn is None else mask_fn(day)
+            if not m.any():
+                continue
+            avg = float(expo[m].mean())
+            idx = np.searchsorted(self.daily.day, day[m])
+            out[idx] += w * avg * aret[m]
+        return out
 
     @property
     def ret(self) -> np.ndarray:
@@ -179,6 +202,7 @@ def evaluate(
     """
     cfg = exec_cfg or ExecConfig()
     parts: dict[str, Daily] = {}
+    expos: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
     trade_rets = []
     n_trades = 0
     for sym in symbols:
@@ -195,22 +219,46 @@ def evaluate(
         res = run_backtest(md.bars, sig, md.inst, md.costs, cfg, q2a=md.q2a, carry=md.carry)
         d = res.daily
         tr = res.trades
+        ex = _daily_exposure(md, res.position, cfg)
         if lb_ns is not None:
             roll_ns = cfg.day_roll_utc_hour * 3600 * 1_000_000_000
             first_day = (lb_ns - roll_ns) // 86_400_000_000_000 + 1
             keep = d.day >= first_day
             d = Daily(d.day[keep], d.ret[keep], d.low[keep], d.high[keep], d.n_trades[keep])
+            ek = ex[0] >= first_day
+            ex = (ex[0][ek], ex[1][ek], ex[2][ek])
             tkeep = md.bars.ts[tr.entry_i] >= lb_ns
             pnl = tr.pnl[tkeep]
         else:
             pnl = tr.pnl
         parts[sym] = d
+        expos[sym] = ex
         trade_rets.append(pnl / cfg.capital)
         n_trades += len(pnl)
     daily = combine_daily(list(parts.values()))
     n_sym = max(1, len(parts))
     trade_ret = np.concatenate(trade_rets) / n_sym if trade_rets else np.empty(0)
-    return Evaluation(daily=daily, trade_ret=trade_ret, n_trades=n_trades, per_symbol=parts)
+    return Evaluation(
+        daily=daily, trade_ret=trade_ret, n_trades=n_trades, per_symbol=parts, exposure=expos
+    )
+
+
+def _daily_exposure(md: MarketData, position: np.ndarray, cfg: ExecConfig):
+    """Per trading day: average signed notional / capital, and the asset's own daily return."""
+    b = md.bars
+    roll_ns = cfg.day_roll_utc_hour * 3600 * 1_000_000_000
+    day = (b.ts - roll_ns) // 86_400_000_000_000
+    days, first = np.unique(day, return_index=True)
+    mid = b.mid_c
+    notional = position * mid * md.q2a / cfg.capital
+    counts = np.diff(np.append(first, len(day)))
+    expo = np.add.reduceat(notional, first) / counts
+    last = np.append(first[1:], len(day)) - 1
+    close = mid[last]
+    aret = np.zeros(len(days))
+    aret[1:] = close[1:] / close[:-1] - 1.0
+    aret[0] = close[0] / b.mid_o[0] - 1.0
+    return days, expo, aret
 
 
 def surrogate_market(md: MarketData, seed: int) -> MarketData:

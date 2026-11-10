@@ -172,3 +172,58 @@ def test_surrogate_market_has_no_drift_for_a_long_only_holder():
         simple = np.diff(s2.bars.mid_c) / s2.bars.mid_c[:-1]
         drifts.append(simple.mean() / simple.std() * np.sqrt(6 * 365))
     assert abs(np.mean(drifts)) < 0.25  # was about +1 before the correction
+
+
+def test_holdout_path_rejects_a_mined_fluke_and_accepts_a_real_edge(world_md):
+    from dataclasses import replace
+
+    from rizalgo.core.types import CostModel
+
+    free = replace(world_md, costs=CostModel(), bars=world_md.bars.widen_spread(0.0))
+    labels = [cal.run_case(cal.Case("h_mined", "SYN", s, n_mined=25, n_trials=8.0, costless=True),
+                           free, CFG, hold=96)["label"] for s in range(6)]  # fmt: skip
+    assert sum(x in ("COMPONENT", "CORE") for x in labels) <= 1
+    S = cal.run_case(
+        cal.Case("h_planted", "SYN", 4, noise=2.0, n_trials=8.0), world_md, CFG, hold=96
+    )
+    assert S["g1_ok"] and S["holdout"] and S["n_used"] == 8.0
+    assert S["label"] in ("COMPONENT", "CORE", "PARK")  # a short window may still park it
+    assert S["sr_ann"] > 1.0
+
+
+def test_holdout_judges_timing_not_exposure(world_md):
+    # a market with upward drift: always-long looks good raw and is nothing once its own
+    # average exposure is taken out
+    import sys
+
+    sys.path.insert(0, "tests")
+    from conftest import make_world
+    from rizalgo.strategies import library
+    from rizalgo.validation.gauntlet import Holdout, run_holdout_gauntlet
+
+    # constant volatility and constant drift, so a volatility-targeted long has no timing at all
+    base = make_world(n=120_000, seed=21)
+    rng = np.random.default_rng(21)
+    r = rng.normal(0.012 * 4e-4, 4e-4, len(base.bars))
+    c = 1.1 * np.exp(np.cumsum(r))
+    o = np.roll(c, 1)
+    o[0] = c[0]
+    from rizalgo.core.types import BarData
+
+    bars = BarData.from_mid("SYN", "15m", base.bars.ts, o, np.maximum(o, c) * 1.0001,
+                            np.minimum(o, c) * 0.9999, c, spread=0.00008)  # fmt: skip
+    md = MarketData(bars, base.inst, base.costs, base.q2a)
+    prov = cal.world(md)
+    bench = library.get("benchmark_long")
+    cand = Candidate("m", bench, bench.params({"rebalance_days": 3}), ["SYN"], "15m")
+    cfg = {**CFG, "g1_integrity": {**CFG["g1_integrity"], "placebo_runs": 0}}
+    h = Holdout(start_ns=int(md.bars.ts[60_000]), looks=8)
+    rep = run_holdout_gauntlet(cand, prov, Ledger.memory(), h, cfg)
+    g3 = rep.gates["G3"].metrics
+    assert g3["sharpe_annual_raw"] > 1.0 and g3["average_exposure"] > 0.5
+    assert g3["sharpe_annual_timing_only"] < 0.5
+    assert rep.verdict.label in ("PARK", "REJECT")
+    # without the adjustment the same thing would be graded on its raw return
+    raw = run_holdout_gauntlet(cand, prov, Ledger.memory(),
+                               Holdout(start_ns=h.start_ns, looks=8, net_of_exposure=False), cfg)  # fmt: skip
+    assert raw.gates["G3"].metrics["sharpe_annual_timing_only"] > 1.0

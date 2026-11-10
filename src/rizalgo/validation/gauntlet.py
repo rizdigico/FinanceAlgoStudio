@@ -686,3 +686,224 @@ def save_report(r: Report, root: Path | None = None) -> Path:
                                 "planning_sharpe": r.verdict.planning_sharpe,
                                 "standard": r.standard_version}) + "\n")  # fmt: skip
     return p
+
+
+# =============================================================================================
+# Holdout path: explore freely on a discovery period, judge on a confirmation window
+# =============================================================================================
+@dataclass
+class Holdout:
+    """A confirmation window that the search never saw.
+
+    ``looks`` is the mission's declared budget of confirmation looks. It is the multiplicity
+    charged in G3, whatever the number of configurations explored on discovery data, because
+    the confirmation window was untouched by that exploration.
+    """
+
+    start_ns: int
+    looks: int
+    # Judge the edge net of the strategy's own average exposure, so that simply being long a
+    # rising asset (or short a falling one) is not counted. What remains is timing.
+    net_of_exposure: bool = True
+
+
+def _window(daily: Daily, start_ns: int, roll_hour: int = 22) -> np.ndarray:
+    first_day = (start_ns - roll_hour * 3600 * 1_000_000_000) // 86_400_000_000_000 + 1
+    return daily.day >= first_day
+
+
+def _first_day(start_ns: int, roll_hour: int = 22) -> int:
+    return (start_ns - roll_hour * 3600 * 1_000_000_000) // 86_400_000_000_000 + 1
+
+
+def run_holdout_gauntlet(
+    c: Candidate,
+    provider: Provider,
+    ledger: Ledger,
+    holdout: Holdout,
+    cfg: dict | None = None,
+    *,
+    open_lockbox: bool = False,
+    seed: int = 0,
+) -> Report:
+    """RVS-1 for a candidate chosen on discovery data only.
+
+    Integrity (G1) is checked on all development data. Costs (G2), evidence (G3) and stress
+    (G5) are judged on the confirmation window alone. G4 does not apply: the confirmation
+    window is the out-of-sample test. With a benchmark, G3 and the lockbox are judged on
+    returns net of the strategy's average exposure, so holding the asset is not counted as an
+    edge: only its timing is.
+    """
+    cfg = cfg or validation_config()
+    gates: dict[str, GateResult] = {}
+    S: dict = {"holdout": True}
+    dh = provider.data_hash(c.symbols)
+
+    def run(exec_cfg: ExecConfig | None = None, params: dict | None = None) -> Evaluation:
+        return evaluate(c.strategy, params or c.params, c.symbols, c.freq, provider, exec_cfg)
+
+    ev = run()
+    ledger.log(mission=c.mission, strategy=c.strategy.name, params=c.params, symbols=c.symbols,
+               freq=c.freq, data_hash=dh, daily=ev.daily, n_trades=ev.n_trades,
+               kind="confirmation")  # fmt: skip
+    ppy = stats.periods_per_year(ev.daily.day) if len(ev.daily.day) > 30 else 252.0
+    w = _window(ev.daily, holdout.start_ns)
+    r_w = ev.ret[w]
+    n_tr_w = int(ev.daily.n_trades[w].sum()) if ev.daily.n_trades is not None else ev.n_trades
+    sr_full = _ann_sharpe(ev.ret, ppy)
+    S.update(n_days=int(w.sum()), n_trades=n_tr_w, ppy=ppy, sr_ann=_ann_sharpe(r_w, ppy),
+             sr_full_dev=sr_full, mean_ret=float(r_w.mean()) if len(r_w) else 0.0)  # fmt: skip
+
+    def wmean(e: Evaluation) -> float:
+        m = _window(e.daily, holdout.start_ns)
+        return float(e.ret[m].mean()) if m.any() else 0.0
+
+    # ---- G1 on everything
+    g1 = _g1_integrity(c, provider, ev, sr_full, ppy, cfg["g1_integrity"], seed)
+    gates["G1"] = g1
+    S.update(g1_ok=g1.status == "pass", placebo_mean_sr=g1.metrics.get("placebo_mean_sr"),
+             timing_p=g1.metrics.get("timing_p"))  # fmt: skip
+
+    # ---- G2 on the confirmation window
+    g2c = cfg["g2_costs"]
+    m10 = S["mean_ret"]
+    m15 = wmean(run(ExecConfig(cost_mult=g2c["hard_cost_mult"])))
+    m20 = wmean(run(ExecConfig(cost_mult=g2c["report_cost_mult"])))
+    mopt = wmean(run(ExecConfig(pessimistic=False)))
+    notes = []
+    if m10 <= 0:
+        notes.append("not profitable after modelled costs in the confirmation window")
+    elif m15 <= 0:
+        notes.append(f"profit disappears at {g2c['hard_cost_mult']}x costs")
+    if m10 <= 0 < mopt:
+        notes.append("result depends on intrabar ordering; rerun on finer data")
+    be = 0.0
+    if m10 > 0:
+        slope = (m10 - m20) / (g2c["report_cost_mult"] - 1.0)
+        be = 1.0 + m10 / slope if slope > 0 else np.inf
+    g2_ok = m10 > 0 and m15 > 0
+    gates["G2"] = GateResult(
+        "G2", "pass" if g2_ok else "fail",
+        {"mean_ret_1x": m10, "mean_ret_1.5x": m15, "mean_ret_2x": m20,
+         "mean_ret_optimistic": mopt, "breakeven_cost_mult": float(be)}, notes,
+    )  # fmt: skip
+    S.update(g2_ok=g2_ok, breakeven_cost_mult=float(be), thin=n_tr_w < g2c["min_trades"])
+    if not (S["g1_ok"] and g2_ok) or len(r_w) < 60:
+        if len(r_w) < 60:
+            S["thin"] = True
+        return _report(c, cfg, gates, S, decide(S, cfg), ev.daily)
+
+    # ---- what holding at the strategy's average exposure would have earned in the window
+    fd = _first_day(holdout.start_ns)
+    static_w = np.zeros(len(r_w))
+    avg_expo = 0.0
+    if holdout.net_of_exposure:
+        static_w = ev.static_return(lambda d: d >= fd)[w]
+        avg_expo = float(np.mean([e[1][e[0] >= fd].mean() for e in ev.exposure.values()
+                                  if (e[0] >= fd).any()] or [0.0]))  # fmt: skip
+    e_w = r_w - static_w
+
+    # ---- G3 on the confirmation window, charged for the confirmation budget only
+    st = stats.sharpe_stats(e_w)
+    var_null = float(stats.sharpe_variance(0.0, st.T, st.skew, st.kurt, st.rho))
+    looks = float(max(1, holdout.looks))
+    dsr = float(stats.dsr(st, looks, var_null))
+    psr0 = float(stats.psr(st.sr, 0.0, st.T, st.skew, st.kurt, st.rho))
+    trim = float(stats.trimmed_sharpe(e_w, cfg["g3_evidence"]["trim_frac"]))
+    sr_e = _ann_sharpe(e_w, ppy)
+    gates["G3"] = GateResult(
+        "G3", "pass" if dsr >= cfg["g3_evidence"]["grade_c"] else "fail",
+        {"window_days": int(len(e_w)), "sharpe_annual_raw": S["sr_ann"],
+         "average_exposure": avg_expo, "sharpe_annual_timing_only": sr_e,
+         "static_return_annual": float(static_w.mean() * ppy),
+         "timing_return_annual": float(e_w.mean() * ppy),
+         "sharpe_se_annual": st.se * np.sqrt(ppy),
+         "confirmation_looks_charged": looks, "deflated_sharpe": dsr, "psr_vs_zero": psr0,
+         "trimmed_sharpe_positive": trim > 0},
+        [] if trim > 0 else ["profit depends on the best 1% of days"],
+    )  # fmt: skip
+    S.update(dsr=dsr, psr0=psr0, trim_ok=trim > 0, n_used=looks, avg_exposure=avg_expo,
+             sr_resid=sr_e,
+             sr_se_ann=st.se * np.sqrt(ppy), has_grid=False, pbo=None, median_oos_sr=sr_e)  # fmt: skip
+    gates["G4"] = GateResult("G4", "n/a", {}, [
+        "selection used discovery data only; the confirmation window is the out-of-sample test"])  # fmt: skip
+
+    # ---- G5 on the confirmation window
+    g5c = cfg["g5_stress"]
+    fails, metrics5, notes5 = 0, {}, []
+    for k, kw in (("delay", {"delay_bars": g5c["delay_bars"]}),
+                  ("slippage", {"slippage_mult": g5c["slippage_mult"]}),
+                  ("missed_trades", {"skip_prob": g5c["skip_prob"], "seed": seed + 7})):  # fmt: skip
+        m = wmean(run(ExecConfig(**kw)))
+        metrics5[f"mean_ret_{k}"] = m
+        if m <= 0:
+            fails += 1
+            notes5.append(f"unprofitable under the {k.replace('_', ' ')} stress")
+    if c.strategy.tunable is not None:
+        keys = list(c.strategy.tunable)
+    else:
+        keys = [k for k in sorted(c.params) if k != "ann_vol"]
+    flips = []
+    for label, p in _neighbours(c.params, keys, g5c["param_shift"]):
+        try:
+            if wmean(run(params=p)) <= 0:
+                flips.append(label)
+        except Exception:  # a perturbed value can be invalid for the strategy
+            continue
+    if flips:
+        fails += 1
+        notes5.append("sign flips under a small parameter change: " + ", ".join(flips[:4]))
+    metrics5["fails"] = fails
+    gates["G5"] = GateResult("G5", "pass" if fails == 0 else "warn", metrics5, notes5)
+    S.update(g5_fails=fails)
+
+    emax_ann = float(stats.expected_max_sharpe(looks, var_null)) * np.sqrt(ppy)
+    S.update(n_selections=looks, selection_bias_sr=emax_ann, shrunk_sr=max(0.0, sr_e - emax_ann))
+    verdict = decide(S, cfg)
+
+    # ---- G6 lockbox, net of the same benchmark exposure
+    if open_lockbox and verdict.label == "ELIGIBLE":
+        book = LockboxBook(ledger)
+        prior = book.get(c.config_hash)
+        if prior is not None:
+            g6 = GateResult("G6", prior["status"], prior["metrics"],
+                            ["lockbox already used for this configuration; earlier result reused"])  # fmt: skip
+        else:
+            token = provider.unlock(c.symbols, c.config_hash, f"G6 for {c.name} ({c.mission})")
+            lb = evaluate(c.strategy, c.params, c.symbols, c.freq, provider, lockbox_token=token)
+            e_lb = lb.ret
+            if holdout.net_of_exposure:
+                e_lb = lb.ret - lb.static_return()
+            T = len(e_lb)
+            sr_lock = _ann_sharpe(e_lb, ppy)
+            mu = S["shrunk_sr"]
+            var_lock = (
+                stats.sharpe_variance(mu / np.sqrt(ppy), max(T, 2), st.skew, st.kurt, st.rho) * ppy
+            )
+            se = float(np.sqrt(var_lock + (st.se**2) * ppy))
+            lower = mu - float(norm.ppf(0.5 + cfg["g6_lockbox"]["interval"] / 2)) * se
+            ok = T >= 20 and sr_lock > 0 and sr_lock >= lower
+            n6 = []
+            if T < 20:
+                n6.append("lockbox period too short to judge")
+            elif sr_lock <= 0:
+                n6.append("lost money in the lockbox period (net of average exposure)")
+            elif sr_lock < lower:
+                n6.append("lockbox result is below what the confirmation window predicted")
+            g6 = GateResult("G6", "pass" if ok else "fail",
+                            {"lockbox_days": T, "lockbox_trades": lb.n_trades,
+                             "lockbox_sharpe": sr_lock, "lockbox_sharpe_raw": _ann_sharpe(lb.ret, ppy),
+                             "expected_sharpe": mu, "lower_bound": float(lower),
+                             "uses_in_mission": book.count(c.mission) + 1}, n6)  # fmt: skip
+            book.put(c.config_hash, c.mission, g6)
+            ledger.log(mission=c.mission, strategy=c.strategy.name + "@lockbox", params=c.params,
+                       symbols=c.symbols, freq=c.freq, data_hash=dh, daily=lb.daily,
+                       n_trades=lb.n_trades, kind="lockbox")  # fmt: skip
+        gates["G6"] = g6
+        S.update(lockbox_run=True, lockbox_ok=g6.status == "pass",
+                 lockbox_sr=g6.metrics.get("lockbox_sharpe"),
+                 lockbox_lower=g6.metrics.get("lower_bound"))  # fmt: skip
+        verdict = decide(S, cfg)
+    else:
+        gates["G6"] = GateResult("G6", "n/a", {}, ["lockbox not opened"])
+    return _report(c, cfg, gates, S, verdict, ev.daily)

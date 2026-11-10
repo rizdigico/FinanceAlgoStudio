@@ -244,6 +244,25 @@ class AtrTrend(Strategy):
         return sig
 
 
+class BenchmarkLong(Strategy):
+    """Always long at the volatility target, resized weekly. A benchmark, not a strategy: it
+    is what "just holding the asset" earns, so that exposure is not mistaken for an edge."""
+
+    name = "benchmark_long"
+    defaults = {"ann_vol": 0.10, "rebalance_days": 7}
+    tunable = []
+
+    def signals(self, bars: BarData, params: dict, ctx: Context) -> Signals:
+        units = vol_target_units(bars, ctx, params["ann_vol"])
+        slot = bars.ts // (int(params["rebalance_days"]) * NS_PER_DAY)
+        change = np.empty(len(bars), dtype=bool)
+        change[0] = True
+        change[1:] = slot[1:] != slot[:-1]
+        idx = np.where(change, np.arange(len(bars)), 0)
+        np.maximum.accumulate(idx, out=idx)
+        return positions_to_signals(units[idx])
+
+
 REGISTRY: dict[str, type[Strategy]] = {
     cls.name: cls
     for cls in (
@@ -253,6 +272,7 @@ REGISTRY: dict[str, type[Strategy]] = {
         OpeningRangeBreakout,
         TimeOfDay,
         AtrTrend,
+        BenchmarkLong,
     )
 }
 

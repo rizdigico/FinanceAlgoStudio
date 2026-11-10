@@ -105,7 +105,7 @@ def trial(
     _require_card(mission)
     strat = _strategy(strategy)
     p = strat.params(params)
-    provider = provider or StoreProvider()
+    provider = _check_discovery_only(mission, provider) or StoreProvider()
     ledger = ledger or Ledger()
     ev = evaluate(strat, p, symbols, freq, provider, exec_cfg)
     ledger.log(
@@ -169,7 +169,7 @@ def scan(
 
     _require_card(mission)
     strat = _strategy(strategy)
-    provider = provider or StoreProvider()
+    provider = _check_discovery_only(mission, provider) or StoreProvider()
     ledger = ledger or Ledger()
     if configs is None:
         if strat.grid:
@@ -223,3 +223,99 @@ def scan_table(rows: list[dict]) -> str:
     for r in rows:
         out.append(f"| `{r['params']}` | " + " | ".join(str(r[c]) for c in cols) + " |")
     return "\n".join(out)
+
+
+# --------------------------------------------------------------------------------------------
+# Holdout missions: explore on a discovery period, confirm on a window the search never saw
+# --------------------------------------------------------------------------------------------
+def mission_config(mission: str) -> dict | None:
+    """``missions/<id>/mission.yaml`` if the mission declares a discovery/confirmation split."""
+    import yaml
+
+    p = mission_path(mission) / "mission.yaml"
+    if not p.exists():
+        return None
+    return yaml.safe_load(p.read_text()) or {}
+
+
+def discovery_provider(mission: str) -> StoreProvider:
+    """Data up to the mission's discovery cut-off. All exploration must use this."""
+    cfg = mission_config(mission)
+    if not cfg:
+        raise MissionError(f"mission {mission!r} has no mission.yaml")
+    return StoreProvider(start=cfg.get("start"), end=str(cfg["discovery_end"]))
+
+
+def _check_discovery_only(mission: str, provider: Provider | None) -> Provider | None:
+    cfg = mission_config(mission)
+    if not cfg:
+        return provider
+    if provider is None:
+        return discovery_provider(mission)
+    end = getattr(provider, "end", None)
+    if end is None or str(end) > str(cfg["discovery_end"]):
+        raise MissionError(
+            f"mission {mission!r} explores on data up to {cfg['discovery_end']} only. Use "
+            "lab.discovery_provider(mission), or a wrapper that exposes the same `.end`."
+        )
+    return provider
+
+
+def confirm(
+    mission: str,
+    strategy: str | Strategy,
+    params: dict | None,
+    symbols: list[str],
+    freq: str,
+    *,
+    name: str,
+    provider: Provider | None = None,
+    open_lockbox: bool = False,
+    save: bool = True,
+) -> Report:
+    """Spend one confirmation look on a configuration chosen from discovery data.
+
+    The look is recorded before anything runs and cannot be taken back. Asking again for the
+    same configuration does not spend another look (use that to add ``open_lockbox=True``
+    once the candidate is ELIGIBLE and has been red-teamed).
+    """
+    import json
+    import time as _time
+
+    import numpy as np
+
+    from rizalgo.core.config import registry_dir
+    from rizalgo.validation.gauntlet import Holdout, run_holdout_gauntlet
+    from rizalgo.validation.ledger import config_hash
+
+    _require_card(mission)
+    cfg = mission_config(mission)
+    if not cfg:
+        raise MissionError(f"mission {mission!r} has no mission.yaml (not a holdout mission)")
+    strat = _strategy(strategy)
+    p = strat.params(params)
+    chash = config_hash(strat.name, p, symbols, freq)
+    log = registry_dir() / "confirmations.jsonl"
+    rows = (
+        [json.loads(x) for x in log.read_text().splitlines() if x.strip()] if log.exists() else []
+    )
+    mine = [r for r in rows if r["mission"] == mission]
+    budget = int(cfg["max_confirmations"])
+    if chash not in {r["config_hash"] for r in mine}:
+        if len(mine) >= budget:
+            raise MissionError(f"mission {mission!r} has used all {budget} confirmation looks")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a") as f:
+            f.write(json.dumps({"ts": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
+                                "mission": mission, "name": name, "config_hash": chash,
+                                "strategy": strat.name, "symbols": symbols, "freq": freq}) + "\n")  # fmt: skip
+    hold = Holdout(
+        start_ns=int(np.datetime64(str(cfg["confirm_start"]), "ns").astype(np.int64)),
+        looks=budget, net_of_exposure=bool(cfg.get("net_of_exposure", True)),
+    )  # fmt: skip
+    cand = Candidate(mission, strat, p, symbols, freq, name=name)
+    prov = provider or StoreProvider(start=cfg.get("start"))
+    report = run_holdout_gauntlet(cand, prov, Ledger(), hold, open_lockbox=open_lockbox)
+    if save:
+        save_report(report)
+    return report

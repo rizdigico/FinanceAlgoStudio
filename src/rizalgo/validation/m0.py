@@ -77,6 +77,15 @@ def build_cases(symbols: list[str], noise: dict, years_full: float, quick: bool)
                     for _ in range(n(100)):
                         add(kind="planted", symbol=sym, years=years, noise=nz, target_sr=target,
                             n_trials=n_trials, hold=HOLD)  # fmt: skip
+        # holdout path: select on discovery, judge on the confirmation window (8 looks charged)
+        for costless in (False, True):
+            for _ in range(n(240)):
+                add(kind="h_mined", symbol=sym, years=years_full, costless=costless,
+                    n_mined=40 if quick else 100, hold=HOLD, n_trials=8.0)  # fmt: skip
+        for target, nz in noise[sym].items():
+            for _ in range(n(120)):
+                add(kind="h_planted", symbol=sym, years=years_full, noise=nz, target_sr=target,
+                    n_trials=8.0, hold=HOLD)  # fmt: skip
         for leak in range(len(cal.LEAKS)):
             for _ in range(n(24)):
                 add(kind="leak", symbol=sym, years=years_full, leak=leak)
@@ -99,7 +108,8 @@ def sweep(rows: list[dict], cfg: dict, long_years: float = 5.0) -> tuple[dict, l
                          for k in ("null", "null_costless", "surrogate", "surrogate_costless"))  # fmt: skip
                 fp_core = max(s.get(k, {}).get("core", 0.0)
                               for k in ("null", "null_costless", "surrogate", "surrogate_costless"))  # fmt: skip
-                mined = max(s.get(k, {}).get("accepted", 0.0) for k in ("mined", "mined_costless"))
+                mined = max(s.get(k, {}).get("accepted", 0.0)
+                            for k in ("mined", "mined_costless", "h_mined", "h_mined_costless"))  # fmt: skip
                 cells = s.get("planted", {})
                 strong = [
                     v["accepted"]
@@ -165,7 +175,9 @@ def write_report(rows, summary, table, chosen, meta) -> str:
              "surrogate": "Tuned library strategies on no-edge markets, real costs",
              "surrogate_costless": "Tuned library strategies on no-edge markets, zero costs",
              "mined": "Best of many random strategies, real costs",
-             "mined_costless": "Best of many random strategies, zero costs"}  # fmt: skip
+             "mined_costless": "Best of many random strategies, zero costs",
+             "h_mined": "Holdout path: best of 100 on discovery, real costs",
+             "h_mined_costless": "Holdout path: best of 100 on discovery, zero costs"}  # fmt: skip
     for k, label in names.items():
         if k in summary:
             v = summary[k]
@@ -184,6 +196,15 @@ def write_report(rows, summary, table, chosen, meta) -> str:
               "|---|---|---|---|---|---|---|---|"]  # fmt: skip
         for (sr, yrs, nt), v in summary["planted"].items():
             L.append(f"| {sr:.1f} | {yrs:.1f} | {int(nt)} | {v['n']} | {_pct(v['accepted'])} | "
+                     f"{_pct(v['core'])} | {_pct(v['parked'])} | {_pct(v['rejected'])} |")  # fmt: skip
+    if "h_planted" in summary:
+        L += ["", "### Holdout path, real planted edge (power)", "",
+              "Candidate chosen on the first 60% of history, judged on the next 20% with 8 "
+              "confirmation looks charged, then on the lockbox.", "",
+              "| True net Sharpe | History (years) | Cases | Accepted | Core | Parked | Rejected |",
+              "|---|---|---|---|---|---|---|"]  # fmt: skip
+        for (sr, yrs, _nt), v in summary["h_planted"].items():
+            L.append(f"| {sr:.1f} | {yrs:.1f} | {v['n']} | {_pct(v['accepted'])} | "
                      f"{_pct(v['core'])} | {_pct(v['parked'])} | {_pct(v['rejected'])} |")  # fmt: skip
     L += ["", "## Threshold sweep", "",
           "| Grade C | Grade B | Park at | Worst false-accept rate | Worst false-Core rate | "

@@ -1,0 +1,12 @@
+# Holdout protocol for the gold programme (see docs/VALIDATION_STANDARD.md, "Holdout path").
+# Exploration may use ONLY data up to discovery_end. The confirmation window is touched solely
+# through lab.confirm, which spends one of max_confirmations looks per configuration. The
+# lockbox (2024-07-01 onward) stays sealed until a candidate is ELIGIBLE and red-teamed.
+start: "2015-01-01"
+discovery_end: "2021-12-31"
+confirm_start: "2022-01-01"
+max_confirmations: 8
+# Judge candidates on timing only: returns net of holding gold at the strategy's own average
+# exposure. Gold rose strongly after 2022, which any AI proposing ideas "knows"; a long bias
+# must not be mistaken for skill.
+net_of_exposure: true

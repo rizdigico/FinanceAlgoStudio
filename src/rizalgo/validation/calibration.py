@@ -28,7 +28,13 @@ from rizalgo.strategies.base import (
     vol_target_units,
 )
 from rizalgo.validation.evaluate import MarketData, MemoryProvider, evaluate, surrogate_market
-from rizalgo.validation.gauntlet import Candidate, decide, run_gauntlet
+from rizalgo.validation.gauntlet import (
+    Candidate,
+    Holdout,
+    decide,
+    run_gauntlet,
+    run_holdout_gauntlet,
+)
 from rizalgo.validation.ledger import Ledger
 
 NS_DAY = 86_400_000_000_000
@@ -236,6 +242,8 @@ def run_case(case: Case, base: MarketData, cfg: dict, hold: int | None = None) -
     sym = md.bars.symbol
     ledger = Ledger.memory()
     mission = f"cal-{case.kind}-{case.seed}"
+    if case.kind in ("h_mined", "h_planted"):
+        return _run_holdout_case(case, md, cfg, hold, ledger, mission, t0)
     if case.kind == "null":
         prov = world(md, tag=f"null{case.seed}")
         rng = np.random.default_rng(case.seed)
@@ -311,6 +319,44 @@ def run_case(case: Case, base: MarketData, cfg: dict, hold: int | None = None) -
     return S
 
 
+def _run_holdout_case(
+    case: Case, md: MarketData, cfg: dict, hold: int, ledger, mission, t0
+) -> dict:
+    """Holdout path: select on the first 60%, confirm on the next 20%, lockbox is the last 20%."""
+    sym = md.bars.symbol
+    ts = md.bars.ts
+    k_disc = int(len(ts) * 0.6)
+    if case.kind == "h_planted":
+        sig = plant_signal(md.bars, hold, float(case.noise), case.seed)
+        md = MarketData(md.bars, md.inst, md.costs, md.q2a, {"signal": sig})
+        cand = Candidate(mission, AuxSignal(), {"ann_vol": 0.10}, [sym], md.bars.freq)
+    else:
+        # the data-miner: best of many random strategies, judged on discovery data only
+        disc = MemoryProvider({sym: md.truncated(k_disc)}, int(ts[k_disc - 1]) + 1, tag="disc")
+        strat = RandomEntry()
+        base_p = {"hold": hold, "per_day": 1.0, "ann_vol": 0.10}
+        best, best_sr = case.seed * 10_000, -np.inf
+        for i in range(case.n_mined):
+            sd_ = case.seed * 10_000 + i
+            e = evaluate(strat, {**base_p, "seed": sd_}, [sym], md.bars.freq, disc)
+            sd = e.ret.std()
+            sr = e.ret.mean() / sd if sd > 0 else -np.inf
+            if sr > best_sr:
+                best, best_sr = sd_, sr
+        cand = Candidate(mission, strat, {**base_p, "seed": best}, [sym], md.bars.freq)
+    prov = world(md, tag=f"{case.kind}{case.seed}")
+    h = Holdout(start_ns=int(ts[k_disc]), looks=int(case.n_trials or 8))
+    rep = run_holdout_gauntlet(cand, prov, ledger, h, cfg, open_lockbox=True, seed=case.seed)
+    S = dict(rep.stats)
+    v = rep.verdict
+    S.update(kind=case.kind, symbol=sym, seed=case.seed, years=case.years, noise=case.noise,
+             costless=case.costless, strategy=cand.strategy.name, target_sr=case.target_sr,
+             leak=None, n_trials=case.n_trials, label=v.label, grade=v.grade,
+             planning=v.planning_sharpe, reasons="; ".join(v.reasons),
+             g1_notes="; ".join(rep.gates["G1"].notes), secs=round(time.time() - t0, 2))  # fmt: skip
+    return S
+
+
 def true_sharpe(base: MarketData, noise: float, hold: int, n_seeds: int = 12) -> float:
     """Average net annual Sharpe of the planted strategy on the full base history."""
     from rizalgo.validation import stats
@@ -345,7 +391,7 @@ def summarise(rows: list[dict], cfg: dict) -> dict:
     accepted = np.isin(labels, ["COMPONENT", "CORE"])
     out: dict = {}
     costless = np.array([bool(r.get("costless")) for r in rows])
-    for k in ("null", "mined", "surrogate"):
+    for k in ("null", "mined", "surrogate", "h_mined"):
         for cl in (False, True):
             m = (kinds == k) & (costless == cl)
             if m.any():
@@ -359,19 +405,25 @@ def summarise(rows: list[dict], cfg: dict) -> dict:
         caught = np.array([not r.get("g1_ok", False) for r in rows])[m]
         out["leak"] = {"n": int(m.sum()), "caught_by_g1": float(caught.mean()),
                        "accepted": float(accepted[m].mean())}  # fmt: skip
-    m = kinds == "planted"
+    for pk in ("planted", "h_planted"):
+        _planted_cells(rows, labels, pk, out)
+    return out
+
+
+def _planted_cells(rows, labels, pk: str, out: dict) -> None:
+    kinds = np.array([r["kind"] for r in rows])
+    m = kinds == pk
     if m.any():
         cells = {}
         for r, lab in zip(rows, labels, strict=True):
-            if r["kind"] != "planted":
+            if r["kind"] != pk:
                 continue
             key = (r["target_sr"], r["years"], r.get("n_trials") or 1)
             cells.setdefault(key, []).append(lab)
-        out["planted"] = {
+        out[pk] = {
             k: {"n": len(v), "accepted": float(np.mean(np.isin(v, ["COMPONENT", "CORE"]))),
                 "core": float(np.mean(np.array(v) == "CORE")),
                 "parked": float(np.mean(np.array(v) == "PARK")),
                 "rejected": float(np.mean(np.array(v) == "REJECT"))}
             for k, v in sorted(cells.items())
         }  # fmt: skip
-    return out
