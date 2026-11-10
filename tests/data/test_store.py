@@ -97,8 +97,20 @@ def test_unknown_symbol_and_freq(data_env):
 
 def _bars(ts, bo, bh, bl, bc, ao, ah, al, ac, v):
     f = lambda x: np.array(x, dtype=np.float64)  # noqa: E731
-    return BarData("X", "1m", np.array(ts, dtype=np.int64), f(bo), f(bh), f(bl), f(bc), f(ao),
-                   f(ah), f(al), f(ac), f(v))
+    return BarData(
+        "X",
+        "1m",
+        np.array(ts, dtype=np.int64),
+        f(bo),
+        f(bh),
+        f(bl),
+        f(bc),
+        f(ao),
+        f(ah),
+        f(al),
+        f(ac),
+        f(v),
+    )
 
 
 def test_resample_hand_computed_5m():
@@ -291,9 +303,7 @@ def test_synthetic_spread_for_trade_bar_instrument(data_env):
         p = df[f"bid_{col}"].to_numpy()
         np.testing.assert_allclose(getattr(bars, f"bid_{f}"), p - k * p, rtol=1e-15)
         np.testing.assert_allclose(getattr(bars, f"ask_{f}"), p + k * p, rtol=1e-15)
-    np.testing.assert_allclose(
-        (bars.ask_c - bars.bid_c) / bars.mid_c * 1e4, spread_bps, rtol=1e-9
-    )
+    np.testing.assert_allclose((bars.ask_c - bars.bid_c) / bars.mid_c * 1e4, spread_bps, rtol=1e-9)
     h1 = store.load_bars("BTCUSDT", "1h")
     np.testing.assert_allclose((h1.ask_c - h1.bid_c) / h1.mid_c * 1e4, spread_bps, rtol=1e-9)
     # bid/ask instruments are returned exactly as stored

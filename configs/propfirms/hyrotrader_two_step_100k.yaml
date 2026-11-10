@@ -1,0 +1,102 @@
+# HyroTrader Two-Step, $100,000 (crypto). Rules read on hyrotrader.com on 2026-11-10.
+id: hyrotrader_two_step_100k
+firm: HyroTrader
+program: Two-Step
+market: crypto
+account_size: 100000
+currency: USD
+
+fees:
+  evaluation: 579        # Refundable Challenge Deposit for the 100K Two-Step (list price shown 643.33)
+  monthly: 0
+  activation: 0
+  reset: null
+  refundable_on_first_payout: true     # the deposit is returned with the first profit split
+  refund_share: 1.0
+
+phases:
+  - name: Step 1 Challenge
+    profit_target: 0.10
+    max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}   # fixed amount from the initial balance, on equity incl. floating P/L
+    daily_loss:
+      amount: 0.05
+      amount_of: initial_balance       # static daily limit: fixed % of the initial balance, measured from the day's starting equity
+      basis: day_start_equity
+      includes_floating: true
+      action: breach
+    min_trading_days: 4                # a day counts only if a closed trade is >=5% of initial balance and moved >=1% (not modelled)
+    max_calendar_days: null
+    consistency: {max_day_share_of_target: 0.4}   # a day counts at most 40% of the profit target towards it
+  - name: Step 2 Verification
+    profit_target: 0.05
+    max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+    daily_loss:
+      amount: 0.05
+      amount_of: initial_balance
+      basis: day_start_equity
+      includes_floating: true
+      action: breach
+    min_trading_days: 4
+    max_calendar_days: null
+    consistency: {max_day_share_of_target: 0.4}
+
+funded:
+  name: Step 3 Funded
+  max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+  daily_loss:
+    amount: 0.05
+    amount_of: initial_balance
+    basis: day_start_equity
+    includes_floating: true
+    action: breach
+  min_trading_days: 0
+  payout:
+    first_after_days: 0                # on demand once the account is in profit
+    every_days: 0
+    split: 0.8                         # starts at 80%, up to 90% at HyroTrader's discretion
+    min_amount: 25                     # at least $25 of profit after the split
+    min_amount_basis: net
+    cap: 5000                          # profit counted per payout capped at 5% of the initial balance
+    max_share_of_profit: 1.0
+    min_winning_days: 0
+    winning_day_min: 0
+    buffer: 0
+    max_payouts: null
+    balance_resets_drawdown: false
+    forfeit_excess: true               # "profit above the cap is not paid"; the engine returns the balance to the initial value
+
+conduct:
+  ea_allowed: true                     # bots/AI agents allowed if the strategy is the trader's own; see notes for the conflicting string
+  min_hold_seconds: null
+  min_hold_profit_share: null
+  max_orders_per_day: null
+  news_window_minutes: null            # news trading allowed
+  weekend_holding_allowed: true
+  vps_allowed: null
+  notes: >
+    FAQ: bots, scripts and AI agents are allowed if the strategy is the trader's own (agent tokens issued);
+    copy trading, account mirroring, third-party signals and ready-made bots running someone else's strategy
+    are not. A checkout string on the same site lists "bots or copy trading" under "Not allowed" - the FAQ and
+    that string disagree; the FAQ wording is used. Bybit challenges connect a bot to the Bybit demo API; Hyro
+    challenges to the Hyro platform; BloFin challenges to the BloFin demo API. Low-cap altcoins (market cap
+    under 100M) are limited to 5% of the initial balance per position including leverage, and only 40% of
+    their profit counts. Trade at least once every 30 days. Capital limit 400K across challenges and 200K funded.
+
+source:
+  urls:
+    - https://www.hyrotrader.com/
+    - https://www.hyrotrader.com/faq/
+  verified: true
+  verified_on: 2026-11-10
+  notes: >
+    Read on hyrotrader.com on 2026-11-10 (the home page, whose rule and price tables are embedded in the page
+    data, and the FAQ page). Verified there: Two-Step targets 10% then 5%; daily drawdown 5% (static, from the
+    day's starting equity, fixed % of the initial balance); maximum loss 10% on equity (fixed amount from the
+    initial balance); 4 minimum trading days per phase; unlimited time; 40% profit-distribution cap per day on
+    the target in both evaluation phases, none when funded; split 80% up to 90%; refundable deposit USD 579
+    for 100K, returned with the first payout; payout minimum $25 after the split; profit counted in one payout
+    capped at 5% of the initial balance. Differences from the starting-point list: the profit-distribution rule
+    is 40% of the target per day (not a share of total profit), the deposit is refundable, and payouts are on
+    demand. Not modelled: the trading-day definition (trade >=5% of balance and >=1% move), low-cap altcoin
+    limits, the 30-day inactivity closure, split increases to 90%. The help centre (help.hyrotrader.com) could
+    not be reached (gateway 502).

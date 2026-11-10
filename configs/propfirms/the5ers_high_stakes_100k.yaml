@@ -1,0 +1,103 @@
+# The5ers High Stakes (2-step), $100,000. Rules read on the5ers.com on 2026-11-10.
+id: the5ers_high_stakes_100k
+firm: The5ers
+program: High Stakes (2-step)
+market: cfd
+account_size: 100000
+currency: USD
+
+fees:
+  evaluation: 405        # price shown on the High Stakes page for the 100K tab (list price struck through: 455)
+  monthly: 0
+  activation: 0
+  reset: null
+  refundable_on_first_payout: true    # 70% of the fee is added to the Pro account equity, paid out with the first payout
+  refund_share: 0.7
+
+phases:
+  - name: Step 1
+    profit_target: 0.10
+    max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}   # 10% of the initial balance (absolute)
+    daily_loss:
+      amount: 0.05
+      amount_of: basis                 # 5% of the higher of the day's starting equity / balance (snapshot at 00:00 server time)
+      basis: prior_day_high_of_balance_equity
+      includes_floating: true
+      action: breach                   # reaching either limit terminates the account
+    min_trading_days: 0
+    min_profitable_days: 3
+    profitable_day_min: 0.005          # a profitable day = closed profit of at least 0.5% of the initial balance
+    max_calendar_days: null            # unlimited
+  - name: Step 2
+    profit_target: 0.05
+    max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+    daily_loss:
+      amount: 0.05
+      amount_of: basis
+      basis: prior_day_high_of_balance_equity
+      includes_floating: true
+      action: breach
+    min_trading_days: 0
+    min_profitable_days: 3
+    profitable_day_min: 0.005
+    max_calendar_days: null
+
+funded:
+  name: Pro account
+  max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+  daily_loss:
+    amount: 0.05
+    amount_of: basis
+    basis: prior_day_high_of_balance_equity
+    includes_floating: true
+    action: breach
+  min_trading_days: 0
+  payout:
+    first_after_days: 14               # first payout 14 days after receiving the funded account
+    every_days: 14                     # then every two weeks
+    split: 0.8                         # 80% (rises to 85/90/100% only at much larger scaled balances)
+    min_amount: 500                    # "minimum P&L for payout" on the 100K account
+    min_amount_basis: gross
+    cap: 4000                          # payout cap on the 100K account
+    max_share_of_profit: 1.0
+    min_winning_days: 0
+    winning_day_min: 0
+    buffer: 0
+    max_payouts: null
+    balance_resets_drawdown: false
+
+conduct:
+  ea_allowed: true                     # own EA only, source code owned; see notes
+  min_hold_seconds: null
+  min_hold_profit_share: null
+  max_orders_per_day: null             # "excessive" server requests are prohibited; no number published on the pages read
+  news_window_minutes: 2               # no order execution from 2 min before to 2 min after high-impact news (Forex Factory, server time)
+  weekend_holding_allowed: true
+  vps_allowed: null
+  notes: >
+    EAs allowed if the trader owns the source code and the EA does not copy signals, tick-scalp,
+    latency-arbitrage, reverse- or hedge-arbitrage, run high-frequency trading or use emulators; stop
+    losses must be visible on the platform (no stealth stops); third-party EAs are not allowed. News:
+    holding through news is allowed, executing orders within 2 min either side is not; a trade opened
+    in that window is a soft breach, its profit is removed and its loss kept. Platform: MT5 hedge
+    (cTrader and TradingView logins also described). Leverage 1:100 on forex.
+
+source:
+  urls:
+    - https://the5ers.com/high-stakes/
+    - https://the5ers.com/faqs/
+  verified: true
+  verified_on: 2026-11-10
+  notes: >
+    Read on the5ers.com on 2026-11-10 (the High Stakes page and the High Stakes articles inside the FAQ
+    page data). Verified there: targets 10% and 5%; maximum loss 10% of the initial balance; daily loss
+    5% of the higher of the day's starting equity or balance at 00:00 server time; unlimited time; 3
+    minimum profitable days of at least 0.5% (3 for scaling on Pro); Pro payouts every 14 days with a
+    100K cap of 4,000 and minimum P&L of 500; split 80%; 70% fee refund with the first payout (needs 150
+    in rewards and 14 days active). Price: the 100K tab shows 405 (list 455); a FAQ example for a 100K
+    account says 545 - the pages disagree, 405 is what the order page displays. NOT stated on the pages
+    read: any consistency rule on High Stakes Pro (a generic consistency article says the percentage varies
+    by account type); whether the 10% scaling milestone changes payout eligibility. Not modelled: scaling
+    plan (account grows at each 10%, restarting the 14-day cycle), monthly fixed payouts at 350K+,
+    hub credits (10% after Step 1, 20% after Step 2, non-withdrawable), the 150 minimum withdrawal after
+    the split (the 500 minimum P&L dominates).

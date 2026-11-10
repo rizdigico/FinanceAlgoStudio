@@ -87,7 +87,11 @@ N_PH = 16
 DD_STATIC = 0
 DD_TRAIL_INTRADAY = 1
 DD_TRAIL_EOD = 2
-_DD_CODE = {"static": DD_STATIC, "trailing_intraday": DD_TRAIL_INTRADAY, "trailing_eod": DD_TRAIL_EOD}
+_DD_CODE = {
+    "static": DD_STATIC,
+    "trailing_intraday": DD_TRAIL_INTRADAY,
+    "trailing_eod": DD_TRAIL_EOD,
+}
 
 # --- payout parameter vector ------------------------------------------------------------
 PY_FIRST = 0  # inf = no payouts
@@ -283,8 +287,24 @@ def _floor_level(dd_type, amount, lock, lock_off, hwm, locked):
 
 @njit(cache=True)
 def run_path(
-    ret, low, high, idx, n_days, p_new, path_seed, phases, pay, fees, pol, n_eval, cal_per_tday,
-    reset_on_fail, eval_only, fail_t, out, trace,
+    ret,
+    low,
+    high,
+    idx,
+    n_days,
+    p_new,
+    path_seed,
+    phases,
+    pay,
+    fees,
+    pol,
+    n_eval,
+    cal_per_tday,
+    reset_on_fail,
+    eval_only,
+    fail_t,
+    out,
+    trace,
 ):
     """Simulate one account path of ``n_days`` trading days.
 
@@ -428,6 +448,10 @@ def run_path(
                 hwm = start + hi
             floor = _floor_level(dd_type, dd_amt, dd_lock, dd_off, hwm, locked)
         low_eq = start + lo
+        if lo > -EPS:
+            # The day never dipped below its open, so "the low after the high" is the close, not
+            # the open (testing the open against the ratcheted floor would breach every big up day).
+            low_eq = start + r
         breach = CAUSE_NONE
         paused = False
         if has_dl and P[PH_DL_FLOATING] == 1.0:
@@ -684,8 +708,22 @@ def run_path(
 
 @njit(cache=True, parallel=True)
 def run_paths(
-    ret, low, high, n_paths, n_days, mean_block, seed, phases, pay, fees, pol, n_eval,
-    cal_per_tday, reset_on_fail, eval_only, fail_t,
+    ret,
+    low,
+    high,
+    n_paths,
+    n_days,
+    mean_block,
+    seed,
+    phases,
+    pay,
+    fees,
+    pol,
+    n_eval,
+    cal_per_tday,
+    reset_on_fail,
+    eval_only,
+    fail_t,
 ):
     """Bootstrap ``n_paths`` paths of ``n_days`` days and run each through the rules.
 
@@ -698,8 +736,24 @@ def run_paths(
         trace = np.empty((0, N_TR))
         idx = np.empty(0, dtype=np.int64)
         run_path(
-            ret, low, high, idx, n_days, p_new, path_seed(seed, p), phases, pay, fees, pol,
-            n_eval, cal_per_tday, reset_on_fail, eval_only, fail_t[p], out[p], trace,
+            ret,
+            low,
+            high,
+            idx,
+            n_days,
+            p_new,
+            path_seed(seed, p),
+            phases,
+            pay,
+            fees,
+            pol,
+            n_eval,
+            cal_per_tday,
+            reset_on_fail,
+            eval_only,
+            fail_t[p],
+            out[p],
+            trace,
         )
     return out
 
@@ -801,8 +855,24 @@ def run_days(
     trace[:, TR_EVENT] = EV_NONE
     trace[:, TR_PAYOUT] = 0.0
     run_path(
-        r, lo, hi, np.arange(T, dtype=np.int64), T, 1.0, 0, cs.phases, cs.payout, cs.fees, pol,
-        cs.n_eval, 365.0 / periods_per_year, reset_on_fail, False, T + 1, out, trace,
+        r,
+        lo,
+        hi,
+        np.arange(T, dtype=np.int64),
+        T,
+        1.0,
+        0,
+        cs.phases,
+        cs.payout,
+        cs.fees,
+        pol,
+        cs.n_eval,
+        365.0 / periods_per_year,
+        reset_on_fail,
+        False,
+        T + 1,
+        out,
+        trace,
     )
     size = spec.account_size
 

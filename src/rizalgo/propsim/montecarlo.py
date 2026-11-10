@@ -144,10 +144,20 @@ class PropSimResult:
         out = {
             k: getattr(self, k)
             for k in (
-                "p_pass", "p_first_payout", "days_to_pass_q10", "days_to_pass_q50",
-                "days_to_pass_q90", "p_funded_breach_180", "p_payout_given_funded",
-                "expected_payouts_180", "expected_payouts_365", "expected_fees",
-                "expected_value", "ev_per_fee_dollar", "ev_per_30d", "mean_attempts",
+                "p_pass",
+                "p_first_payout",
+                "days_to_pass_q10",
+                "days_to_pass_q50",
+                "days_to_pass_q90",
+                "p_funded_breach_180",
+                "p_payout_given_funded",
+                "expected_payouts_180",
+                "expected_payouts_365",
+                "expected_fees",
+                "expected_value",
+                "ev_per_fee_dollar",
+                "ev_per_30d",
+                "mean_attempts",
             )
         }
         out.update({f"eval_breach_{k}": v for k, v in self.eval_breach.items()})
@@ -224,9 +234,20 @@ class SimContext:
             years = rng.exponential(1.0 / hazard, size=n_paths)
             fail_t = np.minimum(np.ceil(years * periods_per_year), n_days + 1).astype(np.int64)
         return SimContext(
-            spec, compile_spec(spec), base, series, int(n_paths), n_days, float(mean_block),
-            int(seed), fail_t, float(horizon_days), float(periods_per_year), bool(reset_on_fail),
-            float(loss_stress), bool(eval_only),
+            spec,
+            compile_spec(spec),
+            base,
+            series,
+            int(n_paths),
+            n_days,
+            float(mean_block),
+            int(seed),
+            fail_t,
+            float(horizon_days),
+            float(periods_per_year),
+            bool(reset_on_fail),
+            float(loss_stress),
+            bool(eval_only),
         )
 
     def with_series(self, target_sharpe_annual: float | None) -> SimContext:
@@ -243,9 +264,22 @@ class SimContext:
         cs = self.compiled
         r, lo, hi = self.series
         return run_paths(
-            r, lo, hi, self.n_paths, self.n_days, self.mean_block, self.seed, cs.phases,
-            cs.payout, cs.fees, policy.to_array(), cs.n_eval, 365.0 / self.periods_per_year,
-            self.reset_on_fail, self.eval_only, self.fail_t,
+            r,
+            lo,
+            hi,
+            self.n_paths,
+            self.n_days,
+            self.mean_block,
+            self.seed,
+            cs.phases,
+            cs.payout,
+            cs.fees,
+            policy.to_array(),
+            cs.n_eval,
+            365.0 / self.periods_per_year,
+            self.reset_on_fail,
+            self.eval_only,
+            self.fail_t,
         )
 
     def result(self, policy: Policy) -> PropSimResult:
@@ -385,10 +419,20 @@ def simulate(
     meaningful.
     """
     ctx = SimContext.build(
-        spec, ret, low, high, n_paths=n_paths, horizon_days=horizon_days, mean_block=mean_block,
-        seed=seed, target_sharpe_annual=target_sharpe_annual, periods_per_year=periods_per_year,
-        loss_stress=loss_stress, reset_on_fail=reset_on_fail,
-        firm_failure_annual_prob=firm_failure_annual_prob, eval_only=eval_only,
+        spec,
+        ret,
+        low,
+        high,
+        n_paths=n_paths,
+        horizon_days=horizon_days,
+        mean_block=mean_block,
+        seed=seed,
+        target_sharpe_annual=target_sharpe_annual,
+        periods_per_year=periods_per_year,
+        loss_stress=loss_stress,
+        reset_on_fail=reset_on_fail,
+        firm_failure_annual_prob=firm_failure_annual_prob,
+        eval_only=eval_only,
     )
     return ctx.result(policy or Policy())
 

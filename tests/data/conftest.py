@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 
 import numpy as np
@@ -64,9 +65,36 @@ def weekday_minutes(start: str, days: int) -> np.ndarray:
     return ts[dow < 5]
 
 
+def patch_instruments(monkeypatch, **changes: dict) -> None:
+    """Override fields of instruments for one test: ``patch_instruments(mp, EURUSD={"vendor": "lse"})``.
+
+    Works on top of whatever ``cfg.instruments()`` currently returns (the real config, or the
+    legacy universe that ``data_env`` installs).
+    """
+    current = dict(cfg.instruments())
+    for sym, fields in changes.items():
+        current[sym] = dataclasses.replace(current[sym], **fields)
+    monkeypatch.setattr(cfg, "instruments", lambda: current)
+
+
 @pytest.fixture
 def data_env(tmp_path, monkeypatch):
-    """Point data_dir() and registry_dir() at tmp dirs and pin the lockbox date."""
+    """Point data_dir() and registry_dir() at tmp dirs and pin the lockbox date.
+
+    The tests in this package were written when every FX, metal, index and energy symbol was a
+    Dukascopy instrument with true bid/ask bars. configs/instruments.yaml now routes them to
+    LSE and HistData (single price + synthetic spread), so the fixture installs that legacy
+    universe explicitly: vendor "dukascopy", ``bid_ask`` True, ``vendor_symbol`` = symbol.
+    Tests of the LSE and HistData downloaders re-patch the symbols they need with
+    :func:`patch_instruments`.
+    """
+    legacy = {
+        sym: dataclasses.replace(inst, vendor="dukascopy", bid_ask=True, vendor_symbol=sym)
+        if inst.vendor in ("lse", "histdata", "dukascopy")
+        else inst
+        for sym, inst in cfg.instruments().items()
+    }
+    monkeypatch.setattr(cfg, "instruments", lambda: legacy)
     data = tmp_path / "data"
     reg = tmp_path / "registry"
     data.mkdir()

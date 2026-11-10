@@ -244,6 +244,90 @@ files:
     mtime_ns: 1794308978603678430
     rows: 449280
     sha256: 8f058cf026bd06545a37fc32722696ab3f06e1bb46035c41a039d94118ffc427
+  bars/DE40/1m/2015.parquet:
+    bytes: 4105347
+    first_ts: '2015-01-02T07:00:00Z'
+    last_ts: '2015-12-30T20:58:00Z'
+    mtime_ns: 1794312074331862449
+    rows: 211996
+    sha256: b3599765d7bc80e6119b045050cb62718f317da32cfaae2fdacdd677458be407
+  bars/DE40/1m/2016.parquet:
+    bytes: 4034005
+    first_ts: '2016-01-04T07:00:00Z'
+    last_ts: '2016-12-30T20:58:00Z'
+    mtime_ns: 1794312079175862737
+    rows: 213764
+    sha256: 0b734eb6d7a7d4343a103a015fca66fa98395ddebda801a4c4720baf35847bb3
+  bars/DE40/1m/2017.parquet:
+    bytes: 3508716
+    first_ts: '2017-01-02T07:01:00Z'
+    last_ts: '2017-12-29T20:58:00Z'
+    mtime_ns: 1794312084027863026
+    rows: 206648
+    sha256: 66f1f2d2390b25a6e17abcf35dc48f018226742a8944ea4f2968f72643607244
+  bars/DE40/1m/2018.parquet:
+    bytes: 4052074
+    first_ts: '2018-01-02T07:01:00Z'
+    last_ts: '2018-12-28T21:13:00Z'
+    mtime_ns: 1794312089103863327
+    rows: 213273
+    sha256: 14496709b4c34fe4540589e1b26277c8df60797725a65a8da12442e3d17229aa
+  bars/DE40/1m/2019.parquet:
+    bytes: 6573964
+    first_ts: '2019-01-01T23:03:00Z'
+    last_ts: '2019-12-31T18:11:00Z'
+    mtime_ns: 1794312094875863670
+    rows: 325977
+    sha256: 27b2395423896e3c9157d285021e42fe63f42ef7d65614bc3522f1ddff001891
+  bars/DE40/1m/2020.parquet:
+    bytes: 6398534
+    first_ts: '2020-01-01T23:04:00Z'
+    last_ts: '2020-12-31T20:58:00Z'
+    mtime_ns: 1794312099543863948
+    rows: 259840
+    sha256: f50ecbb14bee8a8dee25e8aa34e79a1d50541188a1388211cfd8b8b4affc068b
+  bars/DE40/1m/2021.parquet:
+    bytes: 4002019
+    first_ts: '2021-01-04T07:00:00Z'
+    last_ts: '2021-12-31T20:58:00Z'
+    mtime_ns: 1794312107963864448
+    rows: 187516
+    sha256: 4a8ff5d18efb21c2b12770ea39265d6c57eb7d135767b1589414eb0bae1257b2
+  bars/DE40/1m/2022.parquet:
+    bytes: 4405676
+    first_ts: '2022-01-03T07:00:00Z'
+    last_ts: '2022-12-30T20:58:00Z'
+    mtime_ns: 1794312114419864832
+    rows: 205728
+    sha256: e1244aaf1f5c6ef87f8aa867461909d27a03b03300b37912bdfa4cf202031871
+  bars/DE40/1m/2023.parquet:
+    bytes: 3243246
+    first_ts: '2023-01-02T07:00:00Z'
+    last_ts: '2023-12-29T20:57:00Z'
+    mtime_ns: 1794312119415865129
+    rows: 159626
+    sha256: bdcc31a91df98091dd694c2338763e3607039d367cd94615db40c02899f5e5e3
+  bars/DE40/1m/2024.parquet:
+    bytes: 8403834
+    first_ts: '2024-01-01T23:05:00Z'
+    last_ts: '2024-12-31T20:57:00Z'
+    mtime_ns: 1794312125047865464
+    rows: 332439
+    sha256: 576761654ce808222bea11821d699f32d1c6488a4175f3e35b0326ddb92b6b7c
+  bars/DE40/1m/2025.parquet:
+    bytes: 8777656
+    first_ts: '2025-01-01T23:02:00Z'
+    last_ts: '2025-12-31T20:57:00Z'
+    mtime_ns: 1794312130255865774
+    rows: 335844
+    sha256: b77e23ce4a529b4b025aaf67697b7ecbd83d3077c24a939d4638e23e5da5387f
+  bars/DE40/1m/2026.parquet:
+    bytes: 7631023
+    first_ts: '2026-01-01T23:02:00Z'
+    last_ts: '2026-11-06T20:58:00Z'
+    mtime_ns: 1794312183283868926
+    rows: 290745
+    sha256: e46ae1142ec25f40ee2e88b5354cb7f56111090b5cdec54be9e39c5fc53932eb
   bars/DOGEUSDT/1m/2020.parquet:
     bytes: 4667967
     first_ts: '2020-07-10T09:00:00Z'
@@ -392,12 +476,208 @@ files:
     rows: 449280
     sha256: f17a6750e95e9d52217533c426ae45d2ca14f77438c5fb455bfd006eed052e8e
   bars/EURUSD/1m/2015.parquet:
-    bytes: 1640670
+    bytes: 10286997
     first_ts: '2015-01-01T22:00:00Z'
-    last_ts: '2015-02-27T21:59:00Z'
-    mtime_ns: 1794309132763687594
-    rows: 58990
-    sha256: b270a10bd992af95712ab013bb84255d102a6d68f031738de37a42b50a34cbca
+    last_ts: '2015-12-31T18:02:00Z'
+    mtime_ns: 1794311662003837939
+    rows: 371100
+    sha256: ab211ebd95c8865a1dadbf7717fb36c0ee6a05774149a77a55a409971b4e65fe
+  bars/EURUSD/1m/2016.parquet:
+    bytes: 9886425
+    first_ts: '2016-01-03T22:00:00Z'
+    last_ts: '2016-12-30T21:59:00Z'
+    mtime_ns: 1794311745915842927
+    rows: 372319
+    sha256: 08568153a0e03f51e274fb80deded6782a78b352a5daad825a73d151d34a5e45
+  bars/EURUSD/1m/2017.parquet:
+    bytes: 9363200
+    first_ts: '2017-01-01T22:04:00Z'
+    last_ts: '2017-12-29T21:57:00Z'
+    mtime_ns: 1794311751383843252
+    rows: 370893
+    sha256: 886913a86c3b0d87a51626e84accce7ba160911aa016101e2f8da8e41f312d16
+  bars/EURUSD/1m/2018.parquet:
+    bytes: 9672471
+    first_ts: '2018-01-01T18:10:00Z'
+    last_ts: '2018-12-31T19:00:00Z'
+    mtime_ns: 1794311757363843608
+    rows: 370580
+    sha256: f6a9a117f5d3bbf70639130a89d197424764a494f57dd9e72d8b523c9e2ecfae
+  bars/EURUSD/1m/2019.parquet:
+    bytes: 8912751
+    first_ts: '2019-01-02T05:25:00Z'
+    last_ts: '2019-12-31T19:01:00Z'
+    mtime_ns: 1794311763335843963
+    rows: 369366
+    sha256: b7cde8547fdf3043351c4bb6bc4b65b82eeaa0e30c5c7bb1bb759df634799063
+  bars/EURUSD/1m/2020.parquet:
+    bytes: 9138641
+    first_ts: '2020-01-02T06:59:00Z'
+    last_ts: '2020-12-31T14:01:00Z'
+    mtime_ns: 1794311769303844317
+    rows: 347402
+    sha256: 45a02669564eb79e17de37162e1bdb992f8c5c7ab017c97135af85b80a1d01f3
+  bars/EURUSD/1m/2021.parquet:
+    bytes: 8158210
+    first_ts: '2021-01-03T22:00:00Z'
+    last_ts: '2021-12-31T21:58:00Z'
+    mtime_ns: 1794311775211844669
+    rows: 364031
+    sha256: f71a8378db14c33b0ee1839fd904a557f1680d532d761c401227fc5de98ed094
+  bars/EURUSD/1m/2022.parquet:
+    bytes: 8726075
+    first_ts: '2022-01-02T22:03:00Z'
+    last_ts: '2022-12-30T21:58:00Z'
+    mtime_ns: 1794311781287845030
+    rows: 368665
+    sha256: 230a7e83221b8b13166b019950934c502686ed9f4f28ac6f872c14c25a186d49
+  bars/EURUSD/1m/2023.parquet:
+    bytes: 8184222
+    first_ts: '2023-01-01T23:05:00Z'
+    last_ts: '2023-12-29T21:57:00Z'
+    mtime_ns: 1794311787263845385
+    rows: 368653
+    sha256: 7b58f414b84f3aa3f7c0059cb4f5c784580000683506756a17072d91e61a15c3
+  bars/EURUSD/1m/2024.parquet:
+    bytes: 7868625
+    first_ts: '2024-01-01T22:03:00Z'
+    last_ts: '2024-12-31T21:59:00Z'
+    mtime_ns: 1794311793451845753
+    rows: 370851
+    sha256: 04a0e88e27986e29bbb36ae0053b4e23345361bca779306d82a8d7d16e491474
+  bars/EURUSD/1m/2025.parquet:
+    bytes: 8454035
+    first_ts: '2025-01-01T22:04:00Z'
+    last_ts: '2025-12-31T21:59:00Z'
+    mtime_ns: 1794311799287846100
+    rows: 370614
+    sha256: d7394e958b7d0409c19988f8f6f721c27d0440d683ef45bd8e056f360f8b4eb3
+  bars/EURUSD/1m/2026.parquet:
+    bytes: 6977288
+    first_ts: '2026-01-01T22:04:00Z'
+    last_ts: '2026-11-09T23:59:00Z'
+    mtime_ns: 1794311864819849995
+    rows: 317728
+    sha256: 4b9061827ebf260de7bef2ba2491d788ba8ba844ded59298eb3cafae1018ce0e
+  bars/GBPUSD/1m/2015.parquet:
+    bytes: 10198857
+    first_ts: '2015-01-02T03:44:00Z'
+    last_ts: '2015-12-31T18:02:00Z'
+    mtime_ns: 1794311997863857904
+    rows: 370673
+    sha256: e52627ae79113bcc616dc60e5abdfdcae3b0eef29f970b992a89f06f60245ec6
+  bars/GBPUSD/1m/2016.parquet:
+    bytes: 10562591
+    first_ts: '2016-01-03T22:00:00Z'
+    last_ts: '2016-12-30T21:57:00Z'
+    mtime_ns: 1794312003991858268
+    rows: 371905
+    sha256: d3e10b620830b6c2d13fe34d045273902f292026aa626f62e810b72c48e10609
+  bars/GBPUSD/1m/2017.parquet:
+    bytes: 9850634
+    first_ts: '2017-01-01T22:41:00Z'
+    last_ts: '2017-12-29T21:55:00Z'
+    mtime_ns: 1794312009683858606
+    rows: 369563
+    sha256: e7b081e26b3aff7ed1ba307eac14e8896c663292a52fba06f2fd587e67aa017c
+  bars/GBPUSD/1m/2018.parquet:
+    bytes: 10117917
+    first_ts: '2018-01-01T21:59:00Z'
+    last_ts: '2018-12-31T19:00:00Z'
+    mtime_ns: 1794312015479858951
+    rows: 370350
+    sha256: 2f162706c375f0d3eea8d710af42153b2bb92045210d9460ddeeefb739a21b90
+  bars/GBPUSD/1m/2019.parquet:
+    bytes: 9947190
+    first_ts: '2019-01-02T05:25:00Z'
+    last_ts: '2019-12-31T19:01:00Z'
+    mtime_ns: 1794312021811859327
+    rows: 369342
+    sha256: 790a9c02d1d27c148d00a1cac3e342ad996076f964aa112ce0e76b2b70ad197b
+  bars/JP225/1m/2015.parquet:
+    bytes: 3462132
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2015-12-31T21:54:00Z'
+    mtime_ns: 1794312301515875954
+    rows: 275366
+    sha256: efc77754beffefcfb859dc46905a548ca6cb07c93d94a3a0afe56a5a173827e3
+  bars/JP225/1m/2016.parquet:
+    bytes: 3552769
+    first_ts: '2016-01-03T23:01:00Z'
+    last_ts: '2016-12-30T21:58:00Z'
+    mtime_ns: 1794312306523876251
+    rows: 281637
+    sha256: 49296b134d7a7e1e60e3557b9dc781c25b055b81e5530e5556c93c0c7545a398
+  bars/JP225/1m/2017.parquet:
+    bytes: 2656239
+    first_ts: '2017-01-02T23:00:00Z'
+    last_ts: '2017-12-29T21:58:00Z'
+    mtime_ns: 1794312311431876543
+    rows: 220622
+    sha256: 5f2e34edb09619fe7566b4294775e549ca6750669a3487364407718c0054c1a9
+  bars/JP225/1m/2018.parquet:
+    bytes: 3990295
+    first_ts: '2018-01-01T23:00:00Z'
+    last_ts: '2018-12-31T20:13:00Z'
+    mtime_ns: 1794312316535876847
+    rows: 292655
+    sha256: af88c9c6911fb4d0c904df98d02753ba1c5c9382aa3cdf0c0314b269f26ff88a
+  bars/JP225/1m/2019.parquet:
+    bytes: 4542780
+    first_ts: '2019-01-01T23:01:00Z'
+    last_ts: '2019-12-31T20:56:00Z'
+    mtime_ns: 1794312321499877142
+    rows: 261901
+    sha256: ef5e5b5c4830257f4c25bf4cbde83eff632d9f9fcbf924705a02026c8b1d93de
+  bars/JP225/1m/2020.parquet:
+    bytes: 7144038
+    first_ts: '2020-01-01T23:00:00Z'
+    last_ts: '2020-12-31T21:13:00Z'
+    mtime_ns: 1794312326723877452
+    rows: 305865
+    sha256: b3f3f248eeae80a7eb3e34287bb68ea5ddd1a41cfb39f527f57536aadee38f90
+  bars/JP225/1m/2021.parquet:
+    bytes: 7449699
+    first_ts: '2021-01-03T23:00:00Z'
+    last_ts: '2021-12-31T21:13:00Z'
+    mtime_ns: 1794312331755877751
+    rows: 318141
+    sha256: ff05caf9c7daf39897aea2cb725376f50776c64736aac67a4523d3df555ff5c9
+  bars/JP225/1m/2022.parquet:
+    bytes: 7753412
+    first_ts: '2022-01-02T23:00:00Z'
+    last_ts: '2022-12-30T21:11:00Z'
+    mtime_ns: 1794312336687878044
+    rows: 325967
+    sha256: 603a3b6bba197b1939089c2a358b574d10add5f8d3d781f490c730d68d0c9162
+  bars/JP225/1m/2023.parquet:
+    bytes: 6258852
+    first_ts: '2023-01-02T23:00:00Z'
+    last_ts: '2023-12-29T21:10:00Z'
+    mtime_ns: 1794312341695878342
+    rows: 278565
+    sha256: 556387d4e19931b165bc259fe96913a35b5db9da3d0bf47f1d06035a9028d371
+  bars/JP225/1m/2024.parquet:
+    bytes: 8234643
+    first_ts: '2024-01-01T23:00:00Z'
+    last_ts: '2024-12-31T21:12:00Z'
+    mtime_ns: 1794312346747878642
+    rows: 333456
+    sha256: 66aaceada40145243b395eb9e8df2fc4af62bde4fce3adf928c8b5dbe74b83c7
+  bars/JP225/1m/2025.parquet:
+    bytes: 8300783
+    first_ts: '2025-01-01T23:00:00Z'
+    last_ts: '2025-12-31T21:11:00Z'
+    mtime_ns: 1794312351923878950
+    rows: 335938
+    sha256: 20ff4ad988b67085bec84503a97daf4e342b82889a77fae66cdae3e70409c4a2
+  bars/JP225/1m/2026.parquet:
+    bytes: 7616858
+    first_ts: '2026-01-01T23:01:00Z'
+    last_ts: '2026-11-06T21:13:00Z'
+    mtime_ns: 1794312406027882166
+    rows: 289167
+    sha256: f08b62dea9360a3db1bdb3a89610b0bc0d9dfe317ea4097eb2d4b40ec8dedc2e
   bars/LINKUSDT/1m/2020.parquet:
     bytes: 11565679
     first_ts: '2020-01-17T08:00:00Z'
@@ -545,6 +825,342 @@ files:
     mtime_ns: 1794309373943701930
     rows: 449280
     sha256: fe250c744ac20a3cf1faeb02fa145b1dbb147ac057a9b3bf8cf3d9b1e236d237
+  bars/UK100/1m/2015.parquet:
+    bytes: 3219797
+    first_ts: '2015-01-02T08:00:00Z'
+    last_ts: '2015-12-31T12:29:00Z'
+    mtime_ns: 1794312192059869447
+    rows: 207797
+    sha256: c84560fb4824a821d7d39ee77d7292b19f3b795a71aa1786d22d2562999f74ba
+  bars/UK100/1m/2016.parquet:
+    bytes: 3133825
+    first_ts: '2016-01-04T07:01:00Z'
+    last_ts: '2016-12-30T12:28:00Z'
+    mtime_ns: 1794312196439869708
+    rows: 210520
+    sha256: c3da1633b070fe960f0aaa19b7fc7b30139e98ba610a4971729c2c85c47107e9
+  bars/UK100/1m/2017.parquet:
+    bytes: 2943236
+    first_ts: '2017-01-03T07:00:00Z'
+    last_ts: '2017-12-29T12:28:00Z'
+    mtime_ns: 1794312200967869977
+    rows: 203566
+    sha256: c16a913a56f67a065699ab5922d1d3e61713d4a52c6bebdb41f441c0b68abe1d
+  bars/UK100/1m/2018.parquet:
+    bytes: 3443364
+    first_ts: '2018-01-02T07:01:00Z'
+    last_ts: '2018-12-31T12:28:00Z'
+    mtime_ns: 1794312206039870278
+    rows: 214352
+    sha256: 74476a0c86aa772555fed5ce206bd29a66f5356c2492408cb231bf8cfabb016a
+  bars/UK100/1m/2019.parquet:
+    bytes: 7993194
+    first_ts: '2019-01-01T23:01:00Z'
+    last_ts: '2019-12-31T18:11:00Z'
+    mtime_ns: 1794312211455870600
+    rows: 323644
+    sha256: 23f228342e41d222b2a3e0d197620d0d51072483773a30eb0ca7cf5b7b1118e1
+  bars/UK100/1m/2020.parquet:
+    bytes: 10003463
+    first_ts: '2020-01-01T23:04:00Z'
+    last_ts: '2020-12-31T12:48:00Z'
+    mtime_ns: 1794312216379870893
+    rows: 331684
+    sha256: 96d1ba5aa961c7214db56d580f201a90938e4cbb1fed5fb44e8e6f6812e14c7f
+  bars/UK100/1m/2021.parquet:
+    bytes: 9286767
+    first_ts: '2021-01-04T01:00:00Z'
+    last_ts: '2021-12-31T21:13:00Z'
+    mtime_ns: 1794312221095871173
+    rows: 331913
+    sha256: 60373ed257a4f32a2a6cb16879c6959de2f2c43976195fe2ae9c4e2a785c7c05
+  bars/UK100/1m/2022.parquet:
+    bytes: 10317910
+    first_ts: '2022-01-02T23:02:00Z'
+    last_ts: '2022-12-30T21:00:00Z'
+    mtime_ns: 1794312226143871473
+    rows: 339813
+    sha256: 0230ffa927df232471d75282afacb3dee57f4852e82f6dc1a969cf54b6ed9361
+  bars/UK100/1m/2023.parquet:
+    bytes: 8362404
+    first_ts: '2023-01-02T00:33:00Z'
+    last_ts: '2023-12-29T20:57:00Z'
+    mtime_ns: 1794312230883871755
+    rows: 287387
+    sha256: d4018220a1640617c06d6ec0852dc60ff26d98841308a9c23a270242d03bce76
+  bars/UK100/1m/2024.parquet:
+    bytes: 9763608
+    first_ts: '2024-01-01T23:05:00Z'
+    last_ts: '2024-12-31T20:57:00Z'
+    mtime_ns: 1794312236187872070
+    rows: 333259
+    sha256: 52653ce98bbac3425c8849dc47922375681f8f9fc96bd0df7ba112af8db5260e
+  bars/UK100/1m/2025.parquet:
+    bytes: 9850300
+    first_ts: '2025-01-02T23:00:00Z'
+    last_ts: '2025-12-31T18:13:00Z'
+    mtime_ns: 1794312241195872368
+    rows: 337370
+    sha256: e2771012eaebced97db83d4928e2a403091104eb116390eb741877a4cee52f66
+  bars/UK100/1m/2026.parquet:
+    bytes: 7964171
+    first_ts: '2026-01-01T23:02:00Z'
+    last_ts: '2026-11-06T20:59:00Z'
+    mtime_ns: 1794312295179875577
+    rows: 290219
+    sha256: d588c017b9cf6c4bc69b7b0019ea5b1dbdb5d293328e1540d2b1b620cfe51f8c
+  bars/US500/1m/2015.parquet:
+    bytes: 3567959
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2015-12-31T21:58:00Z'
+    mtime_ns: 1794311823527847541
+    rows: 281125
+    sha256: 6b6a783a48184e062bad93f76e2a5c1a64e84401dfd1966aa248e99fa40676f8
+  bars/US500/1m/2016.parquet:
+    bytes: 3572181
+    first_ts: '2016-01-03T23:01:00Z'
+    last_ts: '2016-12-30T21:58:00Z'
+    mtime_ns: 1794311828743847851
+    rows: 282913
+    sha256: e54afb6ec63d15030c68adb1645c49ece29b7f9bfe079dcd7e138f80080e7dc2
+  bars/US500/1m/2017.parquet:
+    bytes: 2867301
+    first_ts: '2017-01-02T23:00:00Z'
+    last_ts: '2017-12-29T21:58:00Z'
+    mtime_ns: 1794311834295848181
+    rows: 222026
+    sha256: 11dd1e4d051329b20958580a0634007fc82d3f94ab7e53916bca2b871113295d
+  bars/US500/1m/2018.parquet:
+    bytes: 4938732
+    first_ts: '2018-01-01T21:30:00Z'
+    last_ts: '2018-12-31T21:13:00Z'
+    mtime_ns: 1794311840431848546
+    rows: 310381
+    sha256: fa82875d5b73bf40f6cfa9d15ea19e26032ec357b42f453f1cd43c8bdd9c1299
+  bars/US500/1m/2019.parquet:
+    bytes: 5326168
+    first_ts: '2019-01-01T23:00:00Z'
+    last_ts: '2019-12-31T21:13:00Z'
+    mtime_ns: 1794311846059848880
+    rows: 308298
+    sha256: 7c6b4bd560bbee3b0e691f2a7a4448485b1b86509f1abc7dea7a079dccb14760
+  bars/US500/1m/2020.parquet:
+    bytes: 8085335
+    first_ts: '2020-01-01T23:00:00Z'
+    last_ts: '2020-12-31T21:13:00Z'
+    mtime_ns: 1794311851623849211
+    rows: 334202
+    sha256: e18a7cee295e965ce2053fbca6ab093cd58482fd726691eb7a072dc0a7ff6eeb
+  bars/US500/1m/2021.parquet:
+    bytes: 8046691
+    first_ts: '2021-01-03T23:00:00Z'
+    last_ts: '2021-12-31T21:13:00Z'
+    mtime_ns: 1794311856523849502
+    rows: 333528
+    sha256: 1d8f12c22245da70f72aabd341a4efcbcc257672a69ec644f401f9b1b4e4c73e
+  bars/US500/1m/2022.parquet:
+    bytes: 9221049
+    first_ts: '2022-01-02T23:00:00Z'
+    last_ts: '2022-12-30T21:12:00Z'
+    mtime_ns: 1794311867511850155
+    rows: 341611
+    sha256: 16a8e25d7136c98332a454d29d95defad0f5666103679021c29decae2942af81
+  bars/US500/1m/2023.parquet:
+    bytes: 8283593
+    first_ts: '2023-01-02T23:00:00Z'
+    last_ts: '2023-12-29T21:12:00Z'
+    mtime_ns: 1794311872443850448
+    rows: 291380
+    sha256: 6467613c03b0fdfb2292d4b95fe9f458edb878faee43d030f36685a08a70ff3f
+  bars/US500/1m/2024.parquet:
+    bytes: 9678783
+    first_ts: '2024-01-01T23:00:00Z'
+    last_ts: '2024-12-31T21:12:00Z'
+    mtime_ns: 1794311886555851287
+    rows: 334338
+    sha256: 8235deac4823643a9224f602e09a9a71674b1a0c4edfa05c686b96c052a4ba07
+  bars/US500/1m/2025.parquet:
+    bytes: 9251119
+    first_ts: '2025-01-01T23:00:00Z'
+    last_ts: '2025-12-31T21:12:00Z'
+    mtime_ns: 1794311896299851866
+    rows: 339076
+    sha256: 1465216ae2df0c2b9a94e0b62fae7b58da517570e2269ad410ffddd89f5c189c
+  bars/US500/1m/2026.parquet:
+    bytes: 7723462
+    first_ts: '2026-01-01T23:00:00Z'
+    last_ts: '2026-11-06T21:13:00Z'
+    mtime_ns: 1794311949347855020
+    rows: 291837
+    sha256: 8443134dd4261f902412536a218c9130eabe442c33ca41a4aa9f74a4a1606325
+  bars/USTEC/1m/2015.parquet:
+    bytes: 6019686
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2015-12-31T21:58:00Z'
+    mtime_ns: 1794311956379855438
+    rows: 335257
+    sha256: 98bd0f1ebb2c5ee7e7562484889525db31c570b36cfb4cbc13f3bd8e8c20243f
+  bars/USTEC/1m/2016.parquet:
+    bytes: 6127427
+    first_ts: '2016-01-03T23:01:00Z'
+    last_ts: '2016-12-30T21:58:00Z'
+    mtime_ns: 1794311963235855845
+    rows: 341629
+    sha256: c88409eb52fa6f29d0e55d22221ba5c0cedff4972df0c0b03104960235e00cec
+  bars/USTEC/1m/2017.parquet:
+    bytes: 5696310
+    first_ts: '2017-01-02T23:00:00Z'
+    last_ts: '2017-12-29T21:58:00Z'
+    mtime_ns: 1794311968899856182
+    rows: 330380
+    sha256: 0fe5a1ed96c3bb1c415d98649c41a6909c8007494203b63e9f808df904c47098
+  bars/USTEC/1m/2018.parquet:
+    bytes: 6978837
+    first_ts: '2018-01-01T21:30:00Z'
+    last_ts: '2018-12-31T21:13:00Z'
+    mtime_ns: 1794311974743856529
+    rows: 348607
+    sha256: b1d0ca1b958a9fe68c1aa9353048b8ba837aa7aaa4024bb7f516cde8ae906fb7
+  bars/USTEC/1m/2019.parquet:
+    bytes: 8334306
+    first_ts: '2019-01-01T23:00:00Z'
+    last_ts: '2019-12-31T21:13:00Z'
+    mtime_ns: 1794311981395856925
+    rows: 341335
+    sha256: a58f8200c1ba4d7e2174563a2cd0acb5178e6ae9910d5b457b9359322e98bb71
+  bars/USTEC/1m/2020.parquet:
+    bytes: 9868171
+    first_ts: '2020-01-01T23:00:00Z'
+    last_ts: '2020-12-31T21:13:00Z'
+    mtime_ns: 1794311988143857326
+    rows: 339962
+    sha256: 116309f18df1f26f323e6749e5de87eab476221c9b2cb68e9dfbd567c3f6a0eb
+  bars/USTEC/1m/2021.parquet:
+    bytes: 10113137
+    first_ts: '2021-01-03T23:00:00Z'
+    last_ts: '2021-12-31T21:13:00Z'
+    mtime_ns: 1794311994103857680
+    rows: 342946
+    sha256: 2b1bbfaba5881619c72049ac28b6af7d9cf3baa510bdba57349acfbb62bf3167
+  bars/USTEC/1m/2022.parquet:
+    bytes: 10333119
+    first_ts: '2022-01-02T23:00:00Z'
+    last_ts: '2022-12-30T21:12:00Z'
+    mtime_ns: 1794311999375857994
+    rows: 342711
+    sha256: e5ddb57e9214d685399bc3dbedb072b6ac1df395caf978769509770c7eda64c0
+  bars/USTEC/1m/2023.parquet:
+    bytes: 8581273
+    first_ts: '2023-01-02T23:00:00Z'
+    last_ts: '2023-12-29T21:12:00Z'
+    mtime_ns: 1794312004211858281
+    rows: 299289
+    sha256: ce47a3916f6a4ed8793bcad41402643c86e37e207cfcd3e348969cad28c3e38a
+  bars/USTEC/1m/2024.parquet:
+    bytes: 10635907
+    first_ts: '2024-01-01T23:00:00Z'
+    last_ts: '2024-12-31T21:12:00Z'
+    mtime_ns: 1794312008823858555
+    rows: 340926
+    sha256: bfa5682e45b67b9c338b1e80ff9eec53e44371cfd759154fc6425cb80f0ef20d
+  bars/USTEC/1m/2025.parquet:
+    bytes: 10763495
+    first_ts: '2025-01-01T23:00:00Z'
+    last_ts: '2025-12-31T21:12:00Z'
+    mtime_ns: 1794312013431858829
+    rows: 340493
+    sha256: 6e624470e3d09d634d5bf5377bb2a4b25ca234340e24160a29a08e8bc40d31c9
+  bars/USTEC/1m/2026.parquet:
+    bytes: 9250657
+    first_ts: '2026-01-01T23:00:00Z'
+    last_ts: '2026-11-06T21:13:00Z'
+    mtime_ns: 1794312067539862046
+    rows: 292090
+    sha256: 39667b6f9b36910691c8dc5c016076d58f22aac2ba2ba102bbd65c854710021b
+  bars/XAUUSD/1m/2015.parquet:
+    bytes: 9099674
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2015-12-31T21:59:00Z'
+    mtime_ns: 1794311871523850394
+    rows: 353779
+    sha256: b8aae007dadd801fd260258c595f45d063a701b7646d74dc3875f9a7e0827981
+  bars/XAUUSD/1m/2016.parquet:
+    bytes: 9457609
+    first_ts: '2016-01-03T23:00:00Z'
+    last_ts: '2016-12-30T21:59:00Z'
+    mtime_ns: 1794311877803850767
+    rows: 354261
+    sha256: e765a41244a34d5284cc1bc3fd7defb77a8ee2a1558e6beec068179c17e28e0e
+  bars/XAUUSD/1m/2017.parquet:
+    bytes: 8950126
+    first_ts: '2017-01-02T23:00:00Z'
+    last_ts: '2017-12-29T21:58:00Z'
+    mtime_ns: 1794311883535851108
+    rows: 352813
+    sha256: cadf07e7196c835d5edd770e8c8c35128b3305a86f5e411e5006ed569c57918e
+  bars/XAUUSD/1m/2018.parquet:
+    bytes: 8673952
+    first_ts: '2018-01-01T23:00:00Z'
+    last_ts: '2018-12-31T21:59:00Z'
+    mtime_ns: 1794311889487851462
+    rows: 353928
+    sha256: 1c373e2eefe05f8970691d297ae449924e9ed1aa7a2fd25d45eebbb03fd6b5e2
+  bars/XAUUSD/1m/2019.parquet:
+    bytes: 8948902
+    first_ts: '2019-01-01T23:00:00Z'
+    last_ts: '2019-12-31T21:59:00Z'
+    mtime_ns: 1794311896107851855
+    rows: 353280
+    sha256: ec2184358742942a49f65059e4570e6c260a018c182d85720fb39cb78b429d50
+  bars/XAUUSD/1m/2020.parquet:
+    bytes: 9603024
+    first_ts: '2020-01-01T23:00:00Z'
+    last_ts: '2020-12-31T21:59:00Z'
+    mtime_ns: 1794311901967852203
+    rows: 355375
+    sha256: 1d2ec11caf77c416a7be72cba992a2da71c74fe969f45f74ed36148d237d8d47
+  bars/XAUUSD/1m/2021.parquet:
+    bytes: 9368189
+    first_ts: '2021-01-03T23:00:00Z'
+    last_ts: '2021-12-31T21:59:00Z'
+    mtime_ns: 1794311907547852535
+    rows: 353629
+    sha256: fd33e7fdd6baeee87b265e6c76eaec1ff0d9f50323471409e8da1b535e7d711e
+  bars/XAUUSD/1m/2022.parquet:
+    bytes: 9488103
+    first_ts: '2022-01-02T23:00:00Z'
+    last_ts: '2022-12-30T21:58:00Z'
+    mtime_ns: 1794311913607852895
+    rows: 347017
+    sha256: 1efb62869ccc9ec5b58680590240a63cbd7f4866dd9b9f90b3575e2a788e7337
+  bars/XAUUSD/1m/2023.parquet:
+    bytes: 9146549
+    first_ts: '2023-01-02T23:00:00Z'
+    last_ts: '2023-12-29T21:58:00Z'
+    mtime_ns: 1794311919603853252
+    rows: 352968
+    sha256: 3da82d27a67cb16470aa7c3cbcefdfe69865e6616c2ed1d33360460875565a90
+  bars/XAUUSD/1m/2024.parquet:
+    bytes: 8884656
+    first_ts: '2024-01-01T23:00:00Z'
+    last_ts: '2024-12-31T21:58:00Z'
+    mtime_ns: 1794311925779853619
+    rows: 324090
+    sha256: 3a3a58753301baa3c6203b3a8926c7ea9da50a470e53a4cbfe6035d32a2101ab
+  bars/XAUUSD/1m/2025.parquet:
+    bytes: 9709093
+    first_ts: '2025-01-02T00:00:00Z'
+    last_ts: '2025-12-31T21:58:00Z'
+    mtime_ns: 1794311931999853989
+    rows: 324740
+    sha256: 9bf74d8af7b99635fe2852c7e13cda0d50a26275a47a247ea0ad1d95a36bb6e8
+  bars/XAUUSD/1m/2026.parquet:
+    bytes: 8918830
+    first_ts: '2026-01-01T23:00:00Z'
+    last_ts: '2026-11-09T22:00:00Z'
+    mtime_ns: 1794311990967857494
+    rows: 296314
+    sha256: 2c9c9d089945875f062b19c4fdec025237ac34053b005bb13a2f842148501299
   bars/XRPUSDT/1m/2020.parquet:
     bytes: 9522721
     first_ts: '2020-01-06T08:21:00Z'
@@ -678,7 +1294,7 @@ files:
     mtime_ns: 1794309739323723649
     rows: 7472
     sha256: e1179271930b3a1b943ce7fe6556eb82c75342f5a5d35be475bfbc486c69aee7
-generated_utc: '2026-11-10T11:44:23Z'
+generated_utc: '2026-11-10T12:06:46Z'
 note: sha256 of every stored parquet file; vendor data itself is not in git
 symbols:
   ADAUSDT:
@@ -711,6 +1327,12 @@ symbols:
     first_ts: '2020-01-01T00:00:00Z'
     last_ts: '2026-11-09T23:59:00Z'
     rows: 3605760
+  DE40:
+    bytes: 65136094
+    files: 12
+    first_ts: '2015-01-02T07:00:00Z'
+    last_ts: '2026-11-06T20:58:00Z'
+    rows: 2943396
   DOGEUSDT:
     bytes: 82207402
     files: 7
@@ -730,11 +1352,23 @@ symbols:
     last_ts: '2026-11-09T23:59:00Z'
     rows: 3605760
   EURUSD:
-    bytes: 1640670
-    files: 1
+    bytes: 105628940
+    files: 12
     first_ts: '2015-01-01T22:00:00Z'
-    last_ts: '2015-02-27T21:59:00Z'
-    rows: 58990
+    last_ts: '2026-11-09T23:59:00Z'
+    rows: 4362202
+  GBPUSD:
+    bytes: 50677189
+    files: 5
+    first_ts: '2015-01-02T03:44:00Z'
+    last_ts: '2019-12-31T19:01:00Z'
+    rows: 1851833
+  JP225:
+    bytes: 70962500
+    files: 12
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2026-11-06T21:13:00Z'
+    rows: 3519280
   LINKUSDT:
     bytes: 88089095
     files: 7
@@ -753,6 +1387,30 @@ symbols:
     first_ts: '2020-09-14T07:00:00Z'
     last_ts: '2026-11-09T23:59:00Z'
     rows: 3228060
+  UK100:
+    bytes: 86282039
+    files: 12
+    first_ts: '2015-01-02T08:00:00Z'
+    last_ts: '2026-11-06T20:59:00Z'
+    rows: 3411524
+  US500:
+    bytes: 80562373
+    files: 12
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2026-11-06T21:13:00Z'
+    rows: 3670715
+  USTEC:
+    bytes: 102702325
+    files: 12
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2026-11-06T21:13:00Z'
+    rows: 3995625
+  XAUUSD:
+    bytes: 110248707
+    files: 12
+    first_ts: '2015-01-01T23:00:00Z'
+    last_ts: '2026-11-09T22:00:00Z'
+    rows: 4122194
   XRPUSDT:
     bytes: 78376004
     files: 7

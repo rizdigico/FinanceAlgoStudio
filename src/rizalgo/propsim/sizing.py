@@ -130,13 +130,23 @@ def optimise(
     if budget < 1:
         raise ValueError("budget must be >= 1")
     common = dict(
-        n_paths=n_paths, horizon_days=horizon_days, mean_block=mean_block,
-        periods_per_year=periods_per_year, loss_stress=loss_stress, reset_on_fail=reset_on_fail,
+        n_paths=n_paths,
+        horizon_days=horizon_days,
+        mean_block=mean_block,
+        periods_per_year=periods_per_year,
+        loss_stress=loss_stress,
+        reset_on_fail=reset_on_fail,
         firm_failure_annual_prob=firm_failure_annual_prob,
     )
     ctx = SimContext.build(
-        spec, ret, low, high, seed=seed, target_sharpe_annual=planning_sharpe,
-        eval_only=(profile == "fast"), **common,
+        spec,
+        ret,
+        low,
+        high,
+        seed=seed,
+        target_sharpe_annual=planning_sharpe,
+        eval_only=(profile == "fast"),
+        **common,
     )
     s_ref = reference_scale(spec, ctx.series[0], periods_per_year)
 
@@ -180,9 +190,7 @@ def optimise(
         f_mults = (1.0,)  # the funded phase does not enter this objective
     for em in e_mults:
         for fm in f_mults:
-            consider(
-                Policy(PhasePolicy(scale=s_ref * em), PhasePolicy(scale=s_ref * fm)), "grid"
-            )
+            consider(Policy(PhasePolicy(scale=s_ref * em), PhasePolicy(scale=s_ref * fm)), "grid")
 
     # ---- stage 2: coordinate refinement ----
     first = spec.phases[0] if spec.phases else None
@@ -231,8 +239,13 @@ def optimise(
 
     # ---- report on fresh paths, at three edges ----
     fresh = SimContext.build(
-        spec, ret, low, high, seed=seed + _FRESH_SEED_OFFSET,
-        target_sharpe_annual=planning_sharpe, **common,
+        spec,
+        ret,
+        low,
+        high,
+        seed=seed + _FRESH_SEED_OFFSET,
+        target_sharpe_annual=planning_sharpe,
+        **common,
     )
     naive_res = fresh.result(naive)
     _, obj, feas = _score(profile, naive_res, pass_within_days, min_payout_prob)

@@ -1,12 +1,12 @@
 """PropSim: prop-firm evaluation simulator.
 
-    spec        programme schema (pydantic) and the YAML loader for configs/propfirms
-    engine      numba rule engine for one account path (run_days for hand-built sequences)
-    policy      position-size policy
-    montecarlo  block-bootstrap Monte Carlo, edge scenarios, PropSimResult
-    sizing      policy optimiser for the fast / consistent / safe profiles
-    analytic    closed forms for a Brownian account path
-    conduct     conduct-rule checks on a trade list
+spec        programme schema (pydantic) and the YAML loader for configs/propfirms
+engine      numba rule engine for one account path (run_days for hand-built sequences)
+policy      position-size policy
+montecarlo  block-bootstrap Monte Carlo, edge scenarios, PropSimResult
+sizing      policy optimiser for the fast / consistent / safe profiles
+analytic    closed forms for a Brownian account path
+conduct     conduct-rule checks on a trade list
 """
 
 from rizalgo.propsim.conduct import Violation, check_conduct

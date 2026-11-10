@@ -90,15 +90,23 @@ def test_non_positive_and_missing_prices_are_hard_errors(clean):
 
 def test_crossed_quotes_within_tolerance_warn_beyond_fail(clean):
     # one crossed bar in 43,200 is under the 0.01 % tolerance: soft
-    one = set_rows(clean, 50, bid_close=clean["ask_close"][50] + 0.0005,
-                   bid_high=clean["ask_close"][50] + 0.001)
+    one = set_rows(
+        clean,
+        50,
+        bid_close=clean["ask_close"][50] + 0.0005,
+        bid_high=clean["ask_close"][50] + 0.001,
+    )
     rep = run(one)
     assert rep.ok and rep.stats["crossed_bars"] == 1
     assert any(i.startswith("warn") and "bid > ask" in i for i in rep.issues)
     # 1 % of bars crossed: hard
     idx = np.arange(0, clean.height, 100)
-    many = set_rows(clean, idx, bid_close=clean["ask_close"].to_numpy()[idx] + 0.0005,
-                    bid_high=clean["ask_close"].to_numpy()[idx] + 0.001)
+    many = set_rows(
+        clean,
+        idx,
+        bid_close=clean["ask_close"].to_numpy()[idx] + 0.0005,
+        bid_high=clean["ask_close"].to_numpy()[idx] + 0.001,
+    )
     rep = run(many)
     assert not rep.ok and rep.stats["crossed_bars"] == len(idx)
     assert any("bid > ask" in e and "tolerance" in e for e in errors(rep))
@@ -112,8 +120,12 @@ def test_ohlc_inconsistency(clean):
     assert any("inconsistent OHLC" in i for i in rep.issues)
     # low above the open on 2 % of bars: hard
     idx = np.arange(0, clean.height, 50)
-    many = set_rows(clean, idx, ask_low=clean["ask_open"].to_numpy()[idx] + 0.0003,
-                    ask_high=clean["ask_open"].to_numpy()[idx] + 0.01,)
+    many = set_rows(
+        clean,
+        idx,
+        ask_low=clean["ask_open"].to_numpy()[idx] + 0.0003,
+        ask_high=clean["ask_open"].to_numpy()[idx] + 0.01,
+    )
     rep = run(many)
     assert not rep.ok and rep.stats["ohlc_inconsistent_bars"] == len(idx)
     assert any("inconsistent OHLC" in e for e in errors(rep))
@@ -133,8 +145,10 @@ def test_extreme_return_spike_is_reported_soft(clean):
 def test_scale_jump_x10_is_hard_error(clean):
     cut = ns("2021-01-20T00:00:00")
     bad = clean.with_columns(
-        [pl.when(pl.col("ts") >= cut).then(pl.col(c) * 10).otherwise(pl.col(c)).alias(c)
-         for c in PRICE]
+        [
+            pl.when(pl.col("ts") >= cut).then(pl.col(c) * 10).otherwise(pl.col(c)).alias(c)
+            for c in PRICE
+        ]
     )
     rep = run(bad)
     assert not rep.ok and rep.stats["scale_jumps"] == 1
@@ -142,8 +156,13 @@ def test_scale_jump_x10_is_hard_error(clean):
     # a two-day block at 1/10 scale gives a jump down and a jump back up
     lo, hi = ns("2021-01-12T00:00:00"), ns("2021-01-14T00:00:00")
     bad2 = clean.with_columns(
-        [pl.when((pl.col("ts") >= lo) & (pl.col("ts") < hi)).then(pl.col(c) / 10)
-         .otherwise(pl.col(c)).alias(c) for c in PRICE]
+        [
+            pl.when((pl.col("ts") >= lo) & (pl.col("ts") < hi))
+            .then(pl.col(c) / 10)
+            .otherwise(pl.col(c))
+            .alias(c)
+            for c in PRICE
+        ]
     )
     assert run(bad2).stats["scale_jumps"] == 2
 

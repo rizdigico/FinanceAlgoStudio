@@ -1,0 +1,96 @@
+# FTMO 1-Step Challenge, $100,000, Standard account type. Rules read on ftmo.com on 2026-11-10.
+id: ftmo_1step_100k
+firm: FTMO
+program: 1-Step Challenge (Standard account)
+market: cfd
+account_size: 100000
+currency: USD
+
+fees:
+  evaluation: 499        # EUR list price for the 100K size (promotional price EUR 399 not used)
+  monthly: 0
+  activation: 0
+  reset: null
+  refundable_on_first_payout: false   # "For the 1-Step ... the entry fee is not refundable"
+  refund_share: 0.0
+  currency: EUR
+  fx_to_account: null    # NOT SET: treated 1:1 as USD by the engine (with a warning)
+
+phases:
+  - name: FTMO Challenge (1-Step)
+    profit_target: 0.10
+    max_drawdown: {type: trailing_eod, amount: 0.10, lock: none, lock_offset: 0.0}
+    daily_loss:
+      amount: 0.03
+      amount_of: initial_balance
+      basis: day_start_balance
+      includes_floating: true
+      action: breach
+    min_trading_days: 0                 # none ("-" in the comparison table)
+    max_calendar_days: null
+    consistency: {max_best_day_share: 0.5, applies_to: pass}
+
+funded:
+  name: FTMO Account (1-Step)
+  max_drawdown: {type: trailing_eod, amount: 0.10, lock: none, lock_offset: 0.0}
+  daily_loss:
+    amount: 0.03
+    amount_of: initial_balance
+    basis: day_start_balance
+    includes_floating: true
+    action: breach
+  min_trading_days: 0
+  consistency: {max_best_day_share: 0.5, applies_to: payout}
+  payout:
+    first_after_days: 14
+    every_days: 14                      # ASSUMED: cadence after the first Reward is not stated on the pages read
+    split: 0.9
+    min_amount: 20
+    min_amount_basis: gross
+    cap: null
+    max_share_of_profit: 1.0            # ASSUMED
+    min_winning_days: 0
+    winning_day_min: 0
+    buffer: 0
+    max_payouts: null
+    balance_resets_drawdown: true       # on Reward withdrawal the new account's Maximum Loss Limit fully resets
+
+conduct:
+  ea_allowed: true
+  min_hold_seconds: null
+  min_hold_profit_share: null
+  max_orders_per_day: null              # 2,000 server requests per day (not orders)
+  news_window_minutes: 2                # funded Standard account only; none during the Challenge
+  weekend_holding_allowed: false        # funded Standard account only; allowed during the Challenge. No Swing type for 1-Step.
+  vps_allowed: true
+  notes: >
+    Same behaviour rules as the 2-Step programme (see ftmo_2step_100k). Conduct fields reflect the
+    funded phase. The Swing account type (no news/weekend limits) is not offered for the 1-Step.
+
+source:
+  urls:
+    - https://ftmo.com/en/trading-objectives/
+    - https://ftmo.com/en/comparison-table/
+    - https://ftmo.com/en/1-step-challenge/
+    - https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/
+    - https://ftmo.com/en/faq/what-fees-do-you-charge-and-are-they-recurrent/
+    - https://ftmo.com/en/faq/is-the-entry-fee-refunded/
+    - https://ftmo.com/en/faq/how-does-your-consistency-rule-work/
+    - https://ftmo.com/en/faq/can-i-trade-news/
+    - https://ftmo.com/en/faq/can-i-hold-positions-overnight-or-over-the-weekend/
+    - https://ftmo.com/en/forbidden-trading-practices/
+  verified: true
+  verified_on: 2026-11-10
+  notes: >
+    Read on ftmo.com on 2026-11-10. Verified there: target 10%; daily loss 3% of initial capital below
+    the 00:00 CE(S)T balance, tested on equity; max loss 10% trailing on END-OF-DAY balance (limit =
+    highest 00:00 balance or the initial capital, whichever is higher, minus 10%; it never decreases;
+    no lock at the initial balance is described); no minimum trading days; unlimited period; Reward
+    90%; Reward claim from day 14; entry fee EUR 499 (list), not refundable. Consistency: for accounts
+    from orders created on or after 12 Oct 2026 the best day must be at most 50% of TOTAL profit (modelled
+    here, applies to the pass and to Reward eligibility); older orders use the legacy Best Day Rule (50% of
+    POSITIVE days' profit), which is not modelled. NOT verified / assumed: every_days=14 after the first
+    Reward; the whole profit being claimable; FX rate for the EUR fee (fx_to_account null). Modelling
+    choice: the consistency total restarts after each Reward (the page says so for the Instant Account;
+    for the 1-Step it only defines total profit as cumulative closed P&L). Not modelled: Scaling Plan,
+    Premium Programme.

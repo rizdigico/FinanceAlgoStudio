@@ -1,0 +1,99 @@
+# Topstep 50K Trading Combine + Express Funded Account (Standard payout path). Rules read on
+# help.topstep.com on 2026-11-10.
+id: topstep_50k_combine_xfa
+firm: Topstep
+program: 50K Trading Combine + Express Funded Account (Standard payout path)
+market: futures
+account_size: 50000
+currency: USD
+
+fees:
+  evaluation: 0          # no one-time fee; the Combine is a monthly subscription
+  monthly: 49            # Standard Path, 50K: $49/month, rebilled every 30 days until passed
+  activation: 149        # Standard Path: $149 per Express Funded Account earned ($0 on the No Activation Fee Path at $95/month)
+  reset: 49              # Standard Path 50K reset price
+  refundable_on_first_payout: false
+
+phases:
+  - name: Trading Combine
+    profit_target: 0.06                # $3,000 on 50K
+    max_drawdown:
+      type: trailing_eod               # Maximum Loss Limit: moves up with end-of-day balance, monitored on live equity
+      amount: 0.04                     # $2,000
+      lock: at_initial_balance         # "once it reaches your starting balance, it locks permanently"
+      lock_offset: 0.0
+    daily_loss: null                   # optional DLL ($1,000 on 50K, flattens for the session) not bought by default
+    min_trading_days: 0                # no explicit minimum; the 55% consistency target means at least 2 days
+    max_calendar_days: null            # no time limit
+    consistency: {max_best_day_share: 0.55, applies_to: pass}
+
+funded:
+  name: Express Funded Account
+  max_drawdown:
+    type: trailing_eod                 # balance starts at $0; the engine's 1.0 stands for that $0 (buying power 50K)
+    amount: 0.04
+    lock: at_initial_balance           # MLL starts at -$2,000 and locks at $0 once the balance reaches +$2,000
+    lock_offset: 0.0
+  daily_loss: null
+  min_trading_days: 0
+  payout:
+    first_after_days: 0                # no waiting period; eligibility is by winning days
+    every_days: 0
+    split: 0.9                         # 90/10
+    min_amount: 125                    # minimum payout request
+    min_amount_basis: gross
+    cap: 2000                          # per request, XFA Standard, 50K (doubles with a purchase-time DLL during a limited offer)
+    max_share_of_profit: 0.5           # up to 50% of the account balance
+    min_winning_days: 5                # 5 winning days of $150+ net P&L
+    winning_day_min: 150
+    buffer: 0
+    max_payouts: null
+    balance_resets_drawdown: false
+    floor_locks_after_payout: true     # after the first payout the MLL is set to $0 permanently
+
+conduct:
+  ea_allowed: true                     # automated strategies allowed "with conditions"; first-party API route (ProjectX)
+  min_hold_seconds: null
+  min_hold_profit_share: null
+  max_orders_per_day: null
+  news_window_minutes: null            # only "full max position size straight into a scheduled major news event" is prohibited
+  weekend_holding_allowed: null        # trading day runs 5 PM CT to 3:10 PM CT; the flat-by rule was not read
+  vps_allowed: false                   # "All trading activity must originate from your personal device"; VPS/VPN/remote servers prohibited
+  notes: >
+    Bots must run on the trader's own device and send orders through the TopstepX / ProjectX API
+    (API access $29/month, $14.50 with the Topstep code). A private server may store data, research, log and
+    analyse but must not be able to reach the order endpoints. No high-frequency trading, no SIM-fill
+    exploitation (scalping algorithms built on unrealistic fills, hundreds of rapid trades), no account
+    stacking, no hedging across accounts. API trading is not available on the Live Funded Account.
+
+source:
+  urls:
+    - https://help.topstep.com/en/articles/8284197-trading-combine-parameters
+    - https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit
+    - https://help.topstep.com/en/articles/8284208-consistency-at-topstep
+    - https://help.topstep.com/en/articles/8284215-express-funded-account-parameters
+    - https://help.topstep.com/en/articles/8284233-topstep-payout-policy
+    - https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions
+    - https://help.topstep.com/en/articles/8284128-what-is-a-reset
+    - https://help.topstep.com/en/articles/8284121-trading-combine-subscriptions
+    - https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account
+    - https://help.topstep.com/en/articles/10305426-prohibited-trading-strategies-at-topstep
+    - https://help.topstep.com/en/articles/11187768-topstepx-api-access
+  verified: true
+  verified_on: 2026-11-10
+  notes: >
+    Read on help.topstep.com on 2026-11-10 (articles dated June to September 2026, several "updated this
+    week"). Verified there: target $3,000; MLL $2,000, trailing on end-of-day balance, locks at the starting
+    balance, monitored on unrealised P&L; no daily loss limit unless added at purchase; Combine
+    consistency target = best day at most 55% of total profit (otherwise the profit target rises to best
+    day / 0.55); no time limit; $49/month Standard Path, $149 activation, $49 reset; XFA Standard payouts:
+    5 winning days of $150+, up to 50% of balance, cap $2,000 on 50K, minimum $125, 90/10 split, MLL set to $0
+    after a payout. The starting-point values (target, $2,000 EOD-trailing MLL, 55% best-day limit) are confirmed;
+    additions: the MLL also locks at the starting balance inside the Combine, the XFA balance starts at $0 (modelled
+    with the engine's 1.0 standing for $0), and the Combine fee is a $49 monthly subscription with a $149 activation fee.
+    The 55% rule is worded both as "55% of the Profit Target" and as best day / total profit; the two are equivalent
+    (the profit target rises to best day / 0.55). NOT modelled: the Scaling
+    Plan (max contracts by balance), the Consistency payout path (3 days, 40%, cap $3,000), the requirement of
+    $0.01 profit since the last payout, Back2Funded reactivation, the first-$10K 100% split for dashboard
+    users who joined before 12 Jan 2026, Live Funded Account call-up. Not read: the flat-by / overnight rule
+    (Permitted Products and Trading Hours article).

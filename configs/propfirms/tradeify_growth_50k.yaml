@@ -1,0 +1,75 @@
+# Tradeify, 50K evaluation. MOSTLY UNVERIFIED: the rule tables live in the Help Center, which sits
+# behind a bot-protection checkpoint (HTTP 403), and the public pricing cards carry placeholder values.
+# Only the automation and micro-scalping policy was read (Funded Trader Agreement, a first-party page).
+id: tradeify_growth_50k
+firm: Tradeify
+program: Growth 50K evaluation (plan identity assumed, see source.notes)
+market: futures
+account_size: 50000
+currency: USD
+
+fees:
+  evaluation: null       # UNKNOWN: the home page cards show identical placeholder prices ($359 / $251) for every size
+  monthly: 0             # the cards say "one time payment"
+  activation: null       # UNKNOWN
+  reset: null
+  refundable_on_first_payout: false
+
+phases:
+  - name: Evaluation
+    profit_target: 0.06                # $3,000 (starting-point value, UNVERIFIED)
+    max_drawdown: {type: trailing_eod, amount: 0.04, lock: none, lock_offset: 0.0}   # amount $2,000 ASSUMED; EOD trailing per the home page
+    daily_loss: null
+    min_trading_days: 0                # UNKNOWN
+    max_calendar_days: null
+
+funded:
+  name: Funded
+  max_drawdown: {type: trailing_eod, amount: 0.04, lock: none, lock_offset: 0.0}   # ASSUMED, as above
+  daily_loss: null
+  min_trading_days: 0
+  payout:
+    first_after_days: 5                # "5 day payouts" on the home page tagline; UNVERIFIED which plan it belongs to
+    every_days: 5
+    split: 0.9                         # "Keep 90% of profit" on the home page
+    min_amount: 0
+    cap: null
+    max_share_of_profit: 1.0
+    min_winning_days: 0
+    winning_day_min: 0
+    buffer: 0
+    max_payouts: null
+    balance_resets_drawdown: false
+
+conduct:
+  ea_allowed: true                     # Funded Trader Agreement 6.6: own bots/algos allowed under conditions
+  min_hold_seconds: 10                 # Agreement 6.8: at least 50% of profit must come from trades held over 10 s
+  min_hold_profit_share: 0.5           # largest allowed share of gross profit from trades held under 10 s
+  max_orders_per_day: null
+  news_window_minutes: null
+  weekend_holding_allowed: null
+  vps_allowed: null                    # Terms of Use bar a VPS only where it masks device/location; treated as unknown
+  notes: >
+    Funded Trader Agreement 6.6: a bot is allowed only if the trader can prove sole ownership, uses it
+    only at Tradeify (not across firms) and it is not high-frequency. 6.5/6.8: no microscalping, 6.7: no
+    hedging (opposing positions in the same product or product group, across all own accounts including
+    other firms). 6.9: at least one trade per calendar week. Maximum five simulated funded accounts per
+    person and household.
+
+source:
+  urls:
+    - https://tradeify.co/funded-trader-agreement
+    - https://tradeify.co/terms-of-use
+    - https://tradeify.co/
+  verified: false
+  verified_on: null
+  notes: >
+    NOT VERIFIED for the account rules. help.tradeify.co (where the Funded Trader Agreement says the
+    evaluation and funded rules are maintained) answered HTTP 403 with a security checkpoint on 2026-11-10
+    and was not bypassed; the public home page (read) shows template placeholder text ("Lorem ipsum") and
+    the same figures on every size. Read and used: the Funded Trader Agreement (bots, micro-scalping,
+    hedging) and one marketing statement each for 90% split and end-of-day drawdown. Everything else is
+    unverified: the profit target (3,000 from the starting-point list), the drawdown amount (2,000 is an
+    assumption, not from any page), whether the floor locks, consistency rules (35-40% on some plans),
+    daily loss limit, minimum days, fees (null), payout timing/caps. Which plan this file stands for
+    (Growth vs Select vs Lightning) is not established; treat results as a placeholder, not a forecast.

@@ -46,10 +46,13 @@ def p_pass_static(sharpe: float, sigma: float, drawdown: float, target: float) -
     th = _theta(sharpe, sigma)
     if abs(th) * max(a, b) < _SMALL:
         return a / (a + b)
-    # written with expm1 on the scale of the smaller exponent to stay finite for large theta
-    if th > 0:
-        return -math.expm1(-th * a) / (1.0 - math.exp(-th * (a + b)))
-    return math.expm1(th * a) / (math.exp(th * a) - math.exp(-th * b))
+    # With phi = |theta| every exponent below is <= 0, so nothing overflows for large |theta|:
+    #   theta > 0:  (1 - exp(-phi a)) / (1 - exp(-phi (a + b)))
+    #   theta < 0:  the same times exp(-phi b)   (the textbook form with numerator and
+    #               denominator divided by exp(phi b))
+    phi = abs(th)
+    p = -math.expm1(-phi * a) / -math.expm1(-phi * (a + b))
+    return p if th > 0 else p * math.exp(-phi * b)
 
 
 def p_pass_trailing(sharpe: float, sigma: float, drawdown: float, target: float) -> float:

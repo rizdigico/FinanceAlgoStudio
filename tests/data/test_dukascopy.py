@@ -28,7 +28,9 @@ def test_candle_url_uses_zero_based_month():
 
 
 def test_decode_bi5_field_order_open_close_low_high():
-    body = bi5([(0, 109268, 109300, 109250, 109310, 12.5), (60, 109300, 109290, 109280, 109305, 0.0)])
+    body = bi5(
+        [(0, 109268, 109300, 109250, 109310, 12.5), (60, 109300, 109290, 109280, 109305, 0.0)]
+    )
     rec = dukascopy.decode_bi5(body)
     assert len(rec) == 2
     assert rec["t"].tolist() == [0, 60]
@@ -129,7 +131,9 @@ def test_download_builds_bars_is_resumable_and_retries_failures(data_env, monkey
     monkeypatch.setattr(dukascopy, "fetch", fake)
     d1, d2, d3, d4 = (dt.date(2021, 2, d) for d in (1, 2, 3, 4))
     for day, base in ((d1, 110000), (d2, 111000)):
-        fake.bodies[dukascopy.candle_url("EURUSD", day, "BID")] = bi5(_day_records(base, range(600)))
+        fake.bodies[dukascopy.candle_url("EURUSD", day, "BID")] = bi5(
+            _day_records(base, range(600))
+        )
         fake.bodies[dukascopy.candle_url("EURUSD", day, "ASK")] = bi5(
             _day_records(base + 10, range(600))
         )
@@ -214,8 +218,12 @@ def test_backoff_escalates_once_per_burst_and_decays():
 
 @pytest.mark.network
 def test_live_one_day_eurusd(data_env):
-    st = dukascopy.download("EURUSD", "2024-03-13", "2024-03-13", workers=1)
-    if st["failed"]:
+    # polite mode with an immediate stop: the vendor answers 429 to this machine at the moment
+    # (see data/README.md), and this test must neither hammer it nor sit in back-off.
+    st = dukascopy.download(
+        "EURUSD", "2024-03-13", "2024-03-13", polite=True, delay=1.5, penalty=1.0, max_strikes=1
+    )
+    if st["failed"] or st["stopped"]:
         pytest.skip("vendor throttled the request")
     bars = store.load_bars("EURUSD")
     assert 1300 < len(bars) <= 1440

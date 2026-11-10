@@ -6,6 +6,8 @@ import pytest
 
 from rizalgo.data import _http, macro, pull
 
+from .conftest import patch_instruments
+
 FRED = b"observation_date,DGS10\n2024-01-02,3.95\n2024-01-03,.\n2024-01-04,3.99\n"
 
 
@@ -48,7 +50,10 @@ def test_latest_revision_warning_is_documented():
 
 @pytest.mark.network
 def test_live_fred(data_env):
-    df = macro.fred("DGS10")
+    try:
+        df = macro.fred("DGS10")
+    except RuntimeError as e:  # fred.stlouisfed.org is not reachable from every sandbox
+        pytest.skip(str(e))
     assert df.height > 10_000 and df["value"].drop_nulls().min() > 0
 
 
@@ -66,15 +71,33 @@ def test_pull_dispatches_by_vendor_and_updates_manifest(data_env, monkeypatch, c
 
     def fake_binance(symbol, start, end, log=None):
         seen.append(("binance", symbol, str(start), str(end)))
-        return {"symbol": symbol, "rows_written": 1, "funding_rows": 0, "files": 1,
-                "checksum_verified": 1, "skipped": 0, "seconds": 0.0}
+        return {
+            "symbol": symbol,
+            "rows_written": 1,
+            "funding_rows": 0,
+            "files": 1,
+            "checksum_verified": 1,
+            "skipped": 0,
+            "seconds": 0.0,
+        }
 
-    def fake_duka(symbol, start, end, workers=4, newest_first=True, log=None):
+    def fake_duka(symbol, start, end, workers=4, newest_first=True, log=None, **kw):
         seen.append(("duka", symbol, str(start), str(end), workers))
         if symbol == "XAUUSD" and start.year == 2021:
             raise RuntimeError("boom")
-        return {"symbol": symbol, "fetched": 2, "bytes": 10, "empty": 0, "failed": 0, "cached": 0,
-                "rows_written": 5, "throttle_signals": 0, "seconds": 1.0, "files_per_sec": 2.0}
+        return {
+            "symbol": symbol,
+            "fetched": 2,
+            "bytes": 10,
+            "empty": 0,
+            "failed": 0,
+            "cached": 0,
+            "rows_written": 5,
+            "throttle_signals": 0,
+            "stopped": "",
+            "seconds": 1.0,
+            "files_per_sec": 2.0,
+        }
 
     updates = []
     monkeypatch.setattr(pull.binance, "download", fake_binance)
@@ -99,36 +122,85 @@ def test_pull_dispatches_by_vendor_and_updates_manifest(data_env, monkeypatch, c
 def test_cli_parses_arguments(data_env, monkeypatch):
     got = {}
 
-    def fake_pull(symbols, start, end, workers=4, update_manifest=True, order="year",
-                  newest_first=True):
-        got.update(symbols=symbols, start=start, end=end, workers=workers, m=update_manifest,
-                   order=order, newest_first=newest_first)
+    def fake_pull(
+        symbols, start, end, workers=4, update_manifest=True, order="year", newest_first=True, **kw
+    ):
+        got.update(
+            symbols=symbols,
+            start=start,
+            end=end,
+            workers=workers,
+            m=update_manifest,
+            order=order,
+            newest_first=newest_first,
+            kw=kw,
+        )
         return []
 
     monkeypatch.setattr(pull, "pull", fake_pull)
-    assert pull.main(["--symbols", "EURUSD", "XAUUSD", "--start", "2023-01-01", "--workers", "2"]) == 0
-    assert got == {"symbols": ["EURUSD", "XAUUSD"], "start": "2023-01-01", "end": None,
-                   "workers": 2, "m": True, "order": "year", "newest_first": True}
-    args = ["--start", "2015-01-01", "--end", "2015-12-31", "--no-manifest", "--order", "symbol",
-            "--oldest-first"]
+    assert (
+        pull.main(["--symbols", "EURUSD", "XAUUSD", "--start", "2023-01-01", "--workers", "2"]) == 0
+    )
+    assert got == {
+        "symbols": ["EURUSD", "XAUUSD"],
+        "start": "2023-01-01",
+        "end": None,
+        "workers": 2,
+        "m": True,
+        "order": "year",
+        "newest_first": True,
+        # Dukascopy defaults to polite mode; LSE waits only when asked to
+        "kw": {"polite": True, "delay": 1.5, "lse_wait": False, "lse_fraction": 0.85},
+    }
+    args = [
+        "--start",
+        "2015-01-01",
+        "--end",
+        "2015-12-31",
+        "--no-manifest",
+        "--order",
+        "symbol",
+        "--oldest-first",
+    ]
     assert pull.main(args) == 0
     assert got["symbols"] is None and got["end"] == "2015-12-31" and got["m"] is False
     assert got["order"] == "symbol" and got["newest_first"] is False
+    pull.main(["--start", "2015-01-01", "--fast", "--lse-wait", "--delay", "3"])
+    assert (
+        got["kw"]["polite"] is False and got["kw"]["lse_wait"] is True and got["kw"]["delay"] == 3.0
+    )
 
 
 def test_pull_symbol_order_runs_each_symbol_over_the_whole_range(data_env, monkeypatch):
     seen = []
 
-    def fake_duka(symbol, start, end, workers=4, newest_first=True, log=None):
+    def fake_duka(symbol, start, end, workers=4, newest_first=True, log=None, **kw):
         seen.append((symbol, str(start), str(end), workers, newest_first))
-        return {"symbol": symbol, "fetched": 0, "bytes": 0, "empty": 0, "failed": 0, "cached": 0,
-                "rows_written": 0, "throttle_signals": 0, "seconds": 0.0, "files_per_sec": 0.0}
+        return {
+            "symbol": symbol,
+            "fetched": 0,
+            "bytes": 0,
+            "empty": 0,
+            "failed": 0,
+            "cached": 0,
+            "rows_written": 0,
+            "throttle_signals": 0,
+            "stopped": "",
+            "seconds": 0.0,
+            "files_per_sec": 0.0,
+        }
 
     updates = []
     monkeypatch.setattr(pull.dukascopy, "download", fake_duka)
     monkeypatch.setattr(pull.manifest, "update", lambda: updates.append(1))
-    pull.pull(["XAUUSD", "EURUSD"], "2015-01-01", "2016-06-30", workers=8, order="symbol",
-              newest_first=False)
+    pull.pull(
+        ["XAUUSD", "EURUSD"],
+        "2015-01-01",
+        "2016-06-30",
+        workers=8,
+        order="symbol",
+        newest_first=False,
+    )
     assert seen == [
         ("XAUUSD", "2015-01-01", "2016-06-30", 8, False),
         ("EURUSD", "2015-01-01", "2016-06-30", 8, False),
@@ -136,3 +208,69 @@ def test_pull_symbol_order_runs_each_symbol_over_the_whole_range(data_env, monke
     assert len(updates) == 2  # manifest refreshed as each symbol completes
     with pytest.raises(ValueError):
         pull.pull(["EURUSD"], "2015-01-01", "2015-02-01", order="sideways")
+
+
+def test_pull_dispatches_lse_and_histdata_in_the_order_given(data_env, monkeypatch, capsys):
+    seen = []
+
+    def fake_lse(symbol, start, end, log=None, client=None, fraction=0.85, **kw):
+        seen.append(("lse", symbol, str(start), str(end)))
+        stop = symbol == "GBPUSD"
+        return {
+            "symbol": symbol,
+            "fetched": 1,
+            "cached": 0,
+            "rows_written": 3,
+            "calls": 3,
+            "seconds": 0.1,
+            "stopped": "daily row budget" if stop else "",
+            "resets_in": 7200.0 if stop else 0.0,
+        }
+
+    def fake_hd(symbol, start, end, log=None, **kw):
+        seen.append(("histdata", symbol, str(start), str(end)))
+        return {
+            "symbol": symbol,
+            "fetched": 1,
+            "cached": 0,
+            "rows_written": 3,
+            "failed": 0,
+            "requests": 4,
+            "seconds": 0.1,
+            "stopped": "",
+        }
+
+    sleeps = []
+    monkeypatch.setattr(pull.lse, "download", fake_lse)
+    monkeypatch.setattr(
+        pull.lse, "LseClient", lambda: type("C", (), {"close": lambda self: None})()
+    )
+    monkeypatch.setattr(pull.histdata, "download", fake_hd)
+    monkeypatch.setattr(pull.manifest, "update", lambda: None)
+    monkeypatch.setattr(pull.time, "sleep", sleeps.append)
+    patch_instruments(
+        monkeypatch,
+        **{s: {"vendor": "lse"} for s in ("EURUSD", "GBPUSD", "XAUUSD")},
+        US500={"vendor": "histdata"},
+    )
+    pull.pull(["EURUSD", "US500", "GBPUSD", "XAUUSD"], "2015-01-01", "2016-01-01")
+    # without --lse-wait the first budget stop halts LSE work (HistData is independent)
+    assert [x[:2] for x in seen] == [("lse", "EURUSD"), ("histdata", "US500"), ("lse", "GBPUSD")]
+    assert "skipped" in capsys.readouterr().out and not sleeps
+
+    seen.clear()
+    calls = {"n": 0}
+    real = fake_lse
+
+    def once_stopped(symbol, start, end, **kw):
+        out = real(symbol, start, end, **kw)
+        if symbol == "GBPUSD":
+            calls["n"] += 1
+            if calls["n"] > 1:
+                out["stopped"], out["resets_in"] = "", 0.0
+        return out
+
+    monkeypatch.setattr(pull.lse, "download", once_stopped)
+    pull.pull(["GBPUSD", "XAUUSD"], "2015-01-01", "2016-01-01", lse_wait=True)
+    assert sleeps == [7200.0 + 120.0]  # slept until the documented reset, then resumed
+    assert [x[1] for x in seen] == ["GBPUSD", "GBPUSD", "XAUUSD"]

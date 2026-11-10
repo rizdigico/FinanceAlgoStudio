@@ -154,7 +154,9 @@ def test_download_falls_back_to_daily_files_for_recent_months(data_env, monkeypa
     days = [today - dt.timedelta(days=k) for k in (3, 2, 1)]
     for d in days:
         t0 = int(dt.datetime(d.year, d.month, d.day, tzinfo=dt.UTC).timestamp() * 1000)
-        fake.add(binance.kline_day_url("ETHUSDT", d), zipped("d.csv", kline_csv(t0, 3, header=True)))
+        fake.add(
+            binance.kline_day_url("ETHUSDT", d), zipped("d.csv", kline_csv(t0, 3, header=True))
+        )
     st = binance.download("ETHUSDT", days[0], None)
     assert st["rows_written"] == 9
     raw = store.read_frame("ETHUSDT")

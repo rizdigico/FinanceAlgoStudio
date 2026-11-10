@@ -40,7 +40,9 @@ class Fees(_Model):
     evaluation: float | None = Field(0.0, ge=0)  # one-time purchase fee; None = unknown
     monthly: float | None = Field(0.0, ge=0)  # recurring fee per 30 days while in evaluation
     activation: float | None = Field(0.0, ge=0)  # charged on reaching the funded phase
-    reset: float | None = Field(None, ge=0)  # cost of restarting a failed evaluation; None = buy new
+    reset: float | None = Field(
+        None, ge=0
+    )  # cost of restarting a failed evaluation; None = buy new
     refundable_on_first_payout: bool = False
     refund_share: float = Field(1.0, ge=0, le=1)  # share of the evaluation fee that is refunded
     currency: str | None = None  # currency the fees are billed in when it differs from the account

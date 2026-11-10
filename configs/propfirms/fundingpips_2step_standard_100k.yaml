@@ -1,0 +1,90 @@
+# FundingPips 2-Step Standard, $100,000. UNVERIFIED: the firm's site and help centre sit behind
+# a bot-protection checkpoint (HTTP 429 / 403) and could not be read in this session.
+id: fundingpips_2step_standard_100k
+firm: FundingPips
+program: 2-Step Standard
+market: cfd
+account_size: 100000
+currency: USD
+
+fees:
+  evaluation: null       # UNKNOWN: price not found; the engine treats null as 0 and warns
+  monthly: 0
+  activation: 0
+  reset: null
+  refundable_on_first_payout: false   # UNKNOWN
+  refund_share: 1.0
+
+phases:
+  - name: Phase 1
+    profit_target: 0.08                 # starting-point value; a search-engine summary of the help centre agrees (10% target withdrawn 24 Jul 2026)
+    max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+    daily_loss:
+      amount: 0.05                      # 3% or 5% depending on the configuration bought; 5% is the starting-point value
+      amount_of: basis                  # UNVERIFIED reading: % of the higher of opening balance / opening equity
+      basis: prior_day_high_of_balance_equity
+      includes_floating: true
+      action: breach
+    min_trading_days: 3                 # search-engine summary of the help centre; waived with the 3% daily-loss add-on
+    max_calendar_days: null
+  - name: Phase 2
+    profit_target: 0.05
+    max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+    daily_loss:
+      amount: 0.05
+      amount_of: basis
+      basis: prior_day_high_of_balance_equity
+      includes_floating: true
+      action: breach
+    min_trading_days: 3
+    max_calendar_days: null
+
+funded:
+  name: Funded
+  max_drawdown: {type: static, amount: 0.10, lock: none, lock_offset: 0.0}
+  daily_loss:
+    amount: 0.05
+    amount_of: basis
+    basis: prior_day_high_of_balance_equity
+    includes_floating: true
+    action: breach
+  min_trading_days: 0
+  consistency: {max_best_day_share: 0.35, applies_to: payout}   # search-engine summary: 35% consistency score for rewards
+  payout:
+    first_after_days: 14                # UNVERIFIED: "biweekly at 80% or monthly at 100%" per a search-engine summary
+    every_days: 14
+    split: 0.8
+    min_amount: 0
+    cap: null
+    max_share_of_profit: 1.0
+    min_winning_days: 7                 # UNVERIFIED: summary mentions 7 profitable days of at least 0.5%
+    winning_day_min: 500
+    buffer: 0
+    max_payouts: null
+    balance_resets_drawdown: false
+
+conduct:
+  ea_allowed: true                      # starting-point note: own EA with proof of source ownership (UNVERIFIED)
+  min_hold_seconds: null
+  min_hold_profit_share: null
+  max_orders_per_day: null
+  news_window_minutes: null
+  weekend_holding_allowed: null
+  vps_allowed: null
+  notes: Nothing about conduct was read from the firm's own pages.
+
+source:
+  urls:
+    - https://help.fundingpips.com/hc/en-us/articles/34501809112081-2-Step-Standard
+    - https://fundingpips.com/2-step-standard
+  verified: false
+  verified_on: null
+  notes: >
+    NOT VERIFIED. fundingpips.com answered HTTP 429 and help.fundingpips.com HTTP 403 with a security
+    checkpoint on 2026-11-10; nothing from the firm's pages was read (the checkpoint was not bypassed).
+    The URLs above came up in a search and are listed only as where to check; the values come from the
+    starting-point list and from a search-engine summary of those pages, not from reading them. Every
+    field is unverified. Specifically unknown: the challenge fee (null), refund terms, which daily-loss
+    variant (3% or 5%) and whether it is a percentage of the initial balance or of the day's opening
+    value, the payout cycle (first payout day, 14-day cycle, 80% vs 100% split), the 35% consistency
+    rule and the 7-profitable-days requirement for payouts, min trading days (3), and all conduct rules.

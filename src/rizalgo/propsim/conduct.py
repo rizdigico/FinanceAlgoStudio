@@ -56,14 +56,26 @@ def check_conduct(
     out: list[Violation] = []
     if c.ea_allowed is False:
         out.append(
-            Violation("ea_not_allowed", "violation", 1.0, 0.0, len(trades),
-                      f"{spec.firm} {spec.program} does not allow automated trading")
+            Violation(
+                "ea_not_allowed",
+                "violation",
+                1.0,
+                0.0,
+                len(trades),
+                f"{spec.firm} {spec.program} does not allow automated trading",
+            )
         )
     if c.vps_allowed is False:
         out.append(
-            Violation("vps_not_allowed", "warning", float("nan"), float("nan"), 0,
-                      "orders must not be sent from a VPS or remote server (cannot be checked "
-                      "from trades)")
+            Violation(
+                "vps_not_allowed",
+                "warning",
+                float("nan"),
+                float("nan"),
+                0,
+                "orders must not be sent from a VPS or remote server (cannot be checked "
+                "from trades)",
+            )
         )
     n = len(trades)
     if n == 0:
@@ -88,9 +100,15 @@ def check_conduct(
         n_short = int(short.sum())
         if (share > limit) or (c.min_hold_profit_share is None and n_short > 0):
             out.append(
-                Violation("min_hold", "violation", share, limit, n_short,
-                          f"{share:.1%} of gross profit comes from {n_short} trades held under "
-                          f"{c.min_hold_seconds:g}s (allowed {limit:.0%})")
+                Violation(
+                    "min_hold",
+                    "violation",
+                    share,
+                    limit,
+                    n_short,
+                    f"{share:.1%} of gross profit comes from {n_short} trades held under "
+                    f"{c.min_hold_seconds:g}s (allowed {limit:.0%})",
+                )
             )
 
     # ---- orders per day ----
@@ -101,10 +119,15 @@ def check_conduct(
         if over.any():
             worst = int(counts.max())
             out.append(
-                Violation("orders_per_day", "violation", float(worst),
-                          float(c.max_orders_per_day), int(over.sum()),
-                          f"{int(over.sum())} day(s) exceed {c.max_orders_per_day} orders "
-                          f"(worst: {worst} on day {int(uniq[int(counts.argmax())])})")
+                Violation(
+                    "orders_per_day",
+                    "violation",
+                    float(worst),
+                    float(c.max_orders_per_day),
+                    int(over.sum()),
+                    f"{int(over.sum())} day(s) exceed {c.max_orders_per_day} orders "
+                    f"(worst: {worst} on day {int(uniq[int(counts.argmax())])})",
+                )
             )
 
     # ---- weekend holding ----
@@ -115,9 +138,14 @@ def check_conduct(
         held = t_out > next_sat
         if held.any():
             out.append(
-                Violation("weekend_holding", "violation", float(held.sum()), 0.0,
-                          int(held.sum()),
-                          f"{int(held.sum())} position(s) were open across a weekend")
+                Violation(
+                    "weekend_holding",
+                    "violation",
+                    float(held.sum()),
+                    0.0,
+                    int(held.sum()),
+                    f"{int(held.sum())} position(s) were open across a weekend",
+                )
             )
 
     # ---- news window ----
@@ -135,8 +163,14 @@ def check_conduct(
         bad = hits(t_in) | hits(t_out)
         if bad.any():
             out.append(
-                Violation("news_window", "violation", float(bad.sum()), 0.0, int(bad.sum()),
-                          f"{int(bad.sum())} trade(s) opened or closed within "
-                          f"{c.news_window_minutes:g} min of a news release")
+                Violation(
+                    "news_window",
+                    "violation",
+                    float(bad.sum()),
+                    0.0,
+                    int(bad.sum()),
+                    f"{int(bad.sum())} trade(s) opened or closed within "
+                    f"{c.news_window_minutes:g} min of a news release",
+                )
             )
     return out
