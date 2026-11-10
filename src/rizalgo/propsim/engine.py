@@ -432,9 +432,11 @@ def run_path(
             r = -pol[row, POL_DSTOP]
             lo = r
             stopped = True
-        elif hi >= pol[row, POL_DCAP]:
+        elif r >= pol[row, POL_DCAP]:
+            # The cap only ever truncates a day that CLOSED above it. The recorded intraday high
+            # is an upper bound (it adds every component's best moment as if simultaneous), so
+            # banking the cap whenever the high touched it would manufacture profit from nothing.
             r = pol[row, POL_DCAP]
-            hi = r
 
         # ---- firm rules ----
         start = bal

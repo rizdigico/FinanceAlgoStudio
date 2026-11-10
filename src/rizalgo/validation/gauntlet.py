@@ -204,7 +204,7 @@ def run_gauntlet(
     if m10 <= 0 < mopt:
         notes.append("result depends on intrabar ordering; rerun on finer data")
     # break-even cost multiple by linear interpolation between the measured points
-    be = np.inf
+    be = 0.0  # 0 = already unprofitable at modelled costs
     if m10 > 0:
         slope = (m10 - m20) / (g2c["report_cost_mult"] - 1.0)
         be = 1.0 + m10 / slope if slope > 0 else np.inf

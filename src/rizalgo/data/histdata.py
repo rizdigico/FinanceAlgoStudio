@@ -32,11 +32,28 @@ per month (form ``date=YYYY``, ``datemonth=YYYYMM``). The zip holds ``DAT_ASCII_
 {period}.csv`` with rows ``YYYYMMDD HHMMSS;open;high;low;close;volume`` (volume is always 0,
 HistData removed it) and a status ``.txt``.
 
-Timestamps are US Eastern Standard Time WITHOUT daylight saving, i.e. a fixed UTC-5, all year.
-UTC = stamp + 5 h exactly. Check: the weekly FX open is 17:00 New York, which is 22:00 UTC
-while New York is on EST and 21:00 UTC while it is on EDT; in the stamps that is 17:00 all
-winter and 16:00 all summer (see ``tests/data/test_histdata.py`` and the QA report). Bars are
-stamped with their OPEN minute (alignment to Dukascopy verified by lagged correlation).
+Timestamps. HistData's F.A.Q. says "Eastern Standard Time (EST) time-zone WITHOUT Day Light
+Savings adjustments" (a fixed UTC-5). The data does NOT behave that way; this was measured
+against the LSE mid-price bars (true UTC, itself checked against Dukascopy and against the
+8:30 New York data-release volatility spike) and against the weekly open:
+
+* In winter the stamps are UTC-5. In summer they are UTC-4: the stamps carry a daylight-saving
+  shift, so a fixed +5 h conversion lands 60 minutes late for roughly seven months of every year
+  (1-minute return correlation with the reference: 0.98 at the right offset, 0.01 at +5 h; the
+  weekly Sunday open is stamped 17:00 for FX and 18:00 for the index CFDs all year round).
+* The rule that moves the offset changed between 2018 and 2019 (checked on EURUSD for every
+  year 2015-2025 by the stamp of the Sunday open in the three weeks between the US and EU clock
+  changes, and by the lag of best return correlation per day):
+  2015-2018 the stamps are America/New_York local time (offset changes on the US dates);
+  2019 onward the offset changes on the EUROPEAN dates (last Sunday of March / October), i.e.
+  stamp = Europe/Helsinki local time minus 7 h. In the three weeks between the two changes in
+  March the 2019+ Sunday open is stamped 16:00 instead of 17:00.
+* ``stamp_rule(year)`` encodes this; :func:`parse_csv` converts with it. The rule is a property
+  of the vendor's files, not of the instrument (EURUSD and SPXUSD show the same pattern), and
+  ``rizalgo.data.qa`` re-checks it on whatever is stored: the Sunday open must sit at a constant
+  New York local time.
+
+Bars are stamped with their OPEN minute (alignment to Dukascopy verified by lagged correlation).
 
 Storage. Bid OHLC is written to BOTH ``bid_*`` and ``ask_*`` columns (the loader then applies
 the synthetic spread around that price, so the series acts as the mid proxy; the half-spread
@@ -69,7 +86,8 @@ from rizalgo.data._http import PoliteGate, ThrottleStop, make_client
 
 BASE = "https://www.histdata.com"
 POST_URL = f"{BASE}/get.php"
-EST_TO_UTC_HOURS = 5  # stamps are fixed UTC-5 (EST, no DST)
+RULE_CUTOVER_YEAR = 2019  # first year whose stamps follow the European clock change dates
+RULE_VERSION = "tz2"  # bump when the stamp -> UTC conversion changes: forces a re-ingest from cache
 MIN_DELAY = 2.5
 FINAL_MARGIN_DAYS = 2  # a period fetched fewer than this many days after it ended is re-fetched
 MAX_CONSECUTIVE_FAILURES = 5
@@ -140,8 +158,37 @@ def read_zip_csv(body: bytes) -> bytes:
         raise HistDataError(f"corrupt zip: {e}") from e
 
 
-def parse_csv(csv: bytes) -> pl.DataFrame:
-    """Vendor csv -> frame in the store schema, timestamps converted EST (fixed UTC-5) -> UTC.
+def stamp_rule(year: int) -> str:
+    """Which clock the vendor's stamps follow in the file of ``year``: "ny" or "eu".
+
+    "ny": America/New_York local time (UTC-5 / UTC-4 on the US clock-change dates), 2015-2018.
+    "eu": Europe/Helsinki local time minus 7 h (UTC-5 / UTC-4 on the EUROPEAN clock-change
+    dates), 2019 onward. Neither is the documented fixed UTC-5; see the module docstring.
+    """
+    return "ny" if year < RULE_CUTOVER_YEAR else "eu"
+
+
+def stamps_to_utc(stamp: pl.Expr, rule: str) -> pl.Expr:
+    """Naive vendor stamps -> UTC datetimes under ``rule`` ("ny" or "eu").
+
+    Stamps that do not exist on a clock-change night (the market is shut) become null; an
+    ambiguous one takes the earlier reading.
+    """
+    if rule == "ny":
+        local = stamp.dt.replace_time_zone(
+            "America/New_York", ambiguous="earliest", non_existent="null"
+        )
+    elif rule == "eu":
+        local = (stamp + pl.duration(hours=7)).dt.replace_time_zone(
+            "Europe/Helsinki", ambiguous="earliest", non_existent="null"
+        )
+    else:
+        raise ValueError(f"rule must be 'ny' or 'eu', not {rule!r}")
+    return local.dt.convert_time_zone("UTC").dt.cast_time_unit("ns")
+
+
+def parse_csv(csv: bytes, rule: str = "eu") -> pl.DataFrame:
+    """Vendor csv -> frame in the store schema, stamps converted to UTC with ``rule``.
 
     Bid OHLC goes into the bid_* AND ask_* columns; volume is 0. Rows that do not parse, and
     duplicate stamps, are dropped (keep last). Sorted by ts.
@@ -169,11 +216,7 @@ def parse_csv(csv: bytes) -> pl.DataFrame:
         .str.strip_chars()
         .str.strptime(pl.Datetime("ns"), "%Y%m%d %H%M%S", strict=False)
     ).drop_nulls(["stamp", "o", "h", "l", "c"])
-    ts = (
-        (pl.col("stamp") + pl.duration(hours=EST_TO_UTC_HOURS))
-        .dt.replace_time_zone("UTC")
-        .dt.cast_time_unit("ns")
-    )
+    ts = stamps_to_utc(pl.col("stamp"), rule)
     out = df.select(
         ts.alias("ts"),
         pl.col("o").alias("bid_open"),
@@ -185,12 +228,12 @@ def parse_csv(csv: bytes) -> pl.DataFrame:
         pl.col("l").alias("ask_low"),
         pl.col("c").alias("ask_close"),
         pl.lit(0.0).alias("volume"),
-    )
+    ).drop_nulls("ts")
     return out.unique(subset="ts", keep="last", maintain_order=False).sort("ts")
 
 
 def _period_end(year: int, month: int | None) -> dt.date:
-    """Last calendar day a period can contain (EST stamp dates)."""
+    """Last calendar day a period can contain (vendor stamp dates)."""
     if month is None:
         return dt.date(year, 12, 31)
     nxt = dt.date(year + (month == 12), month % 12 + 1, 1)
@@ -305,12 +348,13 @@ def discover(client, gate: PoliteGate, pair: str) -> tuple[list[int], dict[int, 
 # --------------------------------------------------------------------------- orchestration
 
 
-def ingest_zip(symbol: str, body: bytes, start: dt.date, end: dt.date) -> int:
+def ingest_zip(symbol: str, body: bytes, start: dt.date, end: dt.date, year: int) -> int:
     """Parse one vendor zip and replace its time range in the store, clipped to [start, end].
 
-    ``end`` is inclusive. Returns rows written.
+    ``end`` is inclusive; ``year`` is the vendor file's year (it selects the stamp rule).
+    Returns rows written.
     """
-    frame = parse_csv(read_zip_csv(body))
+    frame = parse_csv(read_zip_csv(body), stamp_rule(year))
     lo = dt.datetime(start.year, start.month, start.day, tzinfo=dt.UTC)
     hi = dt.datetime(end.year, end.month, end.day, tzinfo=dt.UTC) + dt.timedelta(days=1)
     frame = frame.filter((pl.col("ts") >= lo) & (pl.col("ts") < hi))
@@ -413,11 +457,11 @@ def download(
                     stats["fetched"] += 1
                     stats["bytes"] += len(body)
                 sha = hashlib.sha256(body).hexdigest()
-                key = f"{tag}:{d0}:{d1}"
+                key = f"{tag}:{d0}:{d1}:{RULE_VERSION}"
                 if ledger.get(key) == sha:
                     continue
                 try:
-                    rows = ingest_zip(symbol, body, d0, d1)
+                    rows = ingest_zip(symbol, body, d0, d1, year)
                 except HistDataError as e:
                     stats["failed"] += 1
                     say(f"{symbol} {tag}: cannot ingest, {e}")

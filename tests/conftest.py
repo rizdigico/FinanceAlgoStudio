@@ -33,8 +33,9 @@ def make_world(n=120_000, seed=5, drift=0.0, freq="15m", symbol="SYN"):
     ts = (1420070400 * 10**9 + np.arange(n) * 900 * 10**9).astype(np.int64)
     bars = BarData.from_mid(symbol, freq, ts, o, h, l, c, spread=0.00008)
     inst = Instrument(symbol, "fx", "x", symbol, tick_size=0.00001)
-    costs = CostModel(commission_bps=0.35, slippage_ticks=2, swap_long_bps_day=0.5,
-                      swap_short_bps_day=0.5)
+    costs = CostModel(
+        commission_bps=0.35, slippage_ticks=2, swap_long_bps_day=0.5, swap_short_bps_day=0.5
+    )
     return MarketData(bars, inst, costs, np.ones(n))
 
 

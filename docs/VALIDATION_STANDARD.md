@@ -120,8 +120,14 @@ logged as a trial, so repeated attempts on one idea raise its own bar.
 ### G7 Portfolio and prop fit
 `rizalgo.portfolio.build.marginal` reports what the candidate adds to the book under observed
 and stressed correlations. PropSim (`riz propsim`) simulates the candidate or portfolio through
-a programme's rules at the planning Sharpe, half of it, and zero. **Deploy rule: expected value
-must be positive at half the planning Sharpe.**
+a programme's rules at the planning Sharpe, half of it, and zero. **Deploy rule: every component
+is Component or Core, and expected value is positive at half the planning Sharpe.**
+
+PropSim often shows positive value even at zero edge, because an evaluation caps the loss at
+the fee while profits are shared. That value comes from risk-taking, not skill; firms treat it
+as gambling and can refuse to pay, and a real zero-skill account loses to costs. It is reported
+but never counted: the report states the value attributable to the validated edge (planning
+minus zero-edge).
 
 ### G8 Incubation
 `rizalgo.live.reconcile` compares live or demo fills with a backtest replay of the same days:

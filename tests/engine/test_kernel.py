@@ -90,8 +90,11 @@ def test_partial_exit(bars6, inst):
 
 def test_stop_entry_order(bars6, inst):
     # buy-stop 102.5: bar-1 ask high 102.1 (no), bar-2 ask high 103.1 (yes) -> fill 102.5
-    s = sig([10, 10, NAN, 0, NAN, NAN], entry_kind=np.array([1, 1, 0, 0, 0, 0], dtype=np.int8),
-            entry_px=[102.5, 102.5, NAN, NAN, NAN, NAN])
+    s = sig(
+        [10, 10, NAN, 0, NAN, NAN],
+        entry_kind=np.array([1, 1, 0, 0, 0, 0], dtype=np.int8),
+        entry_px=[102.5, 102.5, NAN, NAN, NAN, NAN],
+    )
     r = run_backtest(bars6, s, inst, CostModel())
     assert r.trades.entry_i.tolist() == [2]
     assert r.trades.pnl == pytest.approx([(103.9 - 102.5) * 10])
@@ -99,8 +102,11 @@ def test_stop_entry_order(bars6, inst):
 
 def test_stop_entry_gap_fills_at_open(bars6, inst):
     # buy-stop below the next ask open (101.1) fills at the open, not at the better level
-    s = sig([10, NAN, NAN, 0, NAN, NAN], entry_kind=np.array([1, 0, 0, 0, 0, 0], dtype=np.int8),
-            entry_px=[100.5] + [NAN] * 5)
+    s = sig(
+        [10, NAN, NAN, 0, NAN, NAN],
+        entry_kind=np.array([1, 0, 0, 0, 0, 0], dtype=np.int8),
+        entry_px=[100.5] + [NAN] * 5,
+    )
     r = run_backtest(bars6, s, inst, CostModel())
     assert r.trades.entry_px == pytest.approx([101.1])
 
@@ -118,8 +124,12 @@ def test_limit_entry_needs_trade_through(bars6, inst):
 
 def test_intrabar_entry_can_be_stopped_same_bar(bars6, inst):
     # buy-stop 102.5 triggers in bar 2 (bid low 100.9); protective stop 101.5 is inside the bar
-    s = sig([NAN, 10, NAN, NAN, NAN, NAN], entry_kind=np.array([0, 1, 0, 0, 0, 0], dtype=np.int8),
-            entry_px=[NAN, 102.5, NAN, NAN, NAN, NAN], stop=[NAN, 101.5, NAN, NAN, NAN, NAN])
+    s = sig(
+        [NAN, 10, NAN, NAN, NAN, NAN],
+        entry_kind=np.array([0, 1, 0, 0, 0, 0], dtype=np.int8),
+        entry_px=[NAN, 102.5, NAN, NAN, NAN, NAN],
+        stop=[NAN, 101.5, NAN, NAN, NAN, NAN],
+    )
     r = run_backtest(bars6, s, inst, CostModel())
     assert r.trades.pnl == pytest.approx([(101.5 - 102.5) * 10])
     assert r.trades.entry_i.tolist() == r.trades.exit_i.tolist() == [2]
@@ -166,10 +176,12 @@ def test_financing_triple_on_wednesday_roll(inst):
     px = np.full(52, 100.0)
     bars = BarData.from_mid("TEST", "1h", ts, px, px, px, px)
     cl, cs = carry_arrays(bars, inst, CostModel(swap_long_bps_day=1.0), roll_hour_utc=22)
-    charged = {str(np.datetime64(int(t), "ns"))[:13]: v for t, v in zip(ts, cl, strict=True) if v > 0}
+    charged = {
+        str(np.datetime64(int(t), "ns"))[:13]: v for t, v in zip(ts, cl, strict=True) if v > 0
+    }
     assert charged == {
-        "2024-01-02T22": pytest.approx(0.01),   # Tuesday roll: one day
-        "2024-01-03T22": pytest.approx(0.03),   # Wednesday roll: three days
+        "2024-01-02T22": pytest.approx(0.01),  # Tuesday roll: one day
+        "2024-01-03T22": pytest.approx(0.03),  # Wednesday roll: three days
         "2024-01-04T22": pytest.approx(0.01),
     }
     assert not cs.any()

@@ -1,0 +1,69 @@
+{
+ "name": "orb-5m",
+ "mission": "m1-baseline-zoo",
+ "strategy": "orb",
+ "params": {
+  "open_hour": 13.5,
+  "range_min": 30,
+  "exit_hour": 20.0,
+  "ann_vol": 0.1
+ },
+ "symbols": [
+  "EURUSD",
+  "XAUUSD"
+ ],
+ "freq": "5m",
+ "config_hash": "e4abc9579eaa921c",
+ "standard_version": "1.0",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": -2.46671500587001,
+    "placebo_max_sr": -1.5906514683792494,
+    "timing_p": 0.047619047619047616,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "fail",
+   "metrics": {
+    "mean_ret_1x": -0.00012040429458054843,
+    "mean_ret_1.5x": -0.00027417806388228204,
+    "mean_ret_2x": -0.0004386243642460072,
+    "mean_ret_optimistic": -0.00012040429458054843,
+    "breakeven_cost_mult": Infinity
+   },
+   "notes": [
+    "not profitable after modelled costs"
+   ]
+  }
+ },
+ "stats": {
+  "n_days": 2787,
+  "n_trades": 4796,
+  "ppy": 293.4424185644278,
+  "sr_ann": -1.0179364659617618,
+  "mean_ret": -0.00012040429458054843,
+  "g1_ok": true,
+  "placebo_mean_sr": -2.46671500587001,
+  "timing_p": 0.047619047619047616,
+  "g2_ok": false,
+  "breakeven_cost_mult": Infinity,
+  "thin": false
+ },
+ "verdict": {
+  "label": "REJECT",
+  "grade": "F",
+  "planning_sharpe": 0.0,
+  "reasons": [
+   "edge does not survive realistic costs (G2)"
+  ]
+ },
+ "created": "2026-11-10T12:16:30Z"
+}

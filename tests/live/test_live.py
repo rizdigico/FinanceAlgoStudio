@@ -19,7 +19,10 @@ def test_paper_broker_round_trip():
 
 def test_reconcile_flags_excess_slippage_and_missing_fills():
     bt = [Fill("X", i * 60_000_000_000, 1 if i % 2 == 0 else -1, 100.0) for i in range(40)]
-    live_ok = [Fill(f.symbol, f.ts + 2_000_000_000, f.qty, f.price + 0.01 * (1 if f.qty > 0 else -1)) for f in bt]
+    live_ok = [
+        Fill(f.symbol, f.ts + 2_000_000_000, f.qty, f.price + 0.01 * (1 if f.qty > 0 else -1))
+        for f in bt
+    ]
     r = reconcile(live_ok, bt, modelled_slippage=0.02)
     assert r.ok and r.trade_match == 1.0 and r.mean_slippage == pytest.approx(0.01)
     assert r.mean_delay_s == pytest.approx(2.0)

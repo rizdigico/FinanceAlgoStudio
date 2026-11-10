@@ -26,7 +26,9 @@ def test_every_planted_leak_is_caught_by_g1(world_md, leak):
 
 def test_strong_planted_edge_is_accepted(world_md):
     # low noise = a clear, real edge held for a day at a time
-    S = cal.run_case(cal.Case("planted", "SYN", 4, noise=3.0, target_sr=None), world_md, CFG, hold=96)
+    S = cal.run_case(
+        cal.Case("planted", "SYN", 4, noise=3.0, target_sr=None), world_md, CFG, hold=96
+    )
     assert S["g1_ok"] and S["g2_ok"]
     assert S["label"] in ("COMPONENT", "CORE")
     assert 0 < S["planning"] < S["sr_ann"]
@@ -73,13 +75,26 @@ def test_dev_evaluation_never_sees_lockbox(world_md):
     roll = 22 * 3600 * 10**9
     last_day = (prov.lockbox_start - roll) // 86_400_000_000_000
     assert ev.daily.day.max() <= last_day
-    lb = evaluate(cal.RandomEntry(), cal.RandomEntry().params(), ["SYN"], "15m", prov, lockbox_token="t")
+    lb = evaluate(
+        cal.RandomEntry(), cal.RandomEntry().params(), ["SYN"], "15m", prov, lockbox_token="t"
+    )
     assert lb.daily.day.min() > last_day
 
 
 def base_stats(**kw):
-    S = dict(g1_ok=True, g2_ok=True, thin=False, dsr=0.97, psr0=0.99, trim_ok=True, has_grid=False,
-             pbo=None, median_oos_sr=1.5, g5_fails=0, shrunk_sr=1.5)
+    S = dict(
+        g1_ok=True,
+        g2_ok=True,
+        thin=False,
+        dsr=0.97,
+        psr0=0.99,
+        trim_ok=True,
+        has_grid=False,
+        pbo=None,
+        median_oos_sr=1.5,
+        g5_fails=0,
+        shrunk_sr=1.5,
+    )
     S.update(kw)
     return S
 
@@ -113,8 +128,16 @@ def test_ledger_counts_distinct_configs_once(tmp_path, world_md):
     st = cal.RandomEntry()
     for seed in (1, 2, 2, 3):
         ev = evaluate(st, st.params({"seed": seed}), ["SYN"], "15m", prov)
-        led.log(mission="m", strategy=st.name, params=st.params({"seed": seed}), symbols=["SYN"],
-                freq="15m", data_hash="x", daily=ev.daily, n_trades=ev.n_trades)
+        led.log(
+            mission="m",
+            strategy=st.name,
+            params=st.params({"seed": seed}),
+            symbols=["SYN"],
+            freq="15m",
+            data_hash="x",
+            daily=ev.daily,
+            n_trades=ev.n_trades,
+        )
     assert led.count("m") == 3
     again = Ledger(tmp_path)
     assert again.count("m") == 3

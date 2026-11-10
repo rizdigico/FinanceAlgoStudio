@@ -80,21 +80,50 @@ def test_plan_periods_clips_to_range_and_prefers_year_zips():
     assert plan == [(2015, None), (2016, None), (2026, 1), (2026, 2)]
 
 
-def test_est_stamps_convert_to_utc_with_a_fixed_five_hour_shift():
-    df = histdata.parse_csv(CSV.encode())
+def test_stamp_rule_by_year():
+    assert [histdata.stamp_rule(y) for y in (2015, 2018, 2019, 2026)] == ["ny", "ny", "eu", "eu"]
+
+
+def test_winter_stamps_are_utc_minus_five_under_both_rules():
+    df = histdata.parse_csv(CSV.encode(), "eu")
     assert df.height == 2  # garbage dropped, duplicate stamp collapsed
-    # Sunday 2021-01-03 17:02 EST is the winter FX open, 22:02 UTC
+    # Sunday 2021-01-03 17:02 stamp is the winter FX open: 17:02 New York = 22:02 UTC
     assert df["ts"][0] == dt.datetime(2021, 1, 3, 22, 2, tzinfo=dt.UTC)
+    assert histdata.parse_csv(CSV.encode(), "ny")["ts"][0] == df["ts"][0]
     assert df["bid_close"][1] == 9.9  # keep last on a duplicate stamp
-    # NO daylight saving: in summer the Sunday open (17:00 New York EDT = 21:00 UTC) is
-    # stamped 16:00 EST, and converts to 21:00 UTC with the same +5 h
-    summer = histdata.parse_csv(b"20210711 160100;1.18;1.18;1.18;1.18;0\n")
-    assert summer["ts"][0] == dt.datetime(2021, 7, 11, 21, 1, tzinfo=dt.UTC)
-    assert summer["ts"][0].weekday() == 6  # a Sunday in UTC too
+
+
+def test_stamps_are_not_a_fixed_utc_minus_five_in_summer():
+    # Measured against the LSE bars: the weekly open is stamped 17:00 all year, and in summer
+    # the 17:00 stamp is 21:00 UTC (offset 4 h), not 22:00 UTC (offset 5 h).
+    summer = b"20210711 170100;1.18;1.18;1.18;1.18;0\n"
+    for rule in ("ny", "eu"):
+        ts = histdata.parse_csv(summer, rule)["ts"][0]
+        assert ts == dt.datetime(2021, 7, 11, 21, 1, tzinfo=dt.UTC), rule
+        assert ts.weekday() == 6  # a Sunday in UTC too
+
+
+def test_the_two_rules_differ_only_between_the_us_and_eu_clock_changes():
+    # 2021: US clocks changed on 14 March, EU clocks on 28 March. In between the vendor's EU-rule
+    # stamps stay at UTC-5, so the Sunday open (21:00 UTC, New York already on EDT) reads 16:00.
+    gap = b"20210321 160100;1.19;1.19;1.19;1.19;0\n"
+    assert histdata.parse_csv(gap, "eu")["ts"][0] == dt.datetime(2021, 3, 21, 21, 1, tzinfo=dt.UTC)
+    # the NY rule would read the same stamp as 20:01 UTC, an hour early: that is the rule of
+    # 2015-2018, where the stamp of that open would be 17:00
+    assert histdata.parse_csv(gap, "ny")["ts"][0] == dt.datetime(2021, 3, 21, 20, 1, tzinfo=dt.UTC)
+    ny_open = b"20170312 170100;1.06;1.06;1.06;1.06;0\n"  # US clocks changed on 2017-03-12
+    assert histdata.parse_csv(ny_open, "ny")["ts"][0] == dt.datetime(
+        2017, 3, 12, 21, 1, tzinfo=dt.UTC
+    )
+    # the nonexistent hour on the clock-change night (market shut) is dropped, not guessed
+    skipped = b"20170312 023000;1.06;1.06;1.06;1.06;0\n"
+    assert histdata.parse_csv(skipped, "ny").height == 0
+    with pytest.raises(ValueError):
+        histdata.parse_csv(gap, "est")
 
 
 def test_bid_goes_to_both_sides_and_volume_is_zero():
-    df = histdata.parse_csv(CSV.encode())
+    df = histdata.parse_csv(CSV.encode(), "eu")
     for c in ("open", "high", "low", "close"):
         assert df[f"bid_{c}"].to_list() == df[f"ask_{c}"].to_list()
     assert df["volume"].to_list() == [0.0, 0.0]

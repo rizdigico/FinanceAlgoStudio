@@ -1,0 +1,68 @@
+{
+ "name": "donchian-1h",
+ "mission": "m1-baseline-zoo",
+ "strategy": "donchian",
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "ann_vol": 0.1
+ },
+ "symbols": [
+  "EURUSD",
+  "XAUUSD"
+ ],
+ "freq": "1h",
+ "config_hash": "7d5ecd7f4a6835f0",
+ "standard_version": "1.0",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": -0.6852388704327117,
+    "placebo_max_sr": -0.25580834241721273,
+    "timing_p": 0.7142857142857143,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "fail",
+   "metrics": {
+    "mean_ret_1x": -0.00015999401649658757,
+    "mean_ret_1.5x": -0.00022738189039378133,
+    "mean_ret_2x": -0.0002947697650261907,
+    "mean_ret_optimistic": -0.00015999401649658757,
+    "breakeven_cost_mult": Infinity
+   },
+   "notes": [
+    "not profitable after modelled costs"
+   ]
+  }
+ },
+ "stats": {
+  "n_days": 2787,
+  "n_trades": 1548,
+  "ppy": 293.4424185644278,
+  "sr_ann": -0.7230854312574678,
+  "mean_ret": -0.00015999401649658757,
+  "g1_ok": true,
+  "placebo_mean_sr": -0.6852388704327117,
+  "timing_p": 0.7142857142857143,
+  "g2_ok": false,
+  "breakeven_cost_mult": Infinity,
+  "thin": false
+ },
+ "verdict": {
+  "label": "REJECT",
+  "grade": "F",
+  "planning_sharpe": 0.0,
+  "reasons": [
+   "edge does not survive realistic costs (G2)"
+  ]
+ },
+ "created": "2026-11-10T12:16:20Z"
+}

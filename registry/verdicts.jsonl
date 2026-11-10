@@ -1,0 +1,6 @@
+{"ts": "2026-11-10T12:16:20Z", "mission": "m1-baseline-zoo", "name": "trend_ema-1h", "config_hash": "2d87c603278d4296", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T12:16:20Z", "mission": "m1-baseline-zoo", "name": "donchian-1h", "config_hash": "7d5ecd7f4a6835f0", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T12:16:21Z", "mission": "m1-baseline-zoo", "name": "meanrev_z-1h", "config_hash": "dd59334c149e602e", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T12:16:22Z", "mission": "m1-baseline-zoo", "name": "atr_trend-1h", "config_hash": "960dd117eaa009ef", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T12:16:22Z", "mission": "m1-baseline-zoo", "name": "time_of_day-1h", "config_hash": "10d7f269dd88a0ba", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T12:16:30Z", "mission": "m1-baseline-zoo", "name": "orb-5m", "config_hash": "e4abc9579eaa921c", "label": "REJECT", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}

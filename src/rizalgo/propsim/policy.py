@@ -11,9 +11,9 @@ coast           once the remaining profit target is within this fraction of the 
 daily_stop      stop trading for the day after losing this fraction of the initial balance.
                 Modelled by capping the day's loss: if the scaled intraday low reaches the stop,
                 the day closes at -daily_stop (no slippage through the stop is modelled).
-daily_cap       stop for the day after gaining this fraction: if the scaled intraday high reaches
-                the cap, the day closes at +daily_cap. This is how consistency rules are respected.
-                If the same day touches both, the loss is assumed (pessimistic).
+daily_cap       stop for the day after gaining this fraction: a day that CLOSES above the cap is
+                truncated to +daily_cap. This is how consistency rules are respected. The intraday
+                high is never used to bank the cap, because recorded highs are upper bounds.
 lock_target     evaluation only: flatten as soon as intraday equity reaches the profit target, if
                 closing the day there completes the phase (minimum days and consistency included).
 payout_cushion  funded only: a withdrawal never leaves the balance closer than this fraction of
@@ -47,7 +47,7 @@ class PhasePolicy:
     coast_scale: float = 0.5
     daily_stop: float | None = None
     daily_cap: float | None = None
-    lock_target: bool = True
+    lock_target: bool = False
     payout_cushion: float = 0.0
 
     def __post_init__(self) -> None:

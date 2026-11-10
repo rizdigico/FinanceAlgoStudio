@@ -13,6 +13,14 @@ HARD errors (``ok`` becomes False)
     * scale jumps: consecutive daily median prices differing by more than ``SCALE_JUMP``x
       (the known Dukascopy x10 price-scale error)
 
+    * weekly-open alignment (session instruments): within a calendar year the first bar after
+      each weekend gap must sit at one constant local clock time of the instrument's market
+      (New York 17:00 for FX, 18:00 for US index CFDs and gold; Berlin, London or Tokyo for
+      their indices) whatever the daylight-saving regime. A shifting open means the vendor's
+      stamps do not match UTC (this is how the HistData daylight-saving offset was found).
+      Error if at least a third of the years (and at least two) have under
+      ``OPEN_ALIGN_YEAR_MIN`` of their weeks at the modal time; a warning for a single year.
+
 SOFT findings (listed, ``ok`` unaffected)
     * crossed quotes / OHLC inconsistencies within tolerance
     * extreme one-bar returns against a robust (MAD) scale, and how many revert at once
@@ -44,6 +52,8 @@ EXTREME_SIGMAS = 30.0  # robust sigmas for a one-bar return to count as extreme
 EXTREME_MIN_ABS = 0.003  # and at least 0.3 %
 GAP_DAYS = 3.0
 CRYPTO_GAP_MINUTES = 60.0
+OPEN_ALIGN_YEAR_MIN = 0.7  # a year whose opens are at the modal local time less often is bad
+OPEN_ALIGN_MIN_WEEKS = 20
 THIN_YEAR_RATIO = 0.6  # a full year with < 60 % of the median bars-per-day is thin
 NS_PER_MIN = 60 * NS_PER_SEC
 
@@ -72,6 +82,21 @@ def _iso(ns: int) -> str:
 
 def _pct(x: float) -> str:
     return f"{100 * x:.4f}%"
+
+
+def _open_zones(symbol: str) -> list[str]:
+    """Time zones in which the instrument's weekly open should be a constant clock time."""
+    try:
+        inst = _cfg.instrument(symbol)
+    except KeyError:
+        return ["America/New_York"]
+    if inst.asset_class == "index":
+        return {
+            "EUR": ["Europe/Berlin", "America/New_York"],
+            "GBP": ["Europe/London", "America/New_York"],
+            "JPY": ["Asia/Tokyo", "America/New_York"],
+        }.get(inst.quote_ccy, ["America/New_York"])
+    return ["America/New_York"]
 
 
 def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None) -> QAReport:
@@ -246,6 +271,60 @@ def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None)
             label = f"{CRYPTO_GAP_MINUTES:.0f} min" if is_crypto else f"{GAP_DAYS:.0f} days"
             rep.warn(f"{len(g)} gaps longer than {label}; largest: {ex}")
 
+    # 8b. weekly open at a constant local time of the instrument's market (clock / DST check)
+    if not is_crypto and m > 1:
+        zones = _open_zones(symbol)
+        wk = np.flatnonzero(d > 40 * 3600 * NS_PER_SEC) + 1  # first bar after a weekend-sized gap
+        opens = ts[wk]
+        dow = (opens // NS_PER_DAY + 3) % 7  # 0 = Monday; a weekly open is Sunday or Monday UTC
+        opens = opens[(dow == 6) | (dow == 0)]
+        if len(opens) >= OPEN_ALIGN_MIN_WEEKS:
+            best = None
+            for zone in zones:
+                local = (
+                    pl.Series("t", opens, dtype=pl.Int64)
+                    .cast(pl.Datetime("ns"))
+                    .dt.replace_time_zone("UTC")
+                    .dt.convert_time_zone(zone)
+                )
+                mins = (
+                    local.dt.hour().cast(pl.Int32) * 60 + local.dt.minute().cast(pl.Int32)
+                ).to_numpy()
+                years = (opens // NS_PER_DAY // 365.2425 + 1970).astype(int)
+                share_by_year = {}
+                modes = {}
+                for y in np.unique(years):
+                    mm = mins[years == y]
+                    if len(mm) < 30:
+                        continue
+                    vals, counts = np.unique(mm, return_counts=True)
+                    mode = int(vals[np.argmax(counts)])
+                    modes[int(y)] = mode
+                    share_by_year[int(y)] = float((np.abs(mm - mode) <= 5).mean())
+                if not share_by_year:
+                    continue
+                overall = float(np.mean(list(share_by_year.values())))
+                if best is None or overall > best[0]:
+                    best = (overall, zone, share_by_year, modes)
+            if best is not None:
+                overall, zone, by_year, modes = best
+                last_mode = modes[max(modes)]
+                st["open_align_share"] = overall
+                st["open_zone"] = zone
+                st["open_local_mode"] = f"{last_mode // 60:02d}:{last_mode % 60:02d}"
+                st["open_weeks"] = int(len(opens))
+                bad = sorted(y for y, v in by_year.items() if v < OPEN_ALIGN_YEAR_MIN)
+                if bad:
+                    detail = ", ".join(f"{y}: {_pct(by_year[y])}" for y in bad)
+                    msg = (
+                        f"weekly open is not at a constant {zone} time in {len(bad)} of "
+                        f"{len(by_year)} years ({detail})"
+                    )
+                    if len(bad) >= max(2, -(-len(by_year) // 3)):
+                        rep.error(msg + ": the stamps carry a time-zone / daylight-saving error")
+                    else:
+                        rep.warn(msg + " (vendor session change or clock-change weeks)")
+
     # 9. intraday coverage per year
     years = ts.astype("datetime64[ns]").astype("datetime64[Y]").astype(int) + 1970
     cov: dict[int, dict] = {}
@@ -292,6 +371,102 @@ def _fmt(x: float | None, nd: int = 2) -> str:
     return "-" if x is None else f"{x:.{nd}f}"
 
 
+_PRICE_LABEL = {
+    "lse": "one price per bar: the MID of bid and ask (verified against Dukascopy bid/ask)",
+    "histdata": "one price per bar: the BID only (HistData publishes no ask)",
+    "binance_um": "one price per bar: trade price",
+    "dukascopy": "true bid and ask bars",
+}
+
+
+def _sources_section(symbols: list[str]) -> list[str]:
+    lines = [
+        "## Sources and price labels",
+        "",
+        "Every symbol with `bid_ask: false` stores its single price in BOTH the bid and the ask",
+        "columns and gets a synthetic, symmetric spread from `configs/costs.yaml` (`spread_bps`,",
+        "full spread in bps of price) when loaded. Only Dukascopy bars carry a real spread.",
+        "",
+        "| Symbol | Vendor | Vendor symbol | Price | Synthetic spread bps |",
+        "|---|---|---|---|---:|",
+    ]
+    for sym in symbols:
+        try:
+            inst = _cfg.instrument(sym)
+        except KeyError:
+            continue
+        spread = "from bars" if inst.bid_ask else f"{_cfg.cost_model(sym).spread_bps:g}"
+        lines.append(
+            f"| {sym} | {inst.vendor} | {inst.vendor_symbol} | "
+            f"{_PRICE_LABEL.get(inst.vendor, inst.vendor)} | {spread} |"
+        )
+    return lines + [""]
+
+
+def _xcheck_section() -> list[str]:
+    try:
+        from rizalgo.data import xcheck
+
+        res = xcheck.load_results()
+    except Exception:  # noqa: BLE001 - the report must not fail on a missing side file
+        res = {}
+    if not res:
+        return []
+    lines = [
+        "## Source cross-checks",
+        "",
+        "Close of source A against source B on common minutes. `diff` is (A - B) / B in bps.",
+        "`corr lag k` is the correlation of 1-minute returns of A at t with B at t - k minutes",
+        "(a peak at lag 0 means the bars are aligned; at +-1 they are shifted by a minute).",
+        "",
+        "| Check | Overlap (min) | Median diff bps | Mean abs diff bps | p99 abs diff bps | "
+        "corr lag -1 | corr lag 0 | corr lag +1 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for key in sorted(res):
+        r = res[key]
+        c = r.get("return_corr", {})
+        lines.append(
+            f"| {key} | {r.get('overlap', 0):,} | {_fmt(r.get('median_diff_bps'), 3)} | "
+            f"{_fmt(r.get('mean_abs_diff_bps'), 3)} | {_fmt(r.get('p99_abs_diff_bps'), 2)} | "
+            f"{_fmt(c.get('-1'), 3)} | {_fmt(c.get('0'), 3)} | {_fmt(c.get('1'), 3)} |"
+        )
+    lines += [""]
+    lines += [f"- {k}: {res[k]['note']}" for k in sorted(res) if res[k].get("note")]
+    return lines + [""]
+
+
+VENDOR_NOTES = """## Vendor notes (read before trusting a series)
+
+- **Dukascopy is closed to this machine.** After 2 months of EURUSD (2015-01, 2015-02) the
+  datafeed answered HTTP 503, then `429 {"error": "Too Many Requests. For instructions, see:
+  https://wiki.dukascopy.com/en/development/data-export/"}` to every request, including single
+  polite ones half an hour apart. That page moves bulk access to a requester-pays AWS S3 bucket
+  that needs paid AWS credentials. The raw files of the two months are kept in
+  `data/raw/dukascopy/` and `data/xcheck/EURUSD_dukascopy_2015.parquet` (used for the
+  cross-checks above); the stored EURUSD series itself is now the LSE series.
+- **LSE (London Strategic Edge)** supplies FX, metals and energy. Bars are the MID of bid and
+  ask built from quotes, time-stamped with the bar open in true UTC (checked: median close
+  difference to the Dukascopy mid 0.000 bps, return correlation 0.99 at lag 0 and about 0 at
+  +-1 minute, weekly open at 17:00 New York in 97.6 % of weeks across 11 years, volatility
+  spike at the 08:30 New York data release at 12:30 UTC in summer and 13:30 in winter).
+  `volume` holds the tick count of the minute (the vendor volume is 0 for quotes).
+- **HistData** supplies the index CFDs (SPXUSD, NSXUSD, GRXEUR, UKXGBP, JPXJPY). Bid prices
+  only. Its F.A.Q. promises a fixed UTC-5 stamp; the data does not follow it: the stamps
+  carry a daylight-saving shift that follows the US clock dates in 2015-2018 and the EUROPEAN
+  clock dates from 2019 (Sunday open stamped 17:00 for FX and 18:00 for indices all year; in
+  the three March weeks between the two clock changes it is 16:00 / 17:00 from 2019 on).
+  Converting with a fixed +5 h would shift roughly seven months of every year by an hour (the
+  1-minute return correlation with LSE is 0.98 at the right offset and 0.01 at +5 h).
+  `histdata.stamp_rule` implements the measured rule; the weekly-open check above re-verifies
+  it on every symbol.
+- **Index history.** LSE has no 1-minute index CFD history before 2023-02 (cash session only),
+  and its `futures` market (S&P 500, Nasdaq 100, Dow, Russell, 24 h) starts 2017-04, so the
+  index CFDs stay on HistData. US30 has no free 1-minute source for 2015-2022 and is not
+  stored.
+"""
+
+
 def render(reports: list[QAReport]) -> str:
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M UTC")
     n_bad = sum(not r.ok for r in reports)
@@ -302,26 +477,32 @@ def render(reports: list[QAReport]) -> str:
         f"{n_bad} with hard errors.",
         "",
         "Checks cover the whole stored history, lockbox period included (integrity only).",
-        "Spread columns are bps of mid at the bar close; trade-bar sources (crypto) store no",
-        "spread (0.00): theirs is synthetic and applied on load.",
+        "Spread columns are bps of mid at the bar close; single-price sources (crypto, LSE,",
+        "HistData) store no spread (0.00): theirs is synthetic and applied on load.",
         "",
         "| Symbol | OK | Rows | First | Last | Spread med bps | Spread p99 bps | Crossed | "
-        "OHLC bad | Extreme rets | Scale jumps | Gaps | Issues |",
-        "|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "OHLC bad | Extreme rets | Scale jumps | Gaps | Open align | Issues |",
+        "|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in reports:
         s = r.stats
+        oa = s.get("open_align_share")
         lines.append(
             f"| {r.symbol} | {'yes' if r.ok else '**NO**'} | {r.rows:,} | "
             f"{(r.first or '-')[:10]} | {(r.last or '-')[:10]} | "
             f"{_fmt(s.get('spread_bps_median'))} | {_fmt(s.get('spread_bps_p99'))} | "
             f"{s.get('crossed_bars', 0)} | {s.get('ohlc_inconsistent_bars', 0)} | "
             f"{s.get('extreme_returns', 0)} | {s.get('scale_jumps', 0)} | {s.get('gaps', 0)} | "
+            f"{'-' if oa is None else f'{100 * oa:.0f}% @ {s.get("open_ny_mode")}'} | "
             f"{len(r.issues)} |"
         )
     lines.append("")
+    lines += _sources_section([r.symbol for r in reports])
+    lines += _xcheck_section()
+    lines += VENDOR_NOTES.split("\n") + [""]
+    lines += ["## Per-symbol findings", ""]
     for r in reports:
-        lines += [f"## {r.symbol}", ""]
+        lines += [f"### {r.symbol}", ""]
         if not r.issues:
             lines += ["No findings.", ""]
         else:

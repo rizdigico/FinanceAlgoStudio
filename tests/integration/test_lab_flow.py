@@ -27,7 +27,9 @@ def lab_env(tmp_path, monkeypatch):
         c.cache_clear()
 
 
-def write_synthetic(symbol: str, start: str, end: str, seed: int, step_min: int = 5, px0: float = 1.1):
+def write_synthetic(
+    symbol: str, start: str, end: str, seed: int, step_min: int = 5, px0: float = 1.1
+):
     from rizalgo.data.store import write_bars
 
     t = np.arange(np.datetime64(start, "m"), np.datetime64(end, "m"), np.timedelta64(step_min, "m"))
@@ -39,12 +41,20 @@ def write_synthetic(symbol: str, start: str, end: str, seed: int, step_min: int 
     h = np.maximum(o, c) * (1 + np.abs(rng.normal(0, 1e-4, n)))
     l = np.minimum(o, c) * (1 - np.abs(rng.normal(0, 1e-4, n)))
     half = 0.00004
-    df = pl.DataFrame({
-        "ts": t.astype("datetime64[ns]"),
-        "bid_open": o - half, "bid_high": h - half, "bid_low": l - half, "bid_close": c - half,
-        "ask_open": o + half, "ask_high": h + half, "ask_low": l + half, "ask_close": c + half,
-        "volume": np.ones(n),
-    }).with_columns(pl.col("ts").dt.replace_time_zone("UTC"))
+    df = pl.DataFrame(
+        {
+            "ts": t.astype("datetime64[ns]"),
+            "bid_open": o - half,
+            "bid_high": h - half,
+            "bid_low": l - half,
+            "bid_close": c - half,
+            "ask_open": o + half,
+            "ask_high": h + half,
+            "ask_low": l + half,
+            "ask_close": c + half,
+            "volume": np.ones(n),
+        }
+    ).with_columns(pl.col("ts").dt.replace_time_zone("UTC"))
     write_bars(symbol, df)
 
 
@@ -84,8 +94,8 @@ def test_full_flow(lab_env):
 
 def test_lockbox_opens_once_and_is_logged(lab_env):
     from rizalgo.data.lockbox import lockbox_start_ns, unlock_log
-    from rizalgo.validation.evaluate import StoreProvider, evaluate
     from rizalgo.strategies import library
+    from rizalgo.validation.evaluate import StoreProvider, evaluate
 
     write_synthetic("EURUSD", "2022-01-01", "2025-06-30", seed=2)
     prov = StoreProvider()

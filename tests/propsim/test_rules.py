@@ -202,7 +202,7 @@ def test_phase_target_needs_the_close_and_no_lock_means_no_intraday_pass():
 
 def test_lock_target_flattens_at_the_target_when_the_high_reaches_it():
     s = spec(phases=[phase(0.05)])
-    r = run_days(s, [0.02], low=[0.0], high=[0.08], policy=Policy())
+    r = run_days(s, [0.02], low=[0.0], high=[0.08], policy=Policy().with_eval(lock_target=True))
     assert r.passed and r.days_to_pass == 1
     assert r.balance[0] == pytest.approx(1.05 * SIZE)  # flattened at the target, not at +2%
     # a deep low on the same day is assumed to come first: no flatten

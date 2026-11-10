@@ -149,7 +149,7 @@ def histdata_year_frame(symbol: str, year: int, log=print) -> pl.DataFrame:
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_bytes(body)
         log(f"fetched HistData {pair} {year}: {len(body) / 1e6:.1f} MB")
-    return histdata.parse_csv(histdata.read_zip_csv(body))
+    return histdata.parse_csv(histdata.read_zip_csv(body), histdata.stamp_rule(year))
 
 
 def run_standard(
@@ -196,3 +196,68 @@ def run_standard(
 
 if __name__ == "__main__":
     run_standard()
+
+
+# --------------------------------------------------------------------------- time alignment
+
+
+def _returns(df: pl.DataFrame, kind: str = "bid") -> tuple[np.ndarray, np.ndarray]:
+    """(ts ns, 1-minute log return) over consecutive minutes only."""
+    d = df.select(
+        pl.col("ts").dt.cast_time_unit("ns").dt.epoch("ns").alias("t"), _price(df, kind).alias("p")
+    ).sort("t")
+    t = d["t"].to_numpy()
+    p = np.log(d["p"].to_numpy())
+    ok = np.diff(t) == NS_MIN
+    return t[1:][ok], np.diff(p)[ok]
+
+
+def daily_best_lag(
+    a: pl.DataFrame,
+    b: pl.DataFrame,
+    lags: tuple[int, ...] = (0, -60, 60),
+    a_kind: str = "mid",
+    b_kind: str = "bid",
+    min_obs: int = 100,
+) -> list[tuple[str, int, float]]:
+    """For each UTC weekday of ``a``: the shift of ``b`` (minutes) that best aligns its returns.
+
+    ``a`` is the reference (known UTC). For every day, the lag among ``lags`` at which the
+    1-minute returns of ``b`` (shifted by ``lag`` minutes) correlate best with ``a``'s.
+    Returns ``(date, best_lag, correlation)`` for days with at least ``min_obs`` pairs. A
+    source whose clock follows a different daylight-saving rule shows up as a lag that changes
+    on the dates its rule changes.
+    """
+    ta, ra = _returns(a, a_kind)
+    tb, rb = _returns(b, b_kind)
+    day = ta // (86_400 * 10**9)
+    uniq = np.unique(day)
+    best = {int(d): (None, -2.0) for d in uniq}
+    for lag in lags:
+        q = ta - lag * NS_MIN
+        i = np.searchsorted(tb, q)
+        i[i >= len(tb)] = len(tb) - 1
+        hit = tb[i] == q
+        for d in uniq:
+            m = hit & (day == d)
+            if m.sum() < min_obs:
+                continue
+            c = float(np.corrcoef(ra[m], rb[i[m]])[0, 1])
+            if c > best[int(d)][1]:
+                best[int(d)] = (lag, c)
+    out = []
+    for d in uniq:
+        lag, c = best[int(d)]
+        date = dt.date(1970, 1, 1) + dt.timedelta(days=int(d))
+        if lag is not None and date.weekday() < 5:
+            out.append((date.isoformat(), lag, c))
+    return out
+
+
+def lag_transitions(daily: list[tuple[str, int, float]]) -> list[tuple[str, int]]:
+    """Dates on which the best lag changes (first date and every change)."""
+    out: list[tuple[str, int]] = []
+    for d, lag, _c in daily:
+        if not out or out[-1][1] != lag:
+            out.append((d, lag))
+    return out

@@ -2,7 +2,14 @@ import numpy as np
 import pytest
 
 from rizalgo.core.types import Daily
-from rizalgo.portfolio.build import Component, build, clusters, correlation, loss_stress_factor, marginal
+from rizalgo.portfolio.build import (
+    Component,
+    build,
+    clusters,
+    correlation,
+    loss_stress_factor,
+    marginal,
+)
 
 
 def comp(name, ret, sr=1.0):
