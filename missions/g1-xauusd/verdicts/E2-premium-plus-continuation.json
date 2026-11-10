@@ -1,0 +1,224 @@
+{
+ "name": "E2-premium-plus-continuation",
+ "mission": "g1-xauusd",
+ "strategy": "g1_e2_premium_plus_continuation",
+ "params": {
+  "members": [
+   [
+    "f4_release4",
+    {
+     "mode": "evday",
+     "ev": "cpi_fomc",
+     "w": 15,
+     "hold_h": 2.0,
+     "dir": 1,
+     "min_z": 0.0,
+     "trend_h": 0.0,
+     "trend_agree": 0,
+     "eur_agree": 0,
+     "eur_min_z": 0.5,
+     "pre_h": 24.0,
+     "pre_exit_min": 15.0,
+     "side": 1,
+     "day_dir": 1,
+     "ann_vol": 0.1,
+     "years": null,
+     "start_L": 19.0,
+     "end_L": 40.5
+    },
+    0.4217,
+    "15m"
+   ],
+   [
+    "event",
+    {
+     "setup": "f5_meta2",
+     "atr_len": 14,
+     "stop_atr": 1.5,
+     "target_r": 0.0,
+     "max_hold_bars": 0,
+     "flat_hour": 14.0,
+     "flat_tz": "America/New_York",
+     "max_trades_per_day": 2,
+     "risk_frac": 0.005,
+     "cooldown_bars": 0,
+     "breakeven_at_r": 0.0,
+     "entry_ttl": 1,
+     "max_leverage": 20.0,
+     "families": [
+      "pd",
+      "pw",
+      "pm",
+      "orb",
+      "rn10",
+      "rn20",
+      "rn50",
+      "rn100"
+     ],
+     "max_prior": 3,
+     "sess_lo": 0.0,
+     "sess_hi": 16.5,
+     "stop_k": 1.0,
+     "model": "rule",
+     "gate_feat": null,
+     "gate_frac": 0.5,
+     "feat": [
+      "break",
+      "flags",
+      "time",
+      "vol",
+      "level",
+      "trend",
+      "xasset",
+      "hist"
+     ],
+     "drop_dir": true,
+     "label": "netR",
+     "big_thr": 0.5,
+     "perf_n": 50,
+     "shuffle_seed": null,
+     "clip_lo": -2.0,
+     "clip_hi": 2.0,
+     "n_est": 120,
+     "lr": 0.03,
+     "leaves": 4,
+     "min_child": 60,
+     "colsample": 0.7,
+     "reg_lambda": 10.0,
+     "alpha": 300.0,
+     "seed": 7,
+     "retrain_months": 3,
+     "min_train": 600,
+     "max_train": 0,
+     "pred_start": "2017-01-01",
+     "top_frac": 0.25,
+     "hist_n": 400,
+     "min_hist": 60,
+     "min_score": null,
+     "rule_feat": "har_over_atrd",
+     "rule_sign": 1.0
+    },
+    0.5783,
+    "15m"
+   ]
+  ]
+ },
+ "symbols": [
+  "XAUUSD"
+ ],
+ "freq": "15m",
+ "config_hash": "fbf964f630d52ab0",
+ "standard_version": "1.1.1",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": -0.6339091256668858,
+    "placebo_max_sr": 0.5404211162284792,
+    "timing_p": 0.047619047619047616,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_1x": 4.9359538443370714e-05,
+    "mean_ret_1.5x": 3.77339649051807e-05,
+    "mean_ret_2x": 2.806372142383957e-05,
+    "mean_ret_optimistic": 4.9359538443370714e-05,
+    "breakeven_cost_mult": 3.317804402531321
+   },
+   "notes": []
+  },
+  "G3": {
+   "gate": "G3",
+   "status": "fail",
+   "metrics": {
+    "window_days": 644,
+    "sharpe_annual_raw": 0.6309729552147852,
+    "average_exposure": 0.02369599748281492,
+    "sharpe_annual_timing_only": 0.5488060180352623,
+    "static_return_annual": 0.001658095165076101,
+    "timing_return_annual": 0.01107468084249979,
+    "sharpe_se_annual": 0.6358801722881327,
+    "confirmation_looks_charged": 8.0,
+    "deflated_sharpe": 0.27462890955731023,
+    "psr_vs_zero": 0.8053916453636025,
+    "trimmed_sharpe_positive": false
+   },
+   "notes": [
+    "profit depends on the best 1% of days"
+   ]
+  },
+  "G4": {
+   "gate": "G4",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "selection used discovery data only; the confirmation window is the out-of-sample test"
+   ]
+  },
+  "G5": {
+   "gate": "G5",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_delay": 5.79182932944771e-05,
+    "mean_ret_slippage": 4.622875391164793e-05,
+    "mean_ret_missed_trades": 4.983445560681956e-05,
+    "fails": 0
+   },
+   "notes": []
+  },
+  "G6": {
+   "gate": "G6",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "lockbox not opened"
+   ]
+  }
+ },
+ "stats": {
+  "holdout": true,
+  "n_days": 644,
+  "n_trades": 228,
+  "ppy": 257.95978668204094,
+  "sr_ann": 0.6309729552147852,
+  "sr_full_dev": 1.1228899179956853,
+  "mean_ret": 4.9359538443370714e-05,
+  "g1_ok": true,
+  "placebo_mean_sr": -0.6339091256668858,
+  "timing_p": 0.047619047619047616,
+  "g2_ok": true,
+  "breakeven_cost_mult": 3.317804402531321,
+  "thin": false,
+  "dsr": 0.27462890955731023,
+  "psr0": 0.8053916453636025,
+  "trim_ok": false,
+  "n_used": 8.0,
+  "avg_exposure": 0.02369599748281492,
+  "sr_resid": 0.5488060180352623,
+  "sr_se_ann": 0.6358801722881327,
+  "has_grid": false,
+  "pbo": null,
+  "median_oos_sr": 0.5488060180352623,
+  "g5_fails": 0,
+  "n_selections": 8.0,
+  "selection_bias_sr": 0.9299415611971416,
+  "shrunk_sr": 0.0
+ },
+ "verdict": {
+  "label": "REJECT",
+  "grade": "F",
+  "planning_sharpe": 0.0,
+  "reasons": [
+   "no statistical evidence of an edge (G3)"
+  ]
+ },
+ "created": "2026-11-10T15:53:45Z"
+}
