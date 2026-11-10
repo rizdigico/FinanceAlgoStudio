@@ -51,7 +51,14 @@ from rizalgo.data._http import Backoff, PoliteGate, ThrottleStop, fetch, make_cl
 BASE_URL = "https://datafeed.dukascopy.com/datafeed"
 SIDES = ("BID", "ASK")
 RECORD = np.dtype(
-    [("t", ">i4"), ("open", ">i4"), ("close", ">i4"), ("low", ">i4"), ("high", ">i4"), ("vol", ">f4")]
+    [
+        ("t", ">i4"),
+        ("open", ">i4"),
+        ("close", ">i4"),
+        ("low", ">i4"),
+        ("high", ">i4"),
+        ("vol", ">f4"),
+    ]
 )
 EMPTY_MARKER_MIN_AGE_DAYS = 3
 _EPOCH = dt.date(1970, 1, 1)
@@ -358,17 +365,22 @@ def download(
                 todo: list[tuple[dt.date, str]] = []
                 for day in _month_days(year, month, d0, d1, skip_saturdays):
                     for side in SIDES:
-                        if cache_path(vs, day, side).exists() or empty_marker(vs, day, side).exists():
+                        if (
+                            cache_path(vs, day, side).exists()
+                            or empty_marker(vs, day, side).exists()
+                        ):
                             stats["cached"] += 1
                         else:
                             todo.append((day, side))
                 m0 = time.monotonic()
                 got = empty = failed = 0
                 if todo:
-                    results = pool.map(
-                        lambda job: _fetch_day(client, backoff, vs, job[0], job[1], today, gate),
-                        todo,
-                    )
+
+                    def one(job):
+                        return _fetch_day(client, backoff, vs, job[0], job[1], today, gate)
+
+                    # polite mode: lazy, strictly sequential, stops at the first ThrottleStop
+                    results = map(one, todo) if polite else pool.map(one, todo)
                     try:
                         for outcome, nbytes, tries in results:
                             stats["retries"] += tries - 1

@@ -302,8 +302,8 @@ def run_path(
     n_obs = ret.shape[0]
     k = 0
     if lazy:
-        np.random.seed(path_seed)
-        k = np.random.randint(0, n_obs)
+        np.random.seed(path_seed)  # noqa: NPY002 - numba kernels cannot use Generator objects
+        k = np.random.randint(0, n_obs)  # noqa: NPY002 - numba kernels cannot use Generator objects
 
     fees_gross = fees[F_EVAL]
     if n_eval > 0:
@@ -358,8 +358,8 @@ def run_path(
             break
         if lazy:
             if t > 0:
-                if np.random.random() < p_new:
-                    k = np.random.randint(0, n_obs)
+                if np.random.random() < p_new:  # noqa: NPY002 - numba kernels cannot use Generator objects
+                    k = np.random.randint(0, n_obs)  # noqa: NPY002 - numba kernels cannot use Generator objects
                 else:
                     k += 1
                     if k >= n_obs:
@@ -716,13 +716,13 @@ def path_seed(seed, p):
 def bootstrap_path(n_obs, n_days, mean_block, seed, p):
     """Day indices that path ``p`` of ``run_paths`` resamples (stationary bootstrap)."""
     idx = np.empty(n_days, dtype=np.int64)
-    np.random.seed(path_seed(seed, p))
+    np.random.seed(path_seed(seed, p))  # noqa: NPY002 - numba kernels cannot use Generator objects
     p_new = 1.0 / mean_block
-    k = np.random.randint(0, n_obs)
+    k = np.random.randint(0, n_obs)  # noqa: NPY002 - numba kernels cannot use Generator objects
     for t in range(n_days):
         if t > 0:
-            if np.random.random() < p_new:
-                k = np.random.randint(0, n_obs)
+            if np.random.random() < p_new:  # noqa: NPY002 - numba kernels cannot use Generator objects
+                k = np.random.randint(0, n_obs)  # noqa: NPY002 - numba kernels cannot use Generator objects
             else:
                 k += 1
                 if k >= n_obs:

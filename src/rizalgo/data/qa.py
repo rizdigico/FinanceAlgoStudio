@@ -151,7 +151,9 @@ def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None)
     n_inc = int(incons.sum())
     st["ohlc_inconsistent_bars"] = n_inc
     if n_inc:
-        msg = f"{n_inc} bars with inconsistent OHLC ({_pct(n_inc / m)}, first {_iso(ts[incons][0])})"
+        msg = (
+            f"{n_inc} bars with inconsistent OHLC ({_pct(n_inc / m)}, first {_iso(ts[incons][0])})"
+        )
         if n_inc / m > OHLC_TOLERANCE:
             rep.error(msg + f" exceeds tolerance {_pct(OHLC_TOLERANCE)}")
         else:
@@ -209,8 +211,10 @@ def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None)
     day = ts // NS_PER_DAY
     starts = np.concatenate(([0], np.flatnonzero(day[1:] != day[:-1]) + 1))
     day_ids = day[starts]
-    daily = pl.DataFrame({"day": day, "mid": mid_ok}).group_by("day", maintain_order=True).agg(
-        pl.col("mid").drop_nans().median()
+    daily = (
+        pl.DataFrame({"day": day, "mid": mid_ok})
+        .group_by("day", maintain_order=True)
+        .agg(pl.col("mid").drop_nans().median())
     )
     dmed = daily["mid"].to_numpy().astype(np.float64)
     st["days_with_data"] = int(len(day_ids))

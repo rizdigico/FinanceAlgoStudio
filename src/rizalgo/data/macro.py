@@ -31,7 +31,11 @@ def parse_fred_csv(data: bytes, series_id: str) -> pl.DataFrame:
     d, v = raw.columns[0], raw.columns[1]
     return raw.select(
         pl.col(d).str.to_date("%Y-%m-%d").alias("date"),
-        pl.col(v).str.strip_chars().replace(".", None).cast(pl.Float64, strict=False).alias("value"),
+        pl.col(v)
+        .str.strip_chars()
+        .replace(".", None)
+        .cast(pl.Float64, strict=False)
+        .alias("value"),
     ).sort("date")
 
 
@@ -48,7 +52,9 @@ def fred(series_id: str, refresh: bool = False) -> pl.DataFrame:
     if refresh or not path.exists():
         client = make_client(max_connections=1, read_timeout=60.0)
         try:
-            res = fetch(client, FRED_CSV.format(series_id=series_id), Backoff(base=1.0, cap=30.0), 4)
+            res = fetch(
+                client, FRED_CSV.format(series_id=series_id), Backoff(base=1.0, cap=30.0), 4
+            )
         finally:
             client.close()
         if not res.ok or not res.body.strip():

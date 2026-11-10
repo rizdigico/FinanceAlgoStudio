@@ -163,12 +163,31 @@ def write_bars(symbol: str, df: pl.DataFrame) -> int:
     return total
 
 
+def replace_range(symbol: str, frame: pl.DataFrame) -> int:
+    """Write ``frame`` into the store, first deleting every stored row inside its [min, max] ts.
+
+    Unlike ``store.write_bars`` (which only replaces equal timestamps) this makes a period
+    authoritative: rows of another vendor inside the same time range cannot linger beside it.
+    Returns the number of rows written for ``frame``.
+    """
+    frame = normalise_frame(frame)
+    if frame.is_empty():
+        return 0
+    lo, hi = frame["ts"].min(), frame["ts"].max()
+    for (year,), part in frame.group_by(pl.col("ts").dt.year(), maintain_order=True):
+        path = symbol_dir(symbol) / f"{int(year)}.parquet"
+        if path.exists():
+            old = pl.read_parquet(path).select(COLUMNS).cast(SCHEMA)
+            old = old.filter((pl.col("ts") < lo) | (pl.col("ts") > hi))
+            part = pl.concat([old, part.select(COLUMNS)]).sort("ts")
+        _atomic_write(part.select(COLUMNS), path)
+    return frame.height
+
+
 # --------------------------------------------------------------------------- read
 
 
-def read_frame(
-    symbol: str, start_ns: int | None = None, end_ns: int | None = None
-) -> pl.DataFrame:
+def read_frame(symbol: str, start_ns: int | None = None, end_ns: int | None = None) -> pl.DataFrame:
     """Raw stored 1-minute rows in [start_ns, end_ns). NO lockbox gate: internal use only
 
     (QA, manifests, ingestion). Research code must go through :func:`load_bars`.

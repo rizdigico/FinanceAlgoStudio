@@ -1,8 +1,8 @@
 # RVS-1: the lab's validation standard. Thresholds are PROVISIONAL until mission M0
 # (calibration) has measured the standard's error rates; after that they are frozen and any
 # change needs a version bump and a written reason in docs/VALIDATION_STANDARD.md.
-version: "1.0-provisional"
-frozen: false
+version: "1.0"
+frozen: true
 
 lockbox:
   # Sealed holdout. One global date so every instrument and every portfolio shares it.

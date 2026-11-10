@@ -7,6 +7,7 @@ docs/CALIBRATION_REPORT.md, and the chosen thresholds into configs/validation.ya
 from __future__ import annotations
 
 import copy
+import gzip
 import json
 import re
 import time
@@ -199,6 +200,10 @@ def write_report(rows, summary, table, chosen, meta) -> str:
           "- Planted leaks caught by G1: 100%.",
           f"- Planted Sharpe ≥ 1.5 with ≥ {meta['long_years']:g} years accepted: at least "
           f"{_pct(TARGETS['power_sr15_5y'])}.",
+          "", "## Scope", "",
+          "This calibration covers only the instruments and history length listed at the top. "
+          "Re-run `riz calibrate` when other asset classes or longer histories are on disk. If "
+          "the chosen thresholds change, that is a new version of the standard.",
           "", "## How to read this", "",
           "- A planted edge is an external signal with a known average net Sharpe on this data. "
           "Individual cases draw a random window and random signal noise, so their realised "
@@ -258,7 +263,7 @@ def run(quick: bool = False, n_jobs: int = 4, symbols: list[str] | None = None,
     out = missions_dir() / "M0-calibration"
     out.mkdir(parents=True, exist_ok=True)
     tag = "quick" if quick else "full"
-    (out / f"results-{tag}.json").write_text(json.dumps(
+    _write_gz(out / f"results-{tag}.json.gz", json.dumps(
         {"meta": meta, "rows": rows, "sweep": table}, default=_default))  # fmt: skip
     if errors:
         (out / f"errors-{tag}.json").write_text(json.dumps(errors[:50], default=_default, indent=1))
@@ -271,9 +276,33 @@ def run(quick: bool = False, n_jobs: int = 4, symbols: list[str] | None = None,
     return report
 
 
+def _write_gz(path, text: str) -> None:
+    with gzip.open(path, "wt") as f:
+        f.write(text)
+
+
 def _default(o):
     if isinstance(o, np.generic):
         return o.item()
     if isinstance(o, tuple):
         return list(o)
     return str(o)
+
+
+def freeze_from_results(tag: str = "full") -> str:
+    """Rebuild the report from saved rows, write it to docs/, and freeze the thresholds."""
+    out = missions_dir() / "M0-calibration"
+    with gzip.open(out / f"results-{tag}.json.gz", "rt") as f:
+        saved = json.load(f)
+    meta = saved["meta"]
+    good = [r for r in saved["rows"] if r.get("label") != "ERROR"]
+    for r in good:  # JSON turned the planted-cell key parts into plain numbers already
+        r["target_sr"] = None if r.get("target_sr") is None else float(r["target_sr"])
+    long_years = meta.get("long_years", min(5.0, meta["years_full"]))
+    chosen, table = sweep(good, validation_config(), long_years)
+    meta["long_years"] = long_years
+    meta["targets_met"] = any(t["meets_targets"] for t in table)
+    report = write_report(good, cal.summarise(good, chosen), table, chosen, meta)
+    (repo_root() / "docs" / "CALIBRATION_REPORT.md").write_text(report)
+    _freeze(chosen, "1.0")
+    return report
