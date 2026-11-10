@@ -87,7 +87,20 @@ from rizalgo.data._http import PoliteGate, ThrottleStop, make_client
 BASE = "https://www.histdata.com"
 POST_URL = f"{BASE}/get.php"
 RULE_CUTOVER_YEAR = 2019  # first year whose stamps follow the European clock change dates
-RULE_VERSION = "tz2"  # bump when the stamp -> UTC conversion changes: forces a re-ingest from cache
+RULE_VERSION = "tz2.q1"  # bump when stamp conversion or quarantine changes: re-ingests from cache
+
+# Known vendor defects: rows of a pair inside [start, end) UTC are dropped at ingestion (and the
+# gap is reported by the QA gap check) instead of being stored as if they were that instrument.
+QUARANTINE: dict[str, list[tuple[str, str, str]]] = {
+    "GRXEUR": [
+        (
+            "2020-06-15 06:00:00",
+            "2023-12-03 23:03:00",
+            "GRXEUR (DAX 30) carries Euro Stoxx 50 level prices (about 3,000-4,400 instead of "
+            "11,000-17,000; jumps x0.256 on 2020-06-15 06:00 UTC and x3.71 on 2023-12-03 23:03 UTC)",
+        )
+    ],
+}
 MIN_DELAY = 2.5
 FINAL_MARGIN_DAYS = 2  # a period fetched fewer than this many days after it ended is re-fetched
 MAX_CONSECUTIVE_FAILURES = 5
@@ -358,6 +371,11 @@ def ingest_zip(symbol: str, body: bytes, start: dt.date, end: dt.date, year: int
     lo = dt.datetime(start.year, start.month, start.day, tzinfo=dt.UTC)
     hi = dt.datetime(end.year, end.month, end.day, tzinfo=dt.UTC) + dt.timedelta(days=1)
     frame = frame.filter((pl.col("ts") >= lo) & (pl.col("ts") < hi))
+    pair = _cfg.instrument(symbol).vendor_symbol
+    for q0, q1, _why in QUARANTINE.get(pair, []):
+        a = dt.datetime.fromisoformat(q0).replace(tzinfo=dt.UTC)
+        b = dt.datetime.fromisoformat(q1).replace(tzinfo=dt.UTC)
+        frame = frame.filter((pl.col("ts") < a) | (pl.col("ts") >= b))
     return store.replace_range(symbol, frame)
 
 

@@ -248,84 +248,70 @@ files:
     bytes: 4195860
     first_ts: '2015-01-02T07:00:00Z'
     last_ts: '2015-12-30T20:58:00Z'
-    mtime_ns: 1794313145859926144
+    mtime_ns: 1794313367691939330
     rows: 211996
     sha256: 40e6fdab0bc84dac9c7b4d453f50b40bd71f84f670479fa00ef0a5f65f8c3104
   bars/DE40/1m/2016.parquet:
     bytes: 4063034
     first_ts: '2016-01-04T07:00:00Z'
     last_ts: '2016-12-30T20:58:00Z'
-    mtime_ns: 1794313146255926168
+    mtime_ns: 1794313368131939357
     rows: 213764
     sha256: 67cc3b805d69da776a14f6a27f7524ae1bd69477572d33e53f06e6d2beed4c1c
   bars/DE40/1m/2017.parquet:
     bytes: 3524572
     first_ts: '2017-01-02T07:01:00Z'
     last_ts: '2017-12-29T20:58:00Z'
-    mtime_ns: 1794313146715926195
+    mtime_ns: 1794313368615939385
     rows: 206648
     sha256: fc8a83851c1c9a497d8e709fce4369bf2785aefdca28cb35c7bc8696317cd046
   bars/DE40/1m/2018.parquet:
     bytes: 4052230
     first_ts: '2018-01-02T07:01:00Z'
     last_ts: '2018-12-28T21:13:00Z'
-    mtime_ns: 1794313147315926231
+    mtime_ns: 1794313369079939413
     rows: 213273
     sha256: 6c1faf9e48ab8378cf0f1631977614d36034c6a5ed49664be8ba581436ae0093
   bars/DE40/1m/2019.parquet:
     bytes: 6573224
     first_ts: '2019-01-01T23:03:00Z'
     last_ts: '2019-12-31T18:11:00Z'
-    mtime_ns: 1794313148151926280
+    mtime_ns: 1794313369835939458
     rows: 325977
     sha256: fae4f4ddd23019827bf676a94ed52b320423715123b1883e32ee39e6ccfb39ee
   bars/DE40/1m/2020.parquet:
-    bytes: 6398349
+    bytes: 4022726
     first_ts: '2020-01-01T23:04:00Z'
-    last_ts: '2020-12-31T20:58:00Z'
-    mtime_ns: 1794313148723926314
-    rows: 259840
-    sha256: 71ce00a7b031f43a27fdcaacaff732fa065a12b2ef6c30efa9824336f5d30300
-  bars/DE40/1m/2021.parquet:
-    bytes: 4083727
-    first_ts: '2021-01-04T07:00:00Z'
-    last_ts: '2021-12-31T20:58:00Z'
-    mtime_ns: 1794313149071926335
-    rows: 187516
-    sha256: 3c279f1410b7cdf92c94feba1eb16f472aec687200a7b8b77d29816d862debbc
-  bars/DE40/1m/2022.parquet:
-    bytes: 4531816
-    first_ts: '2022-01-03T07:00:00Z'
-    last_ts: '2022-12-30T20:58:00Z'
-    mtime_ns: 1794313149543926363
-    rows: 205728
-    sha256: 6b8537c136fd994adf6511655ce58bbaca8cc944d3a21051d8b3847e9f5eb742
+    last_ts: '2020-06-12T20:14:00Z'
+    mtime_ns: 1794313370251939483
+    rows: 151833
+    sha256: 17615922d74f6c33832f63901314e85eadb68e6103c5263a2ae1854b49e1aed6
   bars/DE40/1m/2023.parquet:
-    bytes: 3238306
-    first_ts: '2023-01-02T07:00:00Z'
+    bytes: 528448
+    first_ts: '2023-12-03T23:03:00Z'
     last_ts: '2023-12-29T20:57:00Z'
-    mtime_ns: 1794313149735926374
-    rows: 159626
-    sha256: 250b453409973a70dabeadf62df29951e92774f8eddad4a7db19381a89bf403e
+    mtime_ns: 1794313370675939508
+    rows: 23170
+    sha256: ebc79f7e2eb2ce1e4c118d5b1b1c6062f2b146bae802eb4e900dd187c4b538fd
   bars/DE40/1m/2024.parquet:
     bytes: 8367397
     first_ts: '2024-01-01T23:05:00Z'
     last_ts: '2024-12-31T20:57:00Z'
-    mtime_ns: 1794313150603926426
+    mtime_ns: 1794313371323939546
     rows: 332439
     sha256: 67976ed63d0eb9d3ac0a81d5b00192d9c68619d6887e8154a0bc38739373afc6
   bars/DE40/1m/2025.parquet:
     bytes: 8804271
     first_ts: '2025-01-01T23:02:00Z'
     last_ts: '2025-12-31T20:57:00Z'
-    mtime_ns: 1794313151227926463
+    mtime_ns: 1794313371955939584
     rows: 335844
     sha256: 8b1efc33870cd147c3ef29bece4997323a62a9720cd09359c1c4c2c093303bf9
   bars/DE40/1m/2026.parquet:
     bytes: 7721660
     first_ts: '2026-01-01T23:02:00Z'
     last_ts: '2026-11-06T20:58:00Z'
-    mtime_ns: 1794313156879926799
+    mtime_ns: 1794313377459939911
     rows: 290745
     sha256: 94959563fd19b2fc0138bfc33e1872744b4f407491472294d5fb0facd16736bb
   bars/DOGEUSDT/1m/2020.parquet:
@@ -1294,7 +1280,7 @@ files:
     mtime_ns: 1794309739323723649
     rows: 7472
     sha256: e1179271930b3a1b943ce7fe6556eb82c75342f5a5d35be475bfbc486c69aee7
-generated_utc: '2026-11-10T12:19:42Z'
+generated_utc: '2026-11-10T12:22:57Z'
 note: sha256 of every stored parquet file; vendor data itself is not in git
 symbols:
   ADAUSDT:
@@ -1328,11 +1314,11 @@ symbols:
     last_ts: '2026-11-09T23:59:00Z'
     rows: 3605760
   DE40:
-    bytes: 65554446
-    files: 12
+    bytes: 51853422
+    files: 10
     first_ts: '2015-01-02T07:00:00Z'
     last_ts: '2026-11-06T20:58:00Z'
-    rows: 2943396
+    rows: 2305689
   DOGEUSDT:
     bytes: 82207402
     files: 7

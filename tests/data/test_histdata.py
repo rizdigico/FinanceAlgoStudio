@@ -122,6 +122,22 @@ def test_the_two_rules_differ_only_between_the_us_and_eu_clock_changes():
         histdata.parse_csv(gap, "est")
 
 
+def test_known_vendor_defect_rows_are_quarantined_at_ingestion(data_env, monkeypatch):
+    patch_instruments(
+        monkeypatch, DE40={"vendor": "histdata", "bid_ask": False, "vendor_symbol": "GRXEUR"}
+    )
+    csv = (
+        "20200612 170000;12000;12010;11990;12005;0\n"  # before the defect: kept
+        "20200616 090000;3300;3301;3299;3300;0\n"  # Euro Stoxx level prices: dropped
+        "20231204 090000;16500;16510;16490;16505;0\n"  # after: kept
+    )
+    n = histdata.ingest_zip("DE40", zip_of(csv), dt.date(2015, 1, 1), dt.date(2026, 1, 1), 2020)
+    assert n == 2
+    got = store.read_frame("DE40")
+    assert got["bid_close"].to_list() == [12005.0, 16505.0]
+    assert histdata.QUARANTINE["GRXEUR"][0][2].startswith("GRXEUR (DAX 30) carries Euro Stoxx")
+
+
 def test_bid_goes_to_both_sides_and_volume_is_zero():
     df = histdata.parse_csv(CSV.encode(), "eu")
     for c in ("open", "high", "low", "close"):
