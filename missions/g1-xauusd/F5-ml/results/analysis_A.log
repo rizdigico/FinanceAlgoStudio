@@ -1,0 +1,79 @@
+A1_baselines {"max_trades_per_day": 2, "model": "none"} proxy -0.039 engine -0.051 pct 0.0
+A1_baselines {"max_trades_per_day": 1, "model": "none"} proxy 0.084 engine 0.07 pct 0.0
+A1_baselines {"model": "rand", "seed": 1, "top_frac": 0.3333333333333333} proxy -0.033 engine -0.054 pct 77.0
+A1_baselines {"model": "rand", "seed": 2, "top_frac": 0.3333333333333333} proxy -0.087 engine -0.085 pct 72.0
+A1_baselines {"model": "rand", "seed": 3, "top_frac": 0.3333333333333333} proxy -0.262 engine -0.283 pct 61.3
+A1_baselines {"model": "rand", "seed": 4, "top_frac": 0.3333333333333333} proxy -0.435 engine -0.44 pct 41.7
+A1_baselines {"model": "rand", "seed": 5, "top_frac": 0.3333333333333333} proxy 0.216 engine 0.203 pct 93.3
+A1_baselines {"model": "rand", "seed": 6, "top_frac": 0.3333333333333333} proxy -0.77 engine -0.777 pct 12.0
+A1_baselines {"model": "rand", "seed": 7, "top_frac": 0.3333333333333333} proxy 0.001 engine -0.007 pct 80.7
+A1_baselines {"model": "rand", "seed": 8, "top_frac": 0.3333333333333333} proxy -0.271 engine -0.271 pct 53.3
+A1_baselines {"model": "rand", "seed": 9, "top_frac": 0.3333333333333333} proxy -0.586 engine -0.608 pct 22.7
+A1_baselines {"model": "rand", "seed": 10, "top_frac": 0.3333333333333333} proxy -0.174 engine -0.183 pct 66.3
+A1_baselines {"model": "rand", "seed": 11, "top_frac": 0.3333333333333333} proxy -0.096 engine -0.104 pct 73.7
+A1_baselines {"model": "rand", "seed": 12, "top_frac": 0.3333333333333333} proxy 0.26 engine 0.234 pct 94.3
+A1_baselines {"model": "rule", "rule_feat": "pd_range_atrd", "rule_sign": 1.0, "top_frac": 0.3333333333 proxy -0.348 engine -0.367 pct 44.0
+A1_baselines {"model": "rule", "rule_feat": "volrank_20d", "rule_sign": 1.0, "top_frac": 0.333333333333 proxy -1.27 engine -1.265 pct 0.7
+A1_baselines {"model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_frac": 0.3333333333 proxy 0.515 engine 0.496 pct 97.0
+A1_baselines {"model": "rule", "rule_feat": "exc_max", "rule_sign": 1.0, "top_frac": 0.3333333333333333 proxy -1.048 engine -1.054 pct 2.0
+A2_ml {"model": "lgbm_reg", "top_frac": 0.2} proxy -0.771 engine -0.798 pct 16.0
+A2_ml {"model": "lgbm_reg", "top_frac": 0.3333333333333333} proxy -0.832 engine -0.861 pct 10.3
+A2_ml {"model": "lgbm_reg", "top_frac": 0.5} proxy -0.461 engine -0.496 pct 35.0
+A2_ml {"model": "lgbm_clf", "top_frac": 0.3333333333333333} proxy -1.198 engine -1.217 pct 0.7
+A2_ml {"model": "ridge", "top_frac": 0.3333333333333333} proxy -0.816 engine -0.851 pct 7.0
+A2_ml {"model": "logit", "top_frac": 0.3333333333333333} proxy -0.736 engine -0.754 pct 11.0
+A2_ml {"label": "rankR", "model": "lgbm_reg", "top_frac": 0.3333333333333333} proxy -0.38 engine -0.401 pct 47.0
+A2_ml {"feat": ["break", "flags", "time", "vol", "level", "trend", "hist"], "model": "lgbm_reg", proxy -0.975 engine -1.022 pct 3.7
+A2_ml {"feat": ["break", "flags", "time", "vol", "level", "trend", "xasset"], "model": "lgbm_reg proxy -0.657 engine -0.694 pct 15.7
+A2_ml {"feat": ["break", "flags", "time", "vol"], "model": "lgbm_reg", "top_frac": 0.33333333333 proxy -0.428 engine -0.45 pct 31.7
+A2_ml {"feat": ["time", "vol"], "model": "lgbm_reg", "top_frac": 0.3333333333333333} proxy -0.322 engine -0.343 pct 41.7
+A2_ml {"families": ["pd", "pw", "pm", "orb"], "model": "lgbm_reg", "top_frac": 0.333333333333333 proxy -0.814 engine -0.843 pct 15.0
+A2_ml {"families": ["rn10", "rn20", "rn50", "rn100"], "model": "lgbm_reg", "top_frac": 0.3333333 proxy -0.812 engine -0.832 pct 12.3
+A2_ml {"model": "lgbm_reg", "sess_hi": 5.5, "sess_lo": 3.0, "top_frac": 0.3333333333333333} proxy -0.96 engine -0.997 pct 1.3
+A2_ml {"families": ["pd", "pw", "pm", "rn10", "rn20", "rn50", "rn100"], "max_prior": 0, "model": proxy -0.359 engine -0.368 pct 15.3
+A2_ml {"model": "lgbm_reg", "stop_k": 0.5, "top_frac": 0.3333333333333333} proxy -0.559 engine -0.585 pct 35.3
+A2_ml {"model": "lgbm_reg", "stop_k": 2.0, "top_frac": 0.3333333333333333} proxy -1.036 engine -1.063 pct 1.7
+A2_ml {"model": "lgbm_reg", "retrain_months": 6, "top_frac": 0.3333333333333333} proxy -0.475 engine -0.502 pct 36.3
+A2_ml {"max_train": 3000, "model": "lgbm_reg", "top_frac": 0.3333333333333333} proxy -0.712 engine -0.739 pct 14.0
+C1_voltimed {"model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_frac": 0.2} proxy 0.573 engine 0.562 pct 98.0
+C1_voltimed {"model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_frac": 0.5} proxy 0.031 engine 0.016 pct 91.3
+C1_voltimed {"model": "range_lgbm", "top_frac": 0.3333333333333333} proxy 0.108 engine 0.095 pct 85.7
+C1_voltimed {"model": "range_ridge", "top_frac": 0.3333333333333333} proxy 0.075 engine 0.066 pct 84.0
+C1_voltimed {"model": "range_lgbm", "top_frac": 0.5} proxy -0.004 engine -0.015 pct 84.0
+C1_voltimed {"model": "range_lgbm", "top_frac": 0.2} proxy 0.212 engine 0.187 pct 83.7
+C1_voltimed {"gate_feat": "har_over_atrd", "gate_frac": 0.5, "model": "lgbm_reg", "top_frac": 0.5} proxy -0.529 engine -0.563 pct 25.3
+C1_voltimed {"gate_feat": "har_over_atrd", "gate_frac": 0.5, "model": "lgbm_clf", "top_frac": 0.5} proxy -0.742 engine -0.778 pct 11.7
+C1_voltimed {"model": "range_lgbm", "stop_k": 0.5, "top_frac": 0.3333333333333333} proxy -0.273 engine -0.285 pct 64.0
+C1_voltimed {"model": "range_lgbm", "stop_k": 1.5, "top_frac": 0.3333333333333333} proxy 0.1 engine 0.086 pct 77.3
+C1_voltimed {"model": "range_lgbm", "stop_k": 2.5, "top_frac": 0.3333333333333333} proxy 0.122 engine 0.108 pct 77.7
+C1_voltimed {"model": "range_lgbm", "target_r": 1.0, "top_frac": 0.3333333333333333} proxy 0.101 engine 0.091 pct 88.0
+C1_voltimed {"model": "range_lgbm", "target_r": 2.0, "top_frac": 0.3333333333333333} proxy 0.114 engine 0.1 pct 86.7
+C1_voltimed {"model": "range_lgbm", "target_r": 4.0, "top_frac": 0.3333333333333333} proxy 0.125 engine 0.111 pct 87.0
+E1_original {"model": "trail_perf", "perf_n": 30, "rule_sign": 1.0, "top_frac": 0.5} proxy -0.181 engine -0.193 pct 57.3
+E1_original {"model": "trail_perf", "perf_n": 100, "rule_sign": 1.0, "top_frac": 0.5} proxy -0.088 engine -0.094 pct 64.7
+E1_original {"label": "bigC", "model": "lgbm_clf", "top_frac": 0.3333333333333333} proxy -0.28 engine -0.31 pct 56.3
+E1_original {"label": "cont", "model": "lgbm_reg", "top_frac": 0.3333333333333333} proxy -1.046 engine -1.083 pct 5.3
+E1_original {"model": "twostage_lgbm", "top_frac": 0.3333333333333333} proxy -1.037 engine -1.08 pct 2.7
+E1_original {"model": "twostage_ridge", "top_frac": 0.3333333333333333} proxy -0.63 engine -0.668 pct 17.0
+E1_original {"flat_hour": 12.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.324 engine 0.509 pct 91.7
+E1_original {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.633 engine 0.717 pct 97.0
+F1_controls {"model": "lgbm_reg", "shuffle_seed": 1, "top_frac": 0.3333333333333333} proxy -0.724 engine -0.734 pct 15.3
+F1_controls {"model": "lgbm_reg", "shuffle_seed": 2, "top_frac": 0.3333333333333333} proxy -0.057 engine -0.066 pct 65.7
+F1_controls {"model": "lgbm_reg", "shuffle_seed": 3, "top_frac": 0.3333333333333333} proxy -0.186 engine -0.17 pct 59.0
+F1_controls {"leaves": 2, "min_child": 200, "model": "lgbm_reg", "n_est": 40, "top_frac": 0.3333333333 proxy -0.762 engine -0.797 pct 14.0
+F1_controls {"leaves": 8, "min_child": 30, "model": "lgbm_reg", "n_est": 300, "top_frac": 0.3333333333 proxy -0.583 engine -0.611 pct 23.0
+F1_controls {"model": "lgbm_reg", "seed": 11, "top_frac": 0.3333333333333333} proxy -0.464 engine -0.499 pct 32.0
+F1_controls {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.87 engine 0.943 pct 100.0
+F1_controls {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.338 engine 0.441 pct 92.7
+F1_controls {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": -1.0, "top proxy 0.225 engine 0.237 pct 84.3
+G1_pseudo_holdout {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.881 engine 0.939 pct 100.0
+G1_pseudo_holdout {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.634 engine 0.717 pct 99.7
+G1_pseudo_holdout {"flat_hour": 16.5, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.547 engine 0.496 pct 99.0
+G2_gate_surface {"flat_hour": 13.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.823 engine 0.767 pct 100.0
+G2_gate_surface {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.735 engine 0.715 pct 99.0
+G2_gate_surface {"flat_hour": 15.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.598 engine 0.582 pct 99.0
+G2_gate_surface {"flat_hour": 13.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.89 engine 0.948 pct 100.0
+G2_gate_surface {"flat_hour": 15.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.68 engine 0.731 pct 100.0
+G2_gate_surface {"flat_hour": 13.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.655 engine 0.727 pct 99.3
+G2_gate_surface {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.685 engine 0.746 pct 99.3
+G2_gate_surface {"flat_hour": 15.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.528 engine 0.506 pct 99.3

@@ -1,0 +1,359 @@
+[
+ {
+  "name": "CPI+FOMC, 19:00 -> 16:30",
+  "trades": 129,
+  "gross": 1.22,
+  "net_1x": 1.09,
+  "net_3x": 0.82,
+  "timing_1x": 1.03,
+  "sub": {
+   "2015-17": 0.95,
+   "2018-19": 1.14,
+   "2020-21": 1.03
+  },
+  "timing_ex_best5_days": 0.71,
+  "timing_ex_best1pct": -0.11,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 3.87,
+    "trades": 18
+   },
+   "2016": {
+    "pnl_pct": 2.39,
+    "trades": 19
+   },
+   "2017": {
+    "pnl_pct": 2.88,
+    "trades": 16
+   },
+   "2018": {
+    "pnl_pct": 7.22,
+    "trades": 20
+   },
+   "2019": {
+    "pnl_pct": 0.79,
+    "trades": 19
+   },
+   "2020": {
+    "pnl_pct": 3.41,
+    "trades": 17
+   },
+   "2021": {
+    "pnl_pct": 2.32,
+    "trades": 20
+   }
+  },
+  "avg_trade_bps_of_capital": 17.7,
+  "win_rate": 0.636,
+  "random_days_null_mean": -0.13,
+  "random_days_null_sd": 0.37,
+  "pct_vs_random_days": 0.99975,
+  "max_dd": 0.0328
+ },
+ {
+  "name": "CPI only",
+  "trades": 81,
+  "gross": 1.09,
+  "net_1x": 0.99,
+  "net_3x": 0.78,
+  "timing_1x": 0.94,
+  "sub": {
+   "2015-17": 0.67,
+   "2018-19": 1.25,
+   "2020-21": 1.03
+  },
+  "timing_ex_best5_days": 0.56,
+  "timing_ex_best1pct": -0.48,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 1.72,
+    "trades": 11
+   },
+   "2016": {
+    "pnl_pct": -0.45,
+    "trades": 12
+   },
+   "2017": {
+    "pnl_pct": 3.74,
+    "trades": 11
+   },
+   "2018": {
+    "pnl_pct": 7.16,
+    "trades": 12
+   },
+   "2019": {
+    "pnl_pct": -0.03,
+    "trades": 12
+   },
+   "2020": {
+    "pnl_pct": 0.14,
+    "trades": 11
+   },
+   "2021": {
+    "pnl_pct": 3.93,
+    "trades": 12
+   }
+  },
+  "avg_trade_bps_of_capital": 20.0,
+  "win_rate": 0.642,
+  "random_days_null_mean": -0.1,
+  "random_days_null_sd": 0.37,
+  "pct_vs_random_days": 0.99855,
+  "max_dd": 0.0309
+ },
+ {
+  "name": "FOMC only",
+  "trades": 54,
+  "gross": 0.85,
+  "net_1x": 0.77,
+  "net_3x": 0.61,
+  "timing_1x": 0.73,
+  "sub": {
+   "2015-17": 1.01,
+   "2018-19": 0.38,
+   "2020-21": 0.6
+  },
+  "timing_ex_best5_days": 0.29,
+  "timing_ex_best1pct": -0.81,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 2.15,
+    "trades": 7
+   },
+   "2016": {
+    "pnl_pct": 4.06,
+    "trades": 8
+   },
+   "2017": {
+    "pnl_pct": 1.17,
+    "trades": 8
+   },
+   "2018": {
+    "pnl_pct": 0.06,
+    "trades": 8
+   },
+   "2019": {
+    "pnl_pct": 1.61,
+    "trades": 8
+   },
+   "2020": {
+    "pnl_pct": 4.01,
+    "trades": 7
+   },
+   "2021": {
+    "pnl_pct": -1.6,
+    "trades": 8
+   }
+  },
+  "avg_trade_bps_of_capital": 21.2,
+  "win_rate": 0.648,
+  "random_days_null_mean": -0.08,
+  "random_days_null_sd": 0.37,
+  "pct_vs_random_days": 0.98805,
+  "max_dd": 0.0222
+ },
+ {
+  "name": "CPI+FOMC, start 03:00",
+  "trades": 129,
+  "gross": 0.97,
+  "net_1x": 0.83,
+  "net_3x": 0.55,
+  "timing_1x": 0.79,
+  "sub": {
+   "2015-17": 0.61,
+   "2018-19": 0.88,
+   "2020-21": 1.02
+  },
+  "timing_ex_best5_days": 0.46,
+  "timing_ex_best1pct": -0.41,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 2.9,
+    "trades": 18
+   },
+   "2016": {
+    "pnl_pct": -0.02,
+    "trades": 19
+   },
+   "2017": {
+    "pnl_pct": 2.79,
+    "trades": 16
+   },
+   "2018": {
+    "pnl_pct": 6.94,
+    "trades": 20
+   },
+   "2019": {
+    "pnl_pct": -1.22,
+    "trades": 19
+   },
+   "2020": {
+    "pnl_pct": 2.38,
+    "trades": 17
+   },
+   "2021": {
+    "pnl_pct": 3.03,
+    "trades": 20
+   }
+  },
+  "avg_trade_bps_of_capital": 13.0,
+  "win_rate": 0.581,
+  "random_days_null_mean": -0.13,
+  "random_days_null_sd": 0.37,
+  "pct_vs_random_days": 0.995,
+  "max_dd": 0.0363
+ },
+ {
+  "name": "CPI+FOMC, start 00:00",
+  "trades": 129,
+  "gross": 1.14,
+  "net_1x": 1.01,
+  "net_3x": 0.73,
+  "timing_1x": 0.96,
+  "sub": {
+   "2015-17": 0.87,
+   "2018-19": 0.84,
+   "2020-21": 1.28
+  },
+  "timing_ex_best5_days": 0.64,
+  "timing_ex_best1pct": -0.2,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 3.32,
+    "trades": 18
+   },
+   "2016": {
+    "pnl_pct": 1.86,
+    "trades": 19
+   },
+   "2017": {
+    "pnl_pct": 2.95,
+    "trades": 16
+   },
+   "2018": {
+    "pnl_pct": 5.92,
+    "trades": 20
+   },
+   "2019": {
+    "pnl_pct": -0.32,
+    "trades": 19
+   },
+   "2020": {
+    "pnl_pct": 4.21,
+    "trades": 17
+   },
+   "2021": {
+    "pnl_pct": 2.51,
+    "trades": 20
+   }
+  },
+  "avg_trade_bps_of_capital": 15.8,
+  "win_rate": 0.612,
+  "random_days_null_mean": -0.13,
+  "random_days_null_sd": 0.37,
+  "pct_vs_random_days": 0.9992,
+  "max_dd": 0.0314
+ },
+ {
+  "name": "CPI+FOMC, 19:00 -> 12:00",
+  "trades": 129,
+  "gross": 1.37,
+  "net_1x": 1.21,
+  "net_3x": 0.87,
+  "timing_1x": 1.14,
+  "sub": {
+   "2015-17": 0.86,
+   "2018-19": 1.39,
+   "2020-21": 1.31
+  },
+  "timing_ex_best5_days": 0.82,
+  "timing_ex_best1pct": -0.03,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 1.94,
+    "trades": 18
+   },
+   "2016": {
+    "pnl_pct": 2.54,
+    "trades": 19
+   },
+   "2017": {
+    "pnl_pct": 1.82,
+    "trades": 16
+   },
+   "2018": {
+    "pnl_pct": 6.7,
+    "trades": 20
+   },
+   "2019": {
+    "pnl_pct": 0.86,
+    "trades": 19
+   },
+   "2020": {
+    "pnl_pct": 2.99,
+    "trades": 17
+   },
+   "2021": {
+    "pnl_pct": 3.17,
+    "trades": 20
+   }
+  },
+  "avg_trade_bps_of_capital": 15.5,
+  "win_rate": 0.636,
+  "random_days_null_mean": -0.13,
+  "random_days_null_sd": 0.37,
+  "pct_vs_random_days": 0.99995,
+  "max_dd": 0.0197
+ },
+ {
+  "name": "all tier 1 (incl NFP)",
+  "trades": 212,
+  "gross": 0.89,
+  "net_1x": 0.73,
+  "net_3x": 0.4,
+  "timing_1x": 0.66,
+  "sub": {
+   "2015-17": 0.71,
+   "2018-19": 0.65,
+   "2020-21": 0.58
+  },
+  "timing_ex_best5_days": 0.34,
+  "timing_ex_best1pct": -0.35,
+  "years_pnl_pct": {
+   "2015": {
+    "pnl_pct": 2.52,
+    "trades": 28
+   },
+   "2016": {
+    "pnl_pct": 4.87,
+    "trades": 31
+   },
+   "2017": {
+    "pnl_pct": 2.43,
+    "trades": 28
+   },
+   "2018": {
+    "pnl_pct": 6.63,
+    "trades": 32
+   },
+   "2019": {
+    "pnl_pct": -0.89,
+    "trades": 31
+   },
+   "2020": {
+    "pnl_pct": 2.32,
+    "trades": 31
+   },
+   "2021": {
+    "pnl_pct": 2.88,
+    "trades": 31
+   }
+  },
+  "avg_trade_bps_of_capital": 9.8,
+  "win_rate": 0.604,
+  "random_days_null_mean": -0.16,
+  "random_days_null_sd": 0.36,
+  "pct_vs_random_days": 0.9937,
+  "max_dd": 0.0535
+ }
+]

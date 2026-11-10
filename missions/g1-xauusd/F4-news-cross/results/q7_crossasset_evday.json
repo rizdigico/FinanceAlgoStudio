@@ -1,0 +1,90 @@
+{
+ "cpi_fomc": {
+  "gold": {
+   "n": 131,
+   "mean_bps": 21.8,
+   "random_weekdays_mean": 0.6,
+   "pct_of_random": 0.9987
+  },
+  "EURUSD": {
+   "n": 129,
+   "mean_bps": 3.6,
+   "random_weekdays_mean": -0.5,
+   "pct_of_random": 0.8363
+  },
+  "US500": {
+   "n": 131,
+   "mean_bps": 4.4,
+   "random_weekdays_mean": 6.5,
+   "pct_of_random": 0.4011
+  },
+  "corr_gold_EURUSD": 0.59,
+  "corr_gold_US500": 0.19
+ },
+ "cpi": {
+  "gold": {
+   "n": 82,
+   "mean_bps": 23.7,
+   "random_weekdays_mean": 0.4,
+   "pct_of_random": 0.9947
+  },
+  "EURUSD": {
+   "n": 81,
+   "mean_bps": 0.2,
+   "random_weekdays_mean": -0.4,
+   "pct_of_random": 0.553
+  },
+  "US500": {
+   "n": 82,
+   "mean_bps": 4.9,
+   "random_weekdays_mean": 6.5,
+   "pct_of_random": 0.4371
+  },
+  "corr_gold_EURUSD": 0.51,
+  "corr_gold_US500": 0.07
+ },
+ "fomc": {
+  "gold": {
+   "n": 55,
+   "mean_bps": 28.3,
+   "random_weekdays_mean": 0.7,
+   "pct_of_random": 0.9927
+  },
+  "EURUSD": {
+   "n": 54,
+   "mean_bps": 14.8,
+   "random_weekdays_mean": -0.4,
+   "pct_of_random": 0.9891
+  },
+  "US500": {
+   "n": 55,
+   "mean_bps": 4.6,
+   "random_weekdays_mean": 6.8,
+   "pct_of_random": 0.4317
+  },
+  "corr_gold_EURUSD": 0.74,
+  "corr_gold_US500": 0.37
+ },
+ "nfp": {
+  "gold": {
+   "n": 82,
+   "mean_bps": -2.7,
+   "random_weekdays_mean": 0.4,
+   "pct_of_random": 0.3662
+  },
+  "EURUSD": {
+   "n": 80,
+   "mean_bps": -5.0,
+   "random_weekdays_mean": -0.5,
+   "pct_of_random": 0.1953
+  },
+  "US500": {
+   "n": 82,
+   "mean_bps": 18.0,
+   "random_weekdays_mean": 6.5,
+   "pct_of_random": 0.8469
+  },
+  "corr_gold_EURUSD": 0.62,
+  "corr_gold_US500": 0.0
+ }
+}

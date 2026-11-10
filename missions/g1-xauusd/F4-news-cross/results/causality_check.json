@@ -1,0 +1,224 @@
+{
+ "cases": [
+  {
+   "label": "overlay:london_open_range_break",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 263
+  },
+  {
+   "label": "overlay:round20_first_break_weekly_bias",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 317
+  },
+  {
+   "label": "overlay:structure_break_1h_trend",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 1081
+  },
+  {
+   "label": "overlay:prevday_first_break_low_vol",
+   "freq": "1h",
+   "mismatches": 0,
+   "n_changes": 576
+  },
+  {
+   "label": "overlay:plain_pd_break_london_15m",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 1936
+  },
+  {
+   "label": "overlay:plain_pd_break_london_1h",
+   "freq": "1h",
+   "mismatches": 0,
+   "n_changes": 1722
+  },
+  {
+   "label": "release:react:t1",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 112
+  },
+  {
+   "label": "release:react:t12",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 416
+  },
+  {
+   "label": "release:pre:fomc",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 108
+  },
+  {
+   "label": "release:daybefore:nfp",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 156
+  },
+  {
+   "label": "release:dayafter:t1",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 220
+  },
+  {
+   "label": "release4:dayafter:t1",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 244
+  },
+  {
+   "label": "release4:daybefore:nfp",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 166
+  },
+  {
+   "label": "release4:evday:cpi_fomc",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 258
+  },
+  {
+   "label": "release4:evday:alldays",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 3568
+  },
+  {
+   "label": "release4:react:t1",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 128
+  },
+  {
+   "label": "resid:rev",
+   "freq": "1h",
+   "mismatches": 0,
+   "n_changes": 1577
+  },
+  {
+   "label": "resid:mom",
+   "freq": "1h",
+   "mismatches": 0,
+   "n_changes": 2117
+  },
+  {
+   "label": "cond:london_open_range_break:eur",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 120
+  },
+  {
+   "label": "cond:london_open_range_break:us",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 70
+  },
+  {
+   "label": "cond:london_open_range_break:rho",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 139
+  },
+  {
+   "label": "cond:london_open_range_break:evol",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 49
+  },
+  {
+   "label": "cond:london_open_range_break:daytype",
+   "freq": "5m",
+   "mismatches": 0,
+   "n_changes": 203
+  },
+  {
+   "label": "cond:round20_first_break_weekly_bias:eur",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 186
+  },
+  {
+   "label": "cond:round20_first_break_weekly_bias:us",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 99
+  },
+  {
+   "label": "cond:round20_first_break_weekly_bias:rho",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 192
+  },
+  {
+   "label": "cond:round20_first_break_weekly_bias:evol",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 53
+  },
+  {
+   "label": "cond:round20_first_break_weekly_bias:daytype",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 286
+  },
+  {
+   "label": "cond:structure_break_1h_trend:eur",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 473
+  },
+  {
+   "label": "cond:structure_break_1h_trend:us",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 299
+  },
+  {
+   "label": "cond:structure_break_1h_trend:rho",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 700
+  },
+  {
+   "label": "cond:structure_break_1h_trend:evol",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 211
+  },
+  {
+   "label": "cond:structure_break_1h_trend:daytype",
+   "freq": "15m",
+   "mismatches": 0,
+   "n_changes": 943
+  }
+ ],
+ "identity": [
+  {
+   "base": "london_open_range_break",
+   "trades_base": 151,
+   "trades_overlay": 151,
+   "max_abs_daily_diff": 0.0
+  },
+  {
+   "base": "structure_break_1h_trend",
+   "trades_base": 706,
+   "trades_overlay": 706,
+   "max_abs_daily_diff": 0.0
+  },
+  {
+   "base": "prevday_first_break_low_vol",
+   "trades_base": 253,
+   "trades_overlay": 253,
+   "max_abs_daily_diff": 0.0
+  }
+ ],
+ "negative_control_mismatches": 4,
+ "total_mismatches": 0
+}

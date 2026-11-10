@@ -1,0 +1,722 @@
+[
+ {
+  "params": {
+   "model": "lgbm_reg"
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 189,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg"
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 194,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg"
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 753,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg"
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 913,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg"
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1253,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg"
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 753,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_clf",
+   "top_frac": 0.25,
+   "retrain_months": 6
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 142,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_clf",
+   "top_frac": 0.25,
+   "retrain_months": 6
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 149,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_clf",
+   "top_frac": 0.25,
+   "retrain_months": 6
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 649,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_clf",
+   "top_frac": 0.25,
+   "retrain_months": 6
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 775,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_clf",
+   "top_frac": 0.25,
+   "retrain_months": 6
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1104,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_clf",
+   "top_frac": 0.25,
+   "retrain_months": 6
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 649,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "ridge",
+   "label": "netR",
+   "top_frac": 0.5,
+   "max_train": 2000
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 225,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "ridge",
+   "label": "netR",
+   "top_frac": 0.5,
+   "max_train": 2000
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 236,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "ridge",
+   "label": "netR",
+   "top_frac": 0.5,
+   "max_train": 2000
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 982,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "ridge",
+   "label": "netR",
+   "top_frac": 0.5,
+   "max_train": 2000
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1149,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "ridge",
+   "label": "netR",
+   "top_frac": 0.5,
+   "max_train": 2000
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1618,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "ridge",
+   "label": "netR",
+   "top_frac": 0.5,
+   "max_train": 2000
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 982,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rule",
+   "rule_feat": "har_over_atrd"
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 114,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rule",
+   "rule_feat": "har_over_atrd"
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 118,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rule",
+   "rule_feat": "har_over_atrd"
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 396,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rule",
+   "rule_feat": "har_over_atrd"
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 476,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rule",
+   "rule_feat": "har_over_atrd"
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 698,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rule",
+   "rule_feat": "har_over_atrd"
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 396,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rand",
+   "seed": 3
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 237,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rand",
+   "seed": 3
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 246,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rand",
+   "seed": 3
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 860,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rand",
+   "seed": 3
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1018,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rand",
+   "seed": 3
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1424,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "rand",
+   "seed": 3
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 857,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "none",
+   "max_trades_per_day": 1
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 320,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "none",
+   "max_trades_per_day": 1
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 333,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "none",
+   "max_trades_per_day": 1
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1236,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "none",
+   "max_trades_per_day": 1
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1454,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "none",
+   "max_trades_per_day": 1
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1959,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "none",
+   "max_trades_per_day": 1
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 1230,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg",
+   "families": [
+    "pd",
+    "orb",
+    "rn50"
+   ],
+   "stop_k": 0.5,
+   "flat_hour": 16.0
+  },
+  "cut_bar": 62851,
+  "cut_time": "2017-08-29T23:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 101,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg",
+   "families": [
+    "pd",
+    "orb",
+    "rn50"
+   ],
+   "stop_k": 0.5,
+   "flat_hour": 16.0
+  },
+  "cut_bar": 63466,
+  "cut_time": "2017-09-07T18:45:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 106,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg",
+   "families": [
+    "pd",
+    "orb",
+    "rn50"
+   ],
+   "stop_k": 0.5,
+   "flat_hour": 16.0
+  },
+  "cut_bar": 106386,
+  "cut_time": "2019-07-04T11:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 483,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg",
+   "families": [
+    "pd",
+    "orb",
+    "rn50"
+   ],
+   "stop_k": 0.5,
+   "flat_hour": 16.0
+  },
+  "cut_bar": 117044,
+  "cut_time": "2019-12-13T21:00:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 584,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg",
+   "families": [
+    "pd",
+    "orb",
+    "rn50"
+   ],
+   "stop_k": 0.5,
+   "flat_hour": 16.0
+  },
+  "cut_bar": 141359,
+  "cut_time": "2020-12-24T13:30:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 834,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ },
+ {
+  "params": {
+   "model": "lgbm_reg",
+   "families": [
+    "pd",
+    "orb",
+    "rn50"
+   ],
+   "stop_k": 0.5,
+   "flat_hour": 16.0
+  },
+  "cut_bar": 106101,
+  "cut_time": "2019-07-01T09:15:00.000000000",
+  "ok": true,
+  "n_signal_bars_in_prefix": 483,
+  "target": true,
+  "stop": true,
+  "take": true,
+  "entry_kind": true,
+  "entry_px": true,
+  "features": true
+ }
+]

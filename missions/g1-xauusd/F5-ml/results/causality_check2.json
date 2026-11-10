@@ -1,0 +1,234 @@
+[
+ {
+  "label": "f5_direct lgbm_clf",
+  "freq": "1h",
+  "params": {
+   "H": 4,
+   "model": "lgbm_clf"
+  },
+  "checks": [
+   {
+    "cut_bar": 12711,
+    "ok": true,
+    "signals_in_prefix": 26
+   },
+   {
+    "cut_bar": 31709,
+    "ok": true,
+    "signals_in_prefix": 962
+   },
+   {
+    "cut_bar": 35643,
+    "ok": true,
+    "signals_in_prefix": 1139
+   },
+   {
+    "cut_bar": 35729,
+    "ok": true,
+    "signals_in_prefix": 1141
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_direct ridge gate",
+  "freq": "1h",
+  "params": {
+   "H": 8,
+   "model": "ridge",
+   "gate": "har",
+   "top_frac": 0.4
+  },
+  "checks": [
+   {
+    "cut_bar": 12711,
+    "ok": true,
+    "signals_in_prefix": 15
+   },
+   {
+    "cut_bar": 31709,
+    "ok": true,
+    "signals_in_prefix": 495
+   },
+   {
+    "cut_bar": 35643,
+    "ok": true,
+    "signals_in_prefix": 588
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_direct 15m",
+  "freq": "15m",
+  "params": {
+   "H": 16,
+   "model": "lgbm_clf",
+   "train_stride": 4
+  },
+  "checks": [
+   {
+    "cut_bar": 126449,
+    "ok": true,
+    "signals_in_prefix": 1136
+   },
+   {
+    "cut_bar": 142255,
+    "ok": true,
+    "signals_in_prefix": 1372
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_seq cnn",
+  "freq": "1h",
+  "params": {
+   "H": 4,
+   "arch": "cnn",
+   "L": 48,
+   "train_stride": 1,
+   "min_train": 6000,
+   "epochs": 3
+  },
+  "checks": [
+   {
+    "cut_bar": 31709,
+    "ok": true,
+    "signals_in_prefix": 1230
+   },
+   {
+    "cut_bar": 35643,
+    "ok": true,
+    "signals_in_prefix": 1369
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_meta2 regime",
+  "freq": "15m",
+  "params": {
+   "model": "regime",
+   "perf_n": 30
+  },
+  "checks": [
+   {
+    "cut_bar": 50120,
+    "ok": true,
+    "signals_in_prefix": 62
+   },
+   {
+    "cut_bar": 126449,
+    "ok": true,
+    "signals_in_prefix": 1738
+   },
+   {
+    "cut_bar": 142255,
+    "ok": true,
+    "signals_in_prefix": 2085
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_meta2 bigC clf",
+  "freq": "15m",
+  "params": {
+   "model": "lgbm_clf",
+   "label": "bigC",
+   "target_r": 2.0
+  },
+  "checks": [
+   {
+    "cut_bar": 50120,
+    "ok": true,
+    "signals_in_prefix": 43
+   },
+   {
+    "cut_bar": 126449,
+    "ok": true,
+    "signals_in_prefix": 1040
+   },
+   {
+    "cut_bar": 142255,
+    "ok": true,
+    "signals_in_prefix": 1282
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_meta2 two-stage",
+  "freq": "15m",
+  "params": {
+   "model": "lgbm_reg",
+   "gate_feat": "har_over_atrd"
+  },
+  "checks": [
+   {
+    "cut_bar": 50120,
+    "ok": true,
+    "signals_in_prefix": 16
+   },
+   {
+    "cut_bar": 126449,
+    "ok": true,
+    "signals_in_prefix": 441
+   },
+   {
+    "cut_bar": 142255,
+    "ok": true,
+    "signals_in_prefix": 576
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "f5_meta2 cnn_meta",
+  "freq": "15m",
+  "params": {
+   "model": "cnn_meta"
+  },
+  "checks": [
+   {
+    "cut_bar": 126449,
+    "ok": true,
+    "signals_in_prefix": 919
+   },
+   {
+    "cut_bar": 142255,
+    "ok": true,
+    "signals_in_prefix": 1132
+   }
+  ],
+  "all_ok": true
+ },
+ {
+  "label": "NEGATIVE CONTROL (leaky score; must FAIL)",
+  "freq": "15m",
+  "params": {
+   "model": "rand",
+   "top_frac": 0.3,
+   "seed": 1
+  },
+  "checks": [
+   {
+    "cut_bar": 62751,
+    "ok": true,
+    "signals_in_prefix": 321
+   },
+   {
+    "cut_bar": 84024,
+    "ok": false,
+    "signals_in_prefix": 761
+   },
+   {
+    "cut_bar": 147762,
+    "ok": true,
+    "signals_in_prefix": 2107
+   }
+  ],
+  "all_ok": false
+ }
+]

@@ -1,0 +1,315 @@
+{
+ "cpi": {
+  "n": 81,
+  "evening_to_release": {
+   "mean_bps": 17.01,
+   "t": 3.27,
+   "share_positive": 0.58
+  },
+  "release_15m": {
+   "mean_bps": 5.38,
+   "t": 1.32,
+   "share_positive": 0.58
+  },
+  "after_release_to_1630": {
+   "mean_bps": 1.89,
+   "t": 0.21,
+   "share_positive": 0.494
+  },
+  "whole_day": {
+   "mean_bps": 24.28,
+   "t": 2.56,
+   "share_positive": 0.654
+  },
+  "sub": {
+   "2015-17": {
+    "n": 35,
+    "whole_day": 22.1,
+    "evening_to_release": 20.2,
+    "release_15m": -3.2,
+    "after": 5.2
+   },
+   "2018-19": {
+    "n": 24,
+    "whole_day": 26.3,
+    "evening_to_release": 21.4,
+    "release_15m": 4.5,
+    "after": 0.4
+   },
+   "2020-21": {
+    "n": 22,
+    "whole_day": 25.5,
+    "evening_to_release": 7.3,
+    "release_15m": 20.1,
+    "after": -1.8
+   }
+  }
+ },
+ "fomc": {
+  "n": 55,
+  "evening_to_release": {
+   "mean_bps": 13.53,
+   "t": 1.88,
+   "share_positive": 0.564
+  },
+  "release_15m": {
+   "mean_bps": 11.14,
+   "t": 1.59,
+   "share_positive": 0.6
+  },
+  "after_release_to_1630": {
+   "mean_bps": 3.65,
+   "t": 0.53,
+   "share_positive": 0.636
+  },
+  "whole_day": {
+   "mean_bps": 28.31,
+   "t": 2.24,
+   "share_positive": 0.655
+  },
+  "sub": {
+   "2015-17": {
+    "n": 24,
+    "whole_day": 39.9,
+    "evening_to_release": 20.4,
+    "release_15m": 14.2,
+    "after": 5.3
+   },
+   "2018-19": {
+    "n": 16,
+    "whole_day": 10.8,
+    "evening_to_release": 8.4,
+    "release_15m": 9.3,
+    "after": -6.9
+   },
+   "2020-21": {
+    "n": 15,
+    "whole_day": 28.5,
+    "evening_to_release": 8.1,
+    "release_15m": 8.2,
+    "after": 12.2
+   }
+  }
+ },
+ "nfp": {
+  "n": 82,
+  "evening_to_release": {
+   "mean_bps": -5.88,
+   "t": -1.33,
+   "share_positive": 0.463
+  },
+  "release_15m": {
+   "mean_bps": -0.04,
+   "t": -0.01,
+   "share_positive": 0.5
+  },
+  "after_release_to_1630": {
+   "mean_bps": 3.24,
+   "t": 0.43,
+   "share_positive": 0.524
+  },
+  "whole_day": {
+   "mean_bps": -2.67,
+   "t": -0.22,
+   "share_positive": 0.573
+  },
+  "sub": {
+   "2015-17": {
+    "n": 35,
+    "whole_day": 6.1,
+    "evening_to_release": -4.8,
+    "release_15m": 0.2,
+    "after": 10.7
+   },
+   "2018-19": {
+    "n": 24,
+    "whole_day": -12.0,
+    "evening_to_release": -10.2,
+    "release_15m": -4.7,
+    "after": 2.8
+   },
+   "2020-21": {
+    "n": 23,
+    "whole_day": -6.2,
+    "evening_to_release": -3.0,
+    "release_15m": 4.4,
+    "after": -7.6
+   }
+  }
+ },
+ "cpi_fomc": {
+  "n": 136,
+  "evening_to_release": {
+   "mean_bps": 15.6,
+   "t": 3.68,
+   "share_positive": 0.574
+  },
+  "release_15m": {
+   "mean_bps": 7.71,
+   "t": 2.08,
+   "share_positive": 0.588
+  },
+  "after_release_to_1630": {
+   "mean_bps": 2.6,
+   "t": 0.43,
+   "share_positive": 0.551
+  },
+  "whole_day": {
+   "mean_bps": 25.91,
+   "t": 3.42,
+   "share_positive": 0.654
+  },
+  "sub": {
+   "2015-17": {
+    "n": 59,
+    "whole_day": 29.4,
+    "evening_to_release": 20.2,
+    "release_15m": 3.9,
+    "after": 5.3
+   },
+   "2018-19": {
+    "n": 40,
+    "whole_day": 20.1,
+    "evening_to_release": 16.2,
+    "release_15m": 6.4,
+    "after": -2.5
+   },
+   "2020-21": {
+    "n": 37,
+    "whole_day": 26.7,
+    "evening_to_release": 7.6,
+    "release_15m": 15.3,
+    "after": 3.8
+   }
+  }
+ },
+ "t2_0830": {
+  "n": 313,
+  "evening_to_release": {
+   "mean_bps": -4.86,
+   "t": -1.65,
+   "share_positive": 0.454
+  },
+  "release_15m": {
+   "mean_bps": 0.77,
+   "t": 0.63,
+   "share_positive": 0.482
+  },
+  "after_release_to_1630": {
+   "mean_bps": -1.88,
+   "t": -0.55,
+   "share_positive": 0.511
+  },
+  "whole_day": {
+   "mean_bps": -5.98,
+   "t": -1.22,
+   "share_positive": 0.486
+  },
+  "sub": {
+   "2015-17": {
+    "n": 129,
+    "whole_day": -0.7,
+    "evening_to_release": -7.9,
+    "release_15m": 2.6,
+    "after": 4.6
+   },
+   "2018-19": {
+    "n": 92,
+    "whole_day": -4.7,
+    "evening_to_release": -1.2,
+    "release_15m": -1.2,
+    "after": -2.4
+   },
+   "2020-21": {
+    "n": 92,
+    "whole_day": -14.6,
+    "evening_to_release": -4.2,
+    "release_15m": 0.2,
+    "after": -10.5
+   }
+  }
+ },
+ "alldays": {
+  "n": 1750,
+  "evening_to_release": {
+   "mean_bps": 1.54,
+   "t": 1.14,
+   "share_positive": 0.497
+  },
+  "release_15m": {
+   "mean_bps": 0.0,
+   "t": 0.0,
+   "share_positive": 0.502
+  },
+  "after_release_to_1630": {
+   "mean_bps": -0.85,
+   "t": -0.59,
+   "share_positive": 0.506
+  },
+  "whole_day": {
+   "mean_bps": 0.68,
+   "t": 0.33,
+   "share_positive": 0.511
+  },
+  "sub": {
+   "2015-17": {
+    "n": 751,
+    "whole_day": 0.5,
+    "evening_to_release": 2.0,
+    "release_15m": -0.5,
+    "after": -1.0
+   },
+   "2018-19": {
+    "n": 501,
+    "whole_day": 0.4,
+    "evening_to_release": 1.2,
+    "release_15m": -0.4,
+    "after": -0.4
+   },
+   "2020-21": {
+    "n": 498,
+    "whole_day": 1.2,
+    "evening_to_release": 1.2,
+    "release_15m": 1.1,
+    "after": -1.1
+   }
+  }
+ },
+ "permutation_vs_random_weekdays": {
+  "cpi": {
+   "n": 81,
+   "observed_mean_bps": 24.28,
+   "random_days_mean": 0.77,
+   "random_days_sd": 9.38,
+   "pct_of_random": 0.9951
+  },
+  "fomc": {
+   "n": 55,
+   "observed_mean_bps": 28.31,
+   "random_days_mean": 0.59,
+   "random_days_sd": 11.53,
+   "pct_of_random": 0.9928
+  },
+  "cpi_fomc": {
+   "n": 136,
+   "observed_mean_bps": 25.91,
+   "random_days_mean": 0.62,
+   "random_days_sd": 7.11,
+   "pct_of_random": 0.9999
+  },
+  "nfp": {
+   "n": 82,
+   "observed_mean_bps": -2.67,
+   "random_days_mean": 0.64,
+   "random_days_sd": 9.33,
+   "pct_of_random": 0.3578
+  },
+  "t2_0830": {
+   "n": 313,
+   "observed_mean_bps": -5.98,
+   "random_days_mean": 0.66,
+   "random_days_sd": 4.4,
+   "pct_of_random": 0.0659
+  }
+ }
+}

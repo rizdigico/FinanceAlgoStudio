@@ -1,0 +1,1540 @@
+{
+ "london_open_range_break": {
+  "freq": "5m",
+  "sharpe_net": 0.6923602723241095,
+  "sharpe_gross": 0.871460822539017,
+  "trades": 151,
+  "recon": {
+   "sum_net_trades_pct": 20.555,
+   "sum_engine_daily_pct": 20.555,
+   "sum_gross_trades_pct": 27.398,
+   "sum_engine_gross_pct": 26.239,
+   "n_trades_shadow": 151,
+   "n_trades_engine": 151
+  },
+  "groups": {
+   "all": {
+    "n": 151,
+    "gross_sum_pct": 27.398,
+    "gross_share": 1.0,
+    "net_sum_pct": 20.555,
+    "net_share": 1.0,
+    "gross_bps_per_trade": 9.17,
+    "se_bps": 5.23,
+    "t_gross": 1.75,
+    "win_rate": 0.404
+   },
+   "tier1_day": {
+    "n": 15,
+    "gross_sum_pct": 4.059,
+    "gross_share": 0.148,
+    "net_sum_pct": 3.299,
+    "net_share": 0.16,
+    "gross_bps_per_trade": 19.62,
+    "se_bps": 17.33,
+    "t_gross": 1.13,
+    "win_rate": 0.467
+   },
+   "tier2_day": {
+    "n": 36,
+    "gross_sum_pct": 14.404,
+    "gross_share": 0.526,
+    "net_sum_pct": 12.743,
+    "net_share": 0.62,
+    "gross_bps_per_trade": 22.87,
+    "se_bps": 11.59,
+    "t_gross": 1.97,
+    "win_rate": 0.556
+   },
+   "no_t1t2_day": {
+    "n": 100,
+    "gross_sum_pct": 8.935,
+    "gross_share": 0.326,
+    "net_sum_pct": 4.513,
+    "net_share": 0.22,
+    "gross_bps_per_trade": 2.67,
+    "se_bps": 6.15,
+    "t_gross": 0.43,
+    "win_rate": 0.34
+   },
+   "open_across_t1": {
+    "n": 11,
+    "gross_sum_pct": 5.909,
+    "gross_share": 0.216,
+    "net_sum_pct": 5.391,
+    "net_share": 0.262,
+    "gross_bps_per_trade": 35.32,
+    "se_bps": 21.91,
+    "t_gross": 1.61,
+    "win_rate": 0.636
+   },
+   "open_across_t12": {
+    "n": 42,
+    "gross_sum_pct": 22.613,
+    "gross_share": 0.825,
+    "net_sum_pct": 20.736,
+    "net_share": 1.009,
+    "gross_bps_per_trade": 31.8,
+    "se_bps": 11.01,
+    "t_gross": 2.89,
+    "win_rate": 0.643
+   },
+   "open_across_t2_only": {
+    "n": 31,
+    "gross_sum_pct": 16.704,
+    "gross_share": 0.61,
+    "net_sum_pct": 15.345,
+    "net_share": 0.747,
+    "gross_bps_per_trade": 30.55,
+    "se_bps": 12.95,
+    "t_gross": 2.36,
+    "win_rate": 0.645
+   },
+   "entered_after_t1_same_day": {
+    "n": 0
+   },
+   "entered_after_t12_same_day": {
+    "n": 0
+   },
+   "t1_day_not_crossed_not_after": {
+    "n": 4,
+    "gross_sum_pct": -1.851,
+    "gross_share": -0.068,
+    "net_sum_pct": -2.093,
+    "net_share": -0.102,
+    "gross_bps_per_trade": -23.56,
+    "se_bps": 2.63,
+    "t_gross": -8.97,
+    "win_rate": 0.0
+   },
+   "t12_day_not_crossed_not_after": {
+    "n": 9,
+    "gross_sum_pct": -4.151,
+    "gross_share": -0.152,
+    "net_sum_pct": -4.694,
+    "net_share": -0.228,
+    "gross_bps_per_trade": -24.23,
+    "se_bps": 2.01,
+    "t_gross": -12.08,
+    "win_rate": 0.0
+   },
+   "AT_ENTRY_ahead_t1": {
+    "n": 15,
+    "gross_sum_pct": 4.059,
+    "gross_share": 0.148,
+    "net_sum_pct": 3.299,
+    "net_share": 0.16,
+    "gross_bps_per_trade": 19.62,
+    "se_bps": 17.33,
+    "t_gross": 1.13,
+    "win_rate": 0.467
+   },
+   "AT_ENTRY_ahead_t2_only": {
+    "n": 36,
+    "gross_sum_pct": 14.404,
+    "gross_share": 0.526,
+    "net_sum_pct": 12.743,
+    "net_share": 0.62,
+    "gross_bps_per_trade": 22.87,
+    "se_bps": 11.59,
+    "t_gross": 1.97,
+    "win_rate": 0.556
+   },
+   "AT_ENTRY_release_day_already_out": {
+    "n": 0
+   },
+   "AT_ENTRY_no_release_day": {
+    "n": 100,
+    "gross_sum_pct": 8.935,
+    "gross_share": 0.326,
+    "net_sum_pct": 4.513,
+    "net_share": 0.22,
+    "gross_bps_per_trade": 2.67,
+    "se_bps": 6.15,
+    "t_gross": 0.43,
+    "win_rate": 0.34
+   }
+  },
+  "day_split": {
+   "tier1": {
+    "days": 214,
+    "days_with_trades": 15,
+    "net_sum_pct": 3.299,
+    "gross_sum_pct": 3.289,
+    "net_mean_bps_per_day": 1.54,
+    "gross_mean_bps_per_day": 1.54
+   },
+   "tier2": {
+    "days": 459,
+    "days_with_trades": 36,
+    "net_sum_pct": 12.743,
+    "gross_sum_pct": 13.827,
+    "net_mean_bps_per_day": 2.78,
+    "gross_mean_bps_per_day": 3.01
+   },
+   "none": {
+    "days": 1133,
+    "days_with_trades": 100,
+    "net_sum_pct": 4.513,
+    "gross_sum_pct": 9.123,
+    "net_mean_bps_per_day": 0.4,
+    "gross_mean_bps_per_day": 0.81
+   }
+  },
+  "pieces": {
+   "tier1": {
+    "gross_sharpe_if_only_these_days": 0.326,
+    "net_sharpe_if_only_these_days": 0.337
+   },
+   "tier2": {
+    "gross_sharpe_if_only_these_days": 0.825,
+    "net_sharpe_if_only_these_days": 0.778
+   },
+   "none": {
+    "gross_sharpe_if_only_these_days": 0.398,
+    "net_sharpe_if_only_these_days": 0.198
+   }
+  },
+  "fat_tail": {
+   "k_top_days": 18,
+   "top_days_by_type_t0_t1_t2": [
+    10,
+    2,
+    6
+   ],
+   "worst_days_by_type_t0_t1_t2": [
+    10,
+    3,
+    5
+   ],
+   "daily_sd_bps_t0_t1_t2": [
+    25.55,
+    25.21,
+    28.81
+   ],
+   "base_rate_t0_t1_t2": [
+    0.627,
+    0.118,
+    0.254
+   ],
+   "p_release_days_in_top_by_chance": 0.352,
+   "top_share_of_total_net": 1.81,
+   "sharpe_net": 0.692,
+   "sharpe_net_ex_top1pct": -0.948,
+   "sharpe_timing": 0.695,
+   "sharpe_timing_ex_top1pct": -0.944,
+   "sharpe_gross": 0.871
+  },
+  "release_window_profit": {
+   "08:30": {
+    "release_window": {
+     "n": 26,
+     "mean_bps": 11.97,
+     "mean_abs_bps": 19.61,
+     "t": 2.67
+    },
+    "same_clock_window_no_release_day": {
+     "n": 69,
+     "mean_bps": 1.33,
+     "mean_abs_bps": 9.68,
+     "t": 0.82
+    }
+   },
+   "14:00": {
+    "release_window": {
+     "n": 4,
+     "mean_bps": 7.01,
+     "mean_abs_bps": 12.77,
+     "t": 0.92
+    },
+    "same_clock_window_no_release_day": {
+     "n": 45,
+     "mean_bps": 1.38,
+     "mean_abs_bps": 5.6,
+     "t": 1.16
+    }
+   }
+  },
+  "entries_within_15min_after_t12_release": 0
+ },
+ "round20_first_break_weekly_bias": {
+  "freq": "15m",
+  "sharpe_net": 0.8669577783915164,
+  "sharpe_gross": 1.094472204087407,
+  "trades": 219,
+  "recon": {
+   "sum_net_trades_pct": 35.66,
+   "sum_engine_daily_pct": 35.593,
+   "sum_gross_trades_pct": 47.849,
+   "sum_engine_gross_pct": 45.718,
+   "n_trades_shadow": 219,
+   "n_trades_engine": 219
+  },
+  "groups": {
+   "all": {
+    "n": 219,
+    "gross_sum_pct": 47.849,
+    "gross_share": 1.0,
+    "net_sum_pct": 35.66,
+    "net_share": 1.0,
+    "gross_bps_per_trade": 8.75,
+    "se_bps": 3.6,
+    "t_gross": 2.43,
+    "win_rate": 0.393
+   },
+   "tier1_day": {
+    "n": 29,
+    "gross_sum_pct": 4.857,
+    "gross_share": 0.102,
+    "net_sum_pct": 3.099,
+    "net_share": 0.087,
+    "gross_bps_per_trade": 2.8,
+    "se_bps": 9.38,
+    "t_gross": 0.3,
+    "win_rate": 0.345
+   },
+   "tier2_day": {
+    "n": 61,
+    "gross_sum_pct": 15.259,
+    "gross_share": 0.319,
+    "net_sum_pct": 12.085,
+    "net_share": 0.339,
+    "gross_bps_per_trade": 7.23,
+    "se_bps": 7.07,
+    "t_gross": 1.02,
+    "win_rate": 0.41
+   },
+   "no_t1t2_day": {
+    "n": 129,
+    "gross_sum_pct": 27.733,
+    "gross_share": 0.58,
+    "net_sum_pct": 20.477,
+    "net_share": 0.574,
+    "gross_bps_per_trade": 10.81,
+    "se_bps": 4.68,
+    "t_gross": 2.31,
+    "win_rate": 0.395
+   },
+   "open_across_t1": {
+    "n": 5,
+    "gross_sum_pct": 6.796,
+    "gross_share": 0.142,
+    "net_sum_pct": 6.391,
+    "net_share": 0.179,
+    "gross_bps_per_trade": 51.28,
+    "se_bps": 45.55,
+    "t_gross": 1.13,
+    "win_rate": 0.4
+   },
+   "open_across_t12": {
+    "n": 25,
+    "gross_sum_pct": 24.579,
+    "gross_share": 0.514,
+    "net_sum_pct": 22.982,
+    "net_share": 0.644,
+    "gross_bps_per_trade": 37.74,
+    "se_bps": 15.47,
+    "t_gross": 2.44,
+    "win_rate": 0.56
+   },
+   "open_across_t2_only": {
+    "n": 20,
+    "gross_sum_pct": 17.783,
+    "gross_share": 0.372,
+    "net_sum_pct": 16.591,
+    "net_share": 0.465,
+    "gross_bps_per_trade": 34.35,
+    "se_bps": 16.31,
+    "t_gross": 2.11,
+    "win_rate": 0.6
+   },
+   "entered_after_t1_same_day": {
+    "n": 18,
+    "gross_sum_pct": 0.719,
+    "gross_share": 0.015,
+    "net_sum_pct": -0.106,
+    "net_share": -0.003,
+    "gross_bps_per_trade": -2.87,
+    "se_bps": 6.84,
+    "t_gross": -0.42,
+    "win_rate": 0.444
+   },
+   "entered_after_t12_same_day": {
+    "n": 45,
+    "gross_sum_pct": 4.6,
+    "gross_share": 0.096,
+    "net_sum_pct": 2.698,
+    "net_share": 0.076,
+    "gross_bps_per_trade": 1.5,
+    "se_bps": 5.64,
+    "t_gross": 0.27,
+    "win_rate": 0.467
+   },
+   "t1_day_not_crossed_not_after": {
+    "n": 6,
+    "gross_sum_pct": -2.658,
+    "gross_share": -0.056,
+    "net_sum_pct": -3.186,
+    "net_share": -0.089,
+    "gross_bps_per_trade": -20.58,
+    "se_bps": 1.91,
+    "t_gross": -10.8,
+    "win_rate": 0.0
+   },
+   "t12_day_not_crossed_not_after": {
+    "n": 20,
+    "gross_sum_pct": -9.063,
+    "gross_share": -0.189,
+    "net_sum_pct": -10.496,
+    "net_share": -0.294,
+    "gross_bps_per_trade": -24.44,
+    "se_bps": 3.1,
+    "t_gross": -7.87,
+    "win_rate": 0.0
+   },
+   "AT_ENTRY_ahead_t1": {
+    "n": 11,
+    "gross_sum_pct": 4.138,
+    "gross_share": 0.086,
+    "net_sum_pct": 3.205,
+    "net_share": 0.09,
+    "gross_bps_per_trade": 12.08,
+    "se_bps": 22.5,
+    "t_gross": 0.54,
+    "win_rate": 0.182
+   },
+   "AT_ENTRY_ahead_t2_only": {
+    "n": 34,
+    "gross_sum_pct": 11.378,
+    "gross_share": 0.238,
+    "net_sum_pct": 9.281,
+    "net_share": 0.26,
+    "gross_bps_per_trade": 9.46,
+    "se_bps": 10.95,
+    "t_gross": 0.86,
+    "win_rate": 0.353
+   },
+   "AT_ENTRY_release_day_already_out": {
+    "n": 45,
+    "gross_sum_pct": 4.6,
+    "gross_share": 0.096,
+    "net_sum_pct": 2.698,
+    "net_share": 0.076,
+    "gross_bps_per_trade": 1.5,
+    "se_bps": 5.64,
+    "t_gross": 0.27,
+    "win_rate": 0.467
+   },
+   "AT_ENTRY_no_release_day": {
+    "n": 129,
+    "gross_sum_pct": 27.733,
+    "gross_share": 0.58,
+    "net_sum_pct": 20.477,
+    "net_share": 0.574,
+    "gross_bps_per_trade": 10.81,
+    "se_bps": 4.68,
+    "t_gross": 2.31,
+    "win_rate": 0.395
+   }
+  },
+  "day_split": {
+   "tier1": {
+    "days": 214,
+    "days_with_trades": 29,
+    "net_sum_pct": 3.099,
+    "gross_sum_pct": 4.551,
+    "net_mean_bps_per_day": 1.45,
+    "gross_mean_bps_per_day": 2.13
+   },
+   "tier2": {
+    "days": 459,
+    "days_with_trades": 60,
+    "net_sum_pct": 12.085,
+    "gross_sum_pct": 14.743,
+    "net_mean_bps_per_day": 2.63,
+    "gross_mean_bps_per_day": 3.21
+   },
+   "none": {
+    "days": 1133,
+    "days_with_trades": 128,
+    "net_sum_pct": 20.409,
+    "gross_sum_pct": 26.423,
+    "net_mean_bps_per_day": 1.8,
+    "gross_mean_bps_per_day": 2.33
+   }
+  },
+  "pieces": {
+   "tier1": {
+    "gross_sharpe_if_only_these_days": 0.274,
+    "net_sharpe_if_only_these_days": 0.19
+   },
+   "tier2": {
+    "gross_sharpe_if_only_these_days": 0.656,
+    "net_sharpe_if_only_these_days": 0.55
+   },
+   "none": {
+    "gross_sharpe_if_only_these_days": 0.849,
+    "net_sharpe_if_only_these_days": 0.666
+   }
+  },
+  "fat_tail": {
+   "k_top_days": 18,
+   "top_days_by_type_t0_t1_t2": [
+    12,
+    2,
+    4
+   ],
+   "worst_days_by_type_t0_t1_t2": [
+    10,
+    4,
+    4
+   ],
+   "daily_sd_bps_t0_t1_t2": [
+    34.37,
+    42.17,
+    38.72
+   ],
+   "base_rate_t0_t1_t2": [
+    0.627,
+    0.118,
+    0.254
+   ],
+   "p_release_days_in_top_by_chance": 0.722,
+   "top_share_of_total_net": 1.5,
+   "sharpe_net": 0.867,
+   "sharpe_net_ex_top1pct": -0.812,
+   "sharpe_timing": 0.867,
+   "sharpe_timing_ex_top1pct": -0.812,
+   "sharpe_gross": 1.094
+  },
+  "release_window_profit": {
+   "08:30": {
+    "release_window": {
+     "n": 15,
+     "mean_bps": 8.53,
+     "mean_abs_bps": 18.84,
+     "t": 1.46
+    },
+    "same_clock_window_no_release_day": {
+     "n": 42,
+     "mean_bps": 6.38,
+     "mean_abs_bps": 15.29,
+     "t": 1.99
+    }
+   },
+   "14:00": {
+    "release_window": {
+     "n": 5,
+     "mean_bps": 3.99,
+     "mean_abs_bps": 33.79,
+     "t": 0.17
+    },
+    "same_clock_window_no_release_day": {
+     "n": 62,
+     "mean_bps": -1.07,
+     "mean_abs_bps": 6.83,
+     "t": -0.92
+    }
+   }
+  },
+  "entries_within_15min_after_t12_release": 0
+ },
+ "structure_break_1h_trend": {
+  "freq": "15m",
+  "sharpe_net": 0.7653704355067615,
+  "sharpe_gross": 1.405698378015283,
+  "trades": 706,
+  "recon": {
+   "sum_net_trades_pct": 38.915,
+   "sum_engine_daily_pct": 38.954,
+   "sum_gross_trades_pct": 72.182,
+   "sum_engine_gross_pct": 73.146,
+   "n_trades_shadow": 706,
+   "n_trades_engine": 706
+  },
+  "groups": {
+   "all": {
+    "n": 706,
+    "gross_sum_pct": 72.182,
+    "gross_share": 1.0,
+    "net_sum_pct": 38.915,
+    "net_share": 1.0,
+    "gross_bps_per_trade": 5.58,
+    "se_bps": 1.93,
+    "t_gross": 2.89,
+    "win_rate": 0.401
+   },
+   "tier1_day": {
+    "n": 92,
+    "gross_sum_pct": 7.03,
+    "gross_share": 0.097,
+    "net_sum_pct": 2.729,
+    "net_share": 0.07,
+    "gross_bps_per_trade": 4.23,
+    "se_bps": 5.1,
+    "t_gross": 0.83,
+    "win_rate": 0.38
+   },
+   "tier2_day": {
+    "n": 188,
+    "gross_sum_pct": 16.01,
+    "gross_share": 0.222,
+    "net_sum_pct": 7.218,
+    "net_share": 0.185,
+    "gross_bps_per_trade": 8.94,
+    "se_bps": 4.53,
+    "t_gross": 1.97,
+    "win_rate": 0.404
+   },
+   "no_t1t2_day": {
+    "n": 426,
+    "gross_sum_pct": 49.142,
+    "gross_share": 0.681,
+    "net_sum_pct": 28.968,
+    "net_share": 0.744,
+    "gross_bps_per_trade": 4.4,
+    "se_bps": 2.26,
+    "t_gross": 1.95,
+    "win_rate": 0.404
+   },
+   "open_across_t1": {
+    "n": 34,
+    "gross_sum_pct": 7.026,
+    "gross_share": 0.097,
+    "net_sum_pct": 5.463,
+    "net_share": 0.14,
+    "gross_bps_per_trade": 7.19,
+    "se_bps": 10.55,
+    "t_gross": 0.68,
+    "win_rate": 0.412
+   },
+   "open_across_t12": {
+    "n": 109,
+    "gross_sum_pct": 35.843,
+    "gross_share": 0.497,
+    "net_sum_pct": 31.259,
+    "net_share": 0.803,
+    "gross_bps_per_trade": 25.21,
+    "se_bps": 7.49,
+    "t_gross": 3.37,
+    "win_rate": 0.569
+   },
+   "open_across_t2_only": {
+    "n": 75,
+    "gross_sum_pct": 28.817,
+    "gross_share": 0.399,
+    "net_sum_pct": 25.795,
+    "net_share": 0.663,
+    "gross_bps_per_trade": 33.38,
+    "se_bps": 9.67,
+    "t_gross": 3.45,
+    "win_rate": 0.64
+   },
+   "entered_after_t1_same_day": {
+    "n": 33,
+    "gross_sum_pct": 1.377,
+    "gross_share": 0.019,
+    "net_sum_pct": 0.354,
+    "net_share": 0.009,
+    "gross_bps_per_trade": 10.66,
+    "se_bps": 6.85,
+    "t_gross": 1.56,
+    "win_rate": 0.515
+   },
+   "entered_after_t12_same_day": {
+    "n": 97,
+    "gross_sum_pct": 0.918,
+    "gross_share": 0.013,
+    "net_sum_pct": -2.585,
+    "net_share": -0.066,
+    "gross_bps_per_trade": 3.32,
+    "se_bps": 3.49,
+    "t_gross": 0.95,
+    "win_rate": 0.423
+   },
+   "t1_day_not_crossed_not_after": {
+    "n": 25,
+    "gross_sum_pct": -1.374,
+    "gross_share": -0.019,
+    "net_sum_pct": -3.089,
+    "net_share": -0.079,
+    "gross_bps_per_trade": -8.28,
+    "se_bps": 7.89,
+    "t_gross": -1.05,
+    "win_rate": 0.16
+   },
+   "t12_day_not_crossed_not_after": {
+    "n": 74,
+    "gross_sum_pct": -13.722,
+    "gross_share": -0.19,
+    "net_sum_pct": -18.727,
+    "net_share": -0.481,
+    "gross_bps_per_trade": -13.52,
+    "se_bps": 4.24,
+    "t_gross": -3.19,
+    "win_rate": 0.108
+   },
+   "AT_ENTRY_ahead_t1": {
+    "n": 59,
+    "gross_sum_pct": 5.653,
+    "gross_share": 0.078,
+    "net_sum_pct": 2.375,
+    "net_share": 0.061,
+    "gross_bps_per_trade": 0.63,
+    "se_bps": 6.96,
+    "t_gross": 0.09,
+    "win_rate": 0.305
+   },
+   "AT_ENTRY_ahead_t2_only": {
+    "n": 125,
+    "gross_sum_pct": 16.017,
+    "gross_share": 0.222,
+    "net_sum_pct": 9.633,
+    "net_share": 0.248,
+    "gross_bps_per_trade": 13.48,
+    "se_bps": 6.49,
+    "t_gross": 2.08,
+    "win_rate": 0.416
+   },
+   "AT_ENTRY_release_day_already_out": {
+    "n": 96,
+    "gross_sum_pct": 1.37,
+    "gross_share": 0.019,
+    "net_sum_pct": -2.061,
+    "net_share": -0.053,
+    "gross_bps_per_trade": 3.62,
+    "se_bps": 3.51,
+    "t_gross": 1.03,
+    "win_rate": 0.427
+   },
+   "AT_ENTRY_no_release_day": {
+    "n": 426,
+    "gross_sum_pct": 49.142,
+    "gross_share": 0.681,
+    "net_sum_pct": 28.968,
+    "net_share": 0.744,
+    "gross_bps_per_trade": 4.4,
+    "se_bps": 2.26,
+    "t_gross": 1.95,
+    "win_rate": 0.404
+   }
+  },
+  "day_split": {
+   "tier1": {
+    "days": 214,
+    "days_with_trades": 86,
+    "net_sum_pct": 2.349,
+    "gross_sum_pct": 6.791,
+    "net_mean_bps_per_day": 1.1,
+    "gross_mean_bps_per_day": 3.17
+   },
+   "tier2": {
+    "days": 459,
+    "days_with_trades": 178,
+    "net_sum_pct": 6.987,
+    "gross_sum_pct": 14.797,
+    "net_mean_bps_per_day": 1.52,
+    "gross_mean_bps_per_day": 3.22
+   },
+   "none": {
+    "days": 1133,
+    "days_with_trades": 405,
+    "net_sum_pct": 29.619,
+    "gross_sum_pct": 51.559,
+    "net_mean_bps_per_day": 2.61,
+    "gross_mean_bps_per_day": 4.55
+   }
+  },
+  "pieces": {
+   "tier1": {
+    "gross_sharpe_if_only_these_days": 0.332,
+    "net_sharpe_if_only_these_days": 0.118
+   },
+   "tier2": {
+    "gross_sharpe_if_only_these_days": 0.581,
+    "net_sharpe_if_only_these_days": 0.277
+   },
+   "none": {
+    "gross_sharpe_if_only_these_days": 1.269,
+    "net_sharpe_if_only_these_days": 0.749
+   }
+  },
+  "fat_tail": {
+   "k_top_days": 18,
+   "top_days_by_type_t0_t1_t2": [
+    9,
+    2,
+    7
+   ],
+   "worst_days_by_type_t0_t1_t2": [
+    10,
+    2,
+    6
+   ],
+   "daily_sd_bps_t0_t1_t2": [
+    44.37,
+    51.24,
+    44.44
+   ],
+   "base_rate_t0_t1_t2": [
+    0.627,
+    0.118,
+    0.254
+   ],
+   "p_release_days_in_top_by_chance": 0.193,
+   "top_share_of_total_net": 0.94,
+   "sharpe_net": 0.765,
+   "sharpe_net_ex_top1pct": 0.053,
+   "sharpe_timing": 0.759,
+   "sharpe_timing_ex_top1pct": 0.046,
+   "sharpe_gross": 1.406
+  },
+  "release_window_profit": {
+   "08:30": {
+    "release_window": {
+     "n": 71,
+     "mean_bps": 4.58,
+     "mean_abs_bps": 23.75,
+     "t": 0.99
+    },
+    "same_clock_window_no_release_day": {
+     "n": 169,
+     "mean_bps": 2.07,
+     "mean_abs_bps": 11.51,
+     "t": 1.66
+    }
+   },
+   "14:00": {
+    "release_window": {
+     "n": 16,
+     "mean_bps": -17.45,
+     "mean_abs_bps": 32.6,
+     "t": -1.39
+    },
+    "same_clock_window_no_release_day": {
+     "n": 197,
+     "mean_bps": -0.69,
+     "mean_abs_bps": 5.48,
+     "t": -1.28
+    }
+   }
+  },
+  "entries_within_15min_after_t12_release": 0
+ },
+ "prevday_first_break_low_vol": {
+  "freq": "1h",
+  "sharpe_net": 0.42111807911825516,
+  "sharpe_gross": 0.6834103820671381,
+  "trades": 253,
+  "recon": {
+   "sum_net_trades_pct": 9.856,
+   "sum_engine_daily_pct": 9.783,
+   "sum_gross_trades_pct": 15.929,
+   "sum_engine_gross_pct": 15.929,
+   "n_trades_shadow": 253,
+   "n_trades_engine": 253
+  },
+  "groups": {
+   "all": {
+    "n": 253,
+    "gross_sum_pct": 15.929,
+    "gross_share": 1.0,
+    "net_sum_pct": 9.856,
+    "net_share": 1.0,
+    "gross_bps_per_trade": 5.77,
+    "se_bps": 4.18,
+    "t_gross": 1.38,
+    "win_rate": 0.502
+   },
+   "tier1_day": {
+    "n": 29,
+    "gross_sum_pct": -5.4,
+    "gross_share": -0.339,
+    "net_sum_pct": -6.139,
+    "net_share": -0.623,
+    "gross_bps_per_trade": -24.06,
+    "se_bps": 15.82,
+    "t_gross": -1.52,
+    "win_rate": 0.345
+   },
+   "tier2_day": {
+    "n": 61,
+    "gross_sum_pct": 5.129,
+    "gross_share": 0.322,
+    "net_sum_pct": 3.674,
+    "net_share": 0.373,
+    "gross_bps_per_trade": 8.49,
+    "se_bps": 9.48,
+    "t_gross": 0.9,
+    "win_rate": 0.525
+   },
+   "no_t1t2_day": {
+    "n": 163,
+    "gross_sum_pct": 16.2,
+    "gross_share": 1.017,
+    "net_sum_pct": 12.321,
+    "net_share": 1.25,
+    "gross_bps_per_trade": 10.06,
+    "se_bps": 4.58,
+    "t_gross": 2.2,
+    "win_rate": 0.521
+   },
+   "open_across_t1": {
+    "n": 29,
+    "gross_sum_pct": -5.4,
+    "gross_share": -0.339,
+    "net_sum_pct": -6.139,
+    "net_share": -0.623,
+    "gross_bps_per_trade": -24.06,
+    "se_bps": 15.82,
+    "t_gross": -1.52,
+    "win_rate": 0.345
+   },
+   "open_across_t12": {
+    "n": 91,
+    "gross_sum_pct": -0.517,
+    "gross_share": -0.032,
+    "net_sum_pct": -2.725,
+    "net_share": -0.276,
+    "gross_bps_per_trade": -2.35,
+    "se_bps": 8.22,
+    "t_gross": -0.29,
+    "win_rate": 0.462
+   },
+   "open_across_t2_only": {
+    "n": 62,
+    "gross_sum_pct": 4.883,
+    "gross_share": 0.307,
+    "net_sum_pct": 3.413,
+    "net_share": 0.346,
+    "gross_bps_per_trade": 7.8,
+    "se_bps": 9.35,
+    "t_gross": 0.83,
+    "win_rate": 0.516
+   },
+   "entered_after_t1_same_day": {
+    "n": 0
+   },
+   "entered_after_t12_same_day": {
+    "n": 0
+   },
+   "t1_day_not_crossed_not_after": {
+    "n": 0
+   },
+   "t12_day_not_crossed_not_after": {
+    "n": 0
+   },
+   "AT_ENTRY_ahead_t1": {
+    "n": 29,
+    "gross_sum_pct": -5.4,
+    "gross_share": -0.339,
+    "net_sum_pct": -6.139,
+    "net_share": -0.623,
+    "gross_bps_per_trade": -24.06,
+    "se_bps": 15.82,
+    "t_gross": -1.52,
+    "win_rate": 0.345
+   },
+   "AT_ENTRY_ahead_t2_only": {
+    "n": 61,
+    "gross_sum_pct": 5.129,
+    "gross_share": 0.322,
+    "net_sum_pct": 3.674,
+    "net_share": 0.373,
+    "gross_bps_per_trade": 8.49,
+    "se_bps": 9.48,
+    "t_gross": 0.9,
+    "win_rate": 0.525
+   },
+   "AT_ENTRY_release_day_already_out": {
+    "n": 0
+   },
+   "AT_ENTRY_no_release_day": {
+    "n": 163,
+    "gross_sum_pct": 16.2,
+    "gross_share": 1.017,
+    "net_sum_pct": 12.321,
+    "net_share": 1.25,
+    "gross_bps_per_trade": 10.06,
+    "se_bps": 4.58,
+    "t_gross": 2.2,
+    "win_rate": 0.521
+   }
+  },
+  "day_split": {
+   "tier1": {
+    "days": 214,
+    "days_with_trades": 29,
+    "net_sum_pct": -6.139,
+    "gross_sum_pct": -5.4,
+    "net_mean_bps_per_day": -2.87,
+    "gross_mean_bps_per_day": -2.52
+   },
+   "tier2": {
+    "days": 459,
+    "days_with_trades": 62,
+    "net_sum_pct": 3.408,
+    "gross_sum_pct": 4.873,
+    "net_mean_bps_per_day": 0.74,
+    "gross_mean_bps_per_day": 1.06
+   },
+   "none": {
+    "days": 1133,
+    "days_with_trades": 162,
+    "net_sum_pct": 12.513,
+    "gross_sum_pct": 16.456,
+    "net_mean_bps_per_day": 1.1,
+    "gross_mean_bps_per_day": 1.45
+   }
+  },
+  "pieces": {
+   "tier1": {
+    "gross_sharpe_if_only_these_days": -0.509,
+    "net_sharpe_if_only_these_days": -0.573
+   },
+   "tier2": {
+    "gross_sharpe_if_only_these_days": 0.371,
+    "net_sharpe_if_only_these_days": 0.261
+   },
+   "none": {
+    "gross_sharpe_if_only_these_days": 1.024,
+    "net_sharpe_if_only_these_days": 0.786
+   }
+  },
+  "fat_tail": {
+   "k_top_days": 18,
+   "top_days_by_type_t0_t1_t2": [
+    9,
+    2,
+    7
+   ],
+   "worst_days_by_type_t0_t1_t2": [
+    4,
+    8,
+    6
+   ],
+   "daily_sd_bps_t0_t1_t2": [
+    17.86,
+    27.53,
+    23.06
+   ],
+   "base_rate_t0_t1_t2": [
+    0.627,
+    0.118,
+    0.254
+   ],
+   "p_release_days_in_top_by_chance": 0.193,
+   "top_share_of_total_net": 2.08,
+   "sharpe_net": 0.421,
+   "sharpe_net_ex_top1pct": -0.545,
+   "sharpe_timing": 0.414,
+   "sharpe_timing_ex_top1pct": -0.554,
+   "sharpe_gross": 0.683
+  },
+  "release_window_profit": {},
+  "entries_within_15min_after_t12_release": 0
+ },
+ "plain_pd_break_london_15m": {
+  "freq": "15m",
+  "sharpe_net": -0.14086226890517523,
+  "sharpe_gross": 0.29257930299178997,
+  "trades": 821,
+  "recon": {
+   "sum_net_trades_pct": -5.939,
+   "sum_engine_daily_pct": -6.11,
+   "sum_gross_trades_pct": 12.689,
+   "sum_engine_gross_pct": 12.689,
+   "n_trades_shadow": 821,
+   "n_trades_engine": 821
+  },
+  "groups": {
+   "all": {
+    "n": 821,
+    "gross_sum_pct": 12.689,
+    "gross_share": 1.0,
+    "net_sum_pct": -5.939,
+    "net_share": 1.0,
+    "gross_bps_per_trade": 0.84,
+    "se_bps": 2.69,
+    "t_gross": 0.31,
+    "win_rate": 0.465
+   },
+   "tier1_day": {
+    "n": 84,
+    "gross_sum_pct": -0.964,
+    "gross_share": -0.076,
+    "net_sum_pct": -2.885,
+    "net_share": 0.486,
+    "gross_bps_per_trade": -2.26,
+    "se_bps": 10.06,
+    "t_gross": -0.22,
+    "win_rate": 0.452
+   },
+   "tier2_day": {
+    "n": 211,
+    "gross_sum_pct": 4.298,
+    "gross_share": 0.339,
+    "net_sum_pct": -0.521,
+    "net_share": 0.088,
+    "gross_bps_per_trade": 1.43,
+    "se_bps": 5.56,
+    "t_gross": 0.26,
+    "win_rate": 0.464
+   },
+   "no_t1t2_day": {
+    "n": 526,
+    "gross_sum_pct": 9.354,
+    "gross_share": 0.737,
+    "net_sum_pct": -2.533,
+    "net_share": 0.427,
+    "gross_bps_per_trade": 1.1,
+    "se_bps": 3.18,
+    "t_gross": 0.35,
+    "win_rate": 0.468
+   },
+   "open_across_t1": {
+    "n": 83,
+    "gross_sum_pct": -0.937,
+    "gross_share": -0.074,
+    "net_sum_pct": -2.85,
+    "net_share": 0.48,
+    "gross_bps_per_trade": -2.14,
+    "se_bps": 10.18,
+    "t_gross": -0.21,
+    "win_rate": 0.458
+   },
+   "open_across_t12": {
+    "n": 297,
+    "gross_sum_pct": 2.193,
+    "gross_share": 0.173,
+    "net_sum_pct": -4.612,
+    "net_share": 0.776,
+    "gross_bps_per_trade": -0.12,
+    "se_bps": 4.87,
+    "t_gross": -0.02,
+    "win_rate": 0.458
+   },
+   "open_across_t2_only": {
+    "n": 214,
+    "gross_sum_pct": 3.13,
+    "gross_share": 0.247,
+    "net_sum_pct": -1.762,
+    "net_share": 0.297,
+    "gross_bps_per_trade": 0.67,
+    "se_bps": 5.5,
+    "t_gross": 0.12,
+    "win_rate": 0.458
+   },
+   "entered_after_t1_same_day": {
+    "n": 1,
+    "gross_sum_pct": -0.027,
+    "gross_share": -0.002,
+    "net_sum_pct": -0.035,
+    "net_share": 0.006,
+    "gross_bps_per_trade": -12.11,
+    "se_bps": NaN,
+    "t_gross": null,
+    "win_rate": 0.0
+   },
+   "entered_after_t12_same_day": {
+    "n": 1,
+    "gross_sum_pct": -0.027,
+    "gross_share": -0.002,
+    "net_sum_pct": -0.035,
+    "net_share": 0.006,
+    "gross_bps_per_trade": -12.11,
+    "se_bps": NaN,
+    "t_gross": null,
+    "win_rate": 0.0
+   },
+   "t1_day_not_crossed_not_after": {
+    "n": 0
+   },
+   "t12_day_not_crossed_not_after": {
+    "n": 0
+   },
+   "AT_ENTRY_ahead_t1": {
+    "n": 83,
+    "gross_sum_pct": -0.937,
+    "gross_share": -0.074,
+    "net_sum_pct": -2.85,
+    "net_share": 0.48,
+    "gross_bps_per_trade": -2.14,
+    "se_bps": 10.18,
+    "t_gross": -0.21,
+    "win_rate": 0.458
+   },
+   "AT_ENTRY_ahead_t2_only": {
+    "n": 211,
+    "gross_sum_pct": 4.298,
+    "gross_share": 0.339,
+    "net_sum_pct": -0.521,
+    "net_share": 0.088,
+    "gross_bps_per_trade": 1.43,
+    "se_bps": 5.56,
+    "t_gross": 0.26,
+    "win_rate": 0.464
+   },
+   "AT_ENTRY_release_day_already_out": {
+    "n": 1,
+    "gross_sum_pct": -0.027,
+    "gross_share": -0.002,
+    "net_sum_pct": -0.035,
+    "net_share": 0.006,
+    "gross_bps_per_trade": -12.11,
+    "se_bps": NaN,
+    "t_gross": null,
+    "win_rate": 0.0
+   },
+   "AT_ENTRY_no_release_day": {
+    "n": 526,
+    "gross_sum_pct": 9.354,
+    "gross_share": 0.737,
+    "net_sum_pct": -2.533,
+    "net_share": 0.427,
+    "gross_bps_per_trade": 1.1,
+    "se_bps": 3.18,
+    "t_gross": 0.35,
+    "win_rate": 0.468
+   }
+  },
+  "day_split": {
+   "tier1": {
+    "days": 214,
+    "days_with_trades": 83,
+    "net_sum_pct": -2.85,
+    "gross_sum_pct": -0.937,
+    "net_mean_bps_per_day": -1.33,
+    "gross_mean_bps_per_day": -0.44
+   },
+   "tier2": {
+    "days": 459,
+    "days_with_trades": 214,
+    "net_sum_pct": -1.428,
+    "gross_sum_pct": 3.446,
+    "net_mean_bps_per_day": -0.31,
+    "gross_mean_bps_per_day": 0.75
+   },
+   "none": {
+    "days": 1133,
+    "days_with_trades": 524,
+    "net_sum_pct": -1.831,
+    "gross_sum_pct": 10.18,
+    "net_mean_bps_per_day": -0.16,
+    "gross_mean_bps_per_day": 0.9
+   }
+  },
+  "pieces": {
+   "tier1": {
+    "gross_sharpe_if_only_these_days": -0.052,
+    "net_sharpe_if_only_these_days": -0.157
+   },
+   "tier2": {
+    "gross_sharpe_if_only_these_days": 0.15,
+    "net_sharpe_if_only_these_days": -0.062
+   },
+   "none": {
+    "gross_sharpe_if_only_these_days": 0.318,
+    "net_sharpe_if_only_these_days": -0.057
+   }
+  },
+  "fat_tail": {
+   "k_top_days": 18,
+   "top_days_by_type_t0_t1_t2": [
+    7,
+    4,
+    7
+   ],
+   "worst_days_by_type_t0_t1_t2": [
+    9,
+    4,
+    5
+   ],
+   "daily_sd_bps_t0_t1_t2": [
+    35.97,
+    46.9,
+    40.42
+   ],
+   "base_rate_t0_t1_t2": [
+    0.627,
+    0.118,
+    0.254
+   ],
+   "p_release_days_in_top_by_chance": 0.033,
+   "top_share_of_total_net": null,
+   "sharpe_net": -0.141,
+   "sharpe_net_ex_top1pct": -0.93,
+   "sharpe_timing": -0.152,
+   "sharpe_timing_ex_top1pct": -0.943,
+   "sharpe_gross": 0.293
+  },
+  "release_window_profit": {
+   "08:30": {
+    "release_window": {
+     "n": 189,
+     "mean_bps": -1.18,
+     "mean_abs_bps": 21.13,
+     "t": -0.51
+    },
+    "same_clock_window_no_release_day": {
+     "n": 524,
+     "mean_bps": 0.94,
+     "mean_abs_bps": 11.08,
+     "t": 1.35
+    }
+   },
+   "14:00": {
+    "release_window": {
+     "n": 43,
+     "mean_bps": -4.29,
+     "mean_abs_bps": 23.56,
+     "t": -0.79
+    },
+    "same_clock_window_no_release_day": {
+     "n": 503,
+     "mean_bps": -0.03,
+     "mean_abs_bps": 5.47,
+     "t": -0.1
+    }
+   }
+  },
+  "entries_within_15min_after_t12_release": 0
+ },
+ "plain_pd_break_london_1h": {
+  "freq": "1h",
+  "sharpe_net": 0.2501303359017296,
+  "sharpe_gross": 0.6703718792017265,
+  "trades": 744,
+  "recon": {
+   "sum_net_trades_pct": 10.394,
+   "sum_engine_daily_pct": 10.23,
+   "sum_gross_trades_pct": 27.437,
+   "sum_engine_gross_pct": 27.437,
+   "n_trades_shadow": 744,
+   "n_trades_engine": 744
+  },
+  "groups": {
+   "all": {
+    "n": 744,
+    "gross_sum_pct": 27.437,
+    "gross_share": 1.0,
+    "net_sum_pct": 10.394,
+    "net_share": 1.0,
+    "gross_bps_per_trade": 3.49,
+    "se_bps": 2.76,
+    "t_gross": 1.27,
+    "win_rate": 0.491
+   },
+   "tier1_day": {
+    "n": 75,
+    "gross_sum_pct": -0.596,
+    "gross_share": -0.022,
+    "net_sum_pct": -2.34,
+    "net_share": -0.225,
+    "gross_bps_per_trade": -2.81,
+    "se_bps": 11.35,
+    "t_gross": -0.25,
+    "win_rate": 0.453
+   },
+   "tier2_day": {
+    "n": 187,
+    "gross_sum_pct": 8.41,
+    "gross_share": 0.307,
+    "net_sum_pct": 4.099,
+    "net_share": 0.394,
+    "gross_bps_per_trade": 4.35,
+    "se_bps": 5.8,
+    "t_gross": 0.75,
+    "win_rate": 0.497
+   },
+   "no_t1t2_day": {
+    "n": 482,
+    "gross_sum_pct": 19.622,
+    "gross_share": 0.715,
+    "net_sum_pct": 8.636,
+    "net_share": 0.831,
+    "gross_bps_per_trade": 4.14,
+    "se_bps": 3.15,
+    "t_gross": 1.31,
+    "win_rate": 0.494
+   },
+   "open_across_t1": {
+    "n": 74,
+    "gross_sum_pct": 0.055,
+    "gross_share": 0.002,
+    "net_sum_pct": -1.682,
+    "net_share": -0.162,
+    "gross_bps_per_trade": 0.07,
+    "se_bps": 11.13,
+    "t_gross": 0.01,
+    "win_rate": 0.459
+   },
+   "open_across_t12": {
+    "n": 264,
+    "gross_sum_pct": 7.453,
+    "gross_share": 0.272,
+    "net_sum_pct": 1.332,
+    "net_share": 0.128,
+    "gross_bps_per_trade": 2.56,
+    "se_bps": 5.17,
+    "t_gross": 0.49,
+    "win_rate": 0.481
+   },
+   "open_across_t2_only": {
+    "n": 190,
+    "gross_sum_pct": 7.398,
+    "gross_share": 0.27,
+    "net_sum_pct": 3.014,
+    "net_share": 0.29,
+    "gross_bps_per_trade": 3.52,
+    "se_bps": 5.74,
+    "t_gross": 0.61,
+    "win_rate": 0.489
+   },
+   "entered_after_t1_same_day": {
+    "n": 1,
+    "gross_sum_pct": -0.65,
+    "gross_share": -0.024,
+    "net_sum_pct": -0.658,
+    "net_share": -0.063,
+    "gross_bps_per_trade": -216.02,
+    "se_bps": NaN,
+    "t_gross": null,
+    "win_rate": 0.0
+   },
+   "entered_after_t12_same_day": {
+    "n": 1,
+    "gross_sum_pct": -0.65,
+    "gross_share": -0.024,
+    "net_sum_pct": -0.658,
+    "net_share": -0.063,
+    "gross_bps_per_trade": -216.02,
+    "se_bps": NaN,
+    "t_gross": null,
+    "win_rate": 0.0
+   },
+   "t1_day_not_crossed_not_after": {
+    "n": 0
+   },
+   "t12_day_not_crossed_not_after": {
+    "n": 0
+   },
+   "AT_ENTRY_ahead_t1": {
+    "n": 74,
+    "gross_sum_pct": 0.055,
+    "gross_share": 0.002,
+    "net_sum_pct": -1.682,
+    "net_share": -0.162,
+    "gross_bps_per_trade": 0.07,
+    "se_bps": 11.13,
+    "t_gross": 0.01,
+    "win_rate": 0.459
+   },
+   "AT_ENTRY_ahead_t2_only": {
+    "n": 187,
+    "gross_sum_pct": 8.41,
+    "gross_share": 0.307,
+    "net_sum_pct": 4.099,
+    "net_share": 0.394,
+    "gross_bps_per_trade": 4.35,
+    "se_bps": 5.8,
+    "t_gross": 0.75,
+    "win_rate": 0.497
+   },
+   "AT_ENTRY_release_day_already_out": {
+    "n": 1,
+    "gross_sum_pct": -0.65,
+    "gross_share": -0.024,
+    "net_sum_pct": -0.658,
+    "net_share": -0.063,
+    "gross_bps_per_trade": -216.02,
+    "se_bps": NaN,
+    "t_gross": null,
+    "win_rate": 0.0
+   },
+   "AT_ENTRY_no_release_day": {
+    "n": 482,
+    "gross_sum_pct": 19.622,
+    "gross_share": 0.715,
+    "net_sum_pct": 8.636,
+    "net_share": 0.831,
+    "gross_bps_per_trade": 4.14,
+    "se_bps": 3.15,
+    "t_gross": 1.31,
+    "win_rate": 0.494
+   }
+  },
+  "day_split": {
+   "tier1": {
+    "days": 214,
+    "days_with_trades": 74,
+    "net_sum_pct": -1.682,
+    "gross_sum_pct": 0.055,
+    "net_mean_bps_per_day": -0.79,
+    "gross_mean_bps_per_day": 0.03
+   },
+   "tier2": {
+    "days": 459,
+    "days_with_trades": 190,
+    "net_sum_pct": 3.245,
+    "gross_sum_pct": 7.612,
+    "net_mean_bps_per_day": 0.71,
+    "gross_mean_bps_per_day": 1.66
+   },
+   "none": {
+    "days": 1133,
+    "days_with_trades": 479,
+    "net_sum_pct": 8.668,
+    "gross_sum_pct": 19.77,
+    "net_mean_bps_per_day": 0.77,
+    "gross_mean_bps_per_day": 1.74
+   }
+  },
+  "pieces": {
+   "tier1": {
+    "gross_sharpe_if_only_these_days": 0.003,
+    "net_sharpe_if_only_these_days": -0.095
+   },
+   "tier2": {
+    "gross_sharpe_if_only_these_days": 0.344,
+    "net_sharpe_if_only_these_days": 0.147
+   },
+   "none": {
+    "gross_sharpe_if_only_these_days": 0.668,
+    "net_sharpe_if_only_these_days": 0.293
+   }
+  },
+  "fat_tail": {
+   "k_top_days": 18,
+   "top_days_by_type_t0_t1_t2": [
+    6,
+    6,
+    6
+   ],
+   "worst_days_by_type_t0_t1_t2": [
+    8,
+    5,
+    5
+   ],
+   "daily_sd_bps_t0_t1_t2": [
+    33.18,
+    45.66,
+    38.91
+   ],
+   "base_rate_t0_t1_t2": [
+    0.627,
+    0.118,
+    0.254
+   ],
+   "p_release_days_in_top_by_chance": 0.012,
+   "top_share_of_total_net": 2.93,
+   "sharpe_net": 0.25,
+   "sharpe_net_ex_top1pct": -0.549,
+   "sharpe_timing": 0.239,
+   "sharpe_timing_ex_top1pct": -0.562,
+   "sharpe_gross": 0.67
+  },
+  "release_window_profit": {},
+  "entries_within_15min_after_t12_release": 0
+ }
+}

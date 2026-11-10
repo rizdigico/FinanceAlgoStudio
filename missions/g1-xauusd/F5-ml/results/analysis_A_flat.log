@@ -1,0 +1,15 @@
+E1_original {"flat_hour": 12.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.523 engine 0.509 pct 96.0
+E1_original {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.732 engine 0.717 pct 99.0
+F1_controls {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.946 engine 0.943 pct 99.7
+F1_controls {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": 1.0, "top_ proxy 0.452 engine 0.441 pct 94.7
+F1_controls {"flat_hour": 14.0, "model": "rule", "rule_feat": "har_over_atrd", "rule_sign": -1.0, "top proxy 0.227 engine 0.237 pct 83.7
+G1_pseudo_holdout {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.952 engine 0.939 pct 100.0
+G1_pseudo_holdout {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.723 engine 0.717 pct 99.7
+G2_gate_surface {"flat_hour": 13.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.929 engine 0.767 pct 100.0
+G2_gate_surface {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.807 engine 0.715 pct 100.0
+G2_gate_surface {"flat_hour": 15.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.617 engine 0.582 pct 98.7
+G2_gate_surface {"flat_hour": 13.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 1.012 engine 0.948 pct 100.0
+G2_gate_surface {"flat_hour": 15.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.701 engine 0.731 pct 99.3
+G2_gate_surface {"flat_hour": 13.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.803 engine 0.727 pct 100.0
+G2_gate_surface {"flat_hour": 14.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.777 engine 0.746 pct 100.0
+G2_gate_surface {"flat_hour": 15.0, "model": "rule", "pred_start": "2015-07-01", "rule_feat": "har_over_at proxy 0.551 engine 0.506 pct 99.0

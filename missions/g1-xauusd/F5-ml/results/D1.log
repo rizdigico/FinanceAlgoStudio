@@ -1,0 +1,9 @@
+[D1_seq_meta] 2 new / 2 configs in 33s; total distinct so far 76
+{"model": "cnn_meta", "top_frac": 0.3333333333333333}                                                          g= 0.31 1x=-0.13 tim=-0.13 | wf tim=-0.16 [-0.23 -0.72  0.06] tr= 750 be=0.71 ex=0.003
+{"model": "gru_meta", "top_frac": 0.3333333333333333}                                                          g=-0.36 1x=-0.81 tim=-0.82 | wf tim=-0.97 [-0.70 -2.03 -0.67] tr= 778 be=0.0 ex=0.010
+[D1_seq_dir_1h] 3 new / 3 configs in 153s; total distinct so far 79
+{"H": 4, "L": 48, "arch": "cnn", "min_train": 6000, "train_stride": 1}                                         g=-0.54 1x=-1.40 tim=-1.32 | wf tim=-1.50 [-1.27 -2.48 -1.22] tr= 768 be=0.0 ex=-0.053
+{"H": 4, "L": 48, "arch": "gru", "min_train": 6000, "train_stride": 1}                                         g= 0.11 1x=-0.94 tim=-0.95 | wf tim=-1.12 [-1.20 -1.52 -0.82] tr= 875 be=0.11 ex=0.009
+{"H": 8, "L": 48, "arch": "cnn", "min_train": 6000, "train_stride": 1}                                         g= 0.01 1x=-0.68 tim=-0.66 | wf tim=-0.76 [-0.93 -0.77 -0.57] tr= 719 be=0.01 ex=-0.024
+[D1_seq_dir_15m] 1 new / 1 configs in 36s; total distinct so far 80
+{"H": 8, "L": 64, "arch": "cnn", "epochs": 6, "min_train": 12000, "train_stride": 4}                           g=-0.34 1x=-1.23 tim=-1.25 | wf tim=-1.51 [-2.27 -1.83 -0.59] tr= 815 be=0.0 ex=0.033

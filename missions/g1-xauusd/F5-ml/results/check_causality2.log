@@ -1,0 +1,26 @@
+PASS f5_direct lgbm_clf 1h 12711 signals 26
+PASS f5_direct lgbm_clf 1h 31709 signals 962
+PASS f5_direct lgbm_clf 1h 35643 signals 1139
+PASS f5_direct lgbm_clf 1h 35729 signals 1141
+PASS f5_direct ridge gate 1h 12711 signals 15
+PASS f5_direct ridge gate 1h 31709 signals 495
+PASS f5_direct ridge gate 1h 35643 signals 588
+PASS f5_direct 15m 15m 126449 signals 1136
+PASS f5_direct 15m 15m 142255 signals 1372
+PASS f5_seq cnn 1h 31709 signals 1230
+PASS f5_seq cnn 1h 35643 signals 1369
+PASS f5_meta2 regime 15m 50120 signals 62
+PASS f5_meta2 regime 15m 126449 signals 1738
+PASS f5_meta2 regime 15m 142255 signals 2085
+PASS f5_meta2 bigC clf 15m 50120 signals 43
+PASS f5_meta2 bigC clf 15m 126449 signals 1040
+PASS f5_meta2 bigC clf 15m 142255 signals 1282
+PASS f5_meta2 two-stage 15m 50120 signals 16
+PASS f5_meta2 two-stage 15m 126449 signals 441
+PASS f5_meta2 two-stage 15m 142255 signals 576
+PASS f5_meta2 cnn_meta 15m 126449 signals 919
+PASS f5_meta2 cnn_meta 15m 142255 signals 1132
+PASS NEGATIVE CONTROL (leaky score; must FAIL) 15m 62751 signals 321
+FAIL NEGATIVE CONTROL (leaky score; must FAIL) 15m 84024 signals 761
+PASS NEGATIVE CONTROL (leaky score; must FAIL) 15m 147762 signals 2107
+main checks all pass: True | negative control detected (some cut fails): True
