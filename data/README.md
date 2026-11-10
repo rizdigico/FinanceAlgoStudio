@@ -35,7 +35,7 @@ instruments are like that (`bid_ask: false`).
 | EURUSD GBPUSD USDJPY AUDUSD NZDUSD USDCAD USDCHF EURJPY GBPJPY EURGBP, XAUUSD XAGUSD, WTI BRENT | `lse` (London Strategic Edge) | MID of bid and ask, one price | 2015-01-01 to yesterday |
 | US500 USTEC DE40 UK100 JP225 | `histdata` (HistData.com) | BID only, one price | 2015-01-01 to the latest published day |
 | BTCUSDT ... DOTUSDT (12 symbols) | `binance_um` | trade price | 2020 to yesterday |
-| US30 | `dukascopy` (true bid and ask) | not pulled: see below | none |
+| US30 | `dukascopy` (true bid and ask) | true bid and ask | pulled polite, newest year first; see `data/logs/dukascopy_us30.log` |
 
 Check `docs/data/QA_REPORT.md` for what is actually on disk, row counts, gaps, and the
 cross-checks between sources.
@@ -93,23 +93,27 @@ cross-checks between sources.
   WTIUSD, BCOUSD, XAUUSD, XAGUSD and the FX pairs under their plain names (the documented
   fallback for every LSE instrument: set `vendor: histdata`, `vendor_symbol: EURUSD`).
 
-### Dukascopy: true bid and ask, closed to us
+### Dukascopy: true bid and ask, usable only politely (US30)
 
 * Files: `https://datafeed.dukascopy.com/datafeed/{SYMBOL}/{YYYY}/{MM0}/{DD}/{BID|ASK}_candles_min_1.bi5`
-  (zero-based month, LZMA, 24-byte records). Only EURUSD 2015-01 and 2015-02 were ever pulled.
+  (zero-based month, LZMA, 24-byte records). Only EURUSD 2015-01 and 2015-02 were pulled in the
+  first run; since then only US30.
 * **The throttling lesson.** The first backfill ran 4 workers at 2 to 3 requests a second.
-  After about 100 requests the server answered HTTP 503 (107-byte body) to everything from this
+  After about 100 files the server answered HTTP 503 (107-byte body) to everything from this
   machine, and later `429 {"error": "Too Many Requests. For instructions, see:
-  https://wiki.dukascopy.com/en/development/data-export/"}`. That page now sends bulk users to a
-  requester-pays AWS S3 bucket (`cfg-public-proper-wallaby`, eu-west-1) that needs paid AWS
-  credentials. The anonymous feed answered erratically afterwards: single polite requests came
-  back 200, 429 or 503 within the same minute, so it is not a usable bulk source from this
-  address. No safe sustained rate could be measured; the only rate known to be unsafe is
-  2 to 3 requests a second with several workers.
-* If it is ever needed again use polite mode (`pull --symbols ... ` runs Dukascopy polite by
-  default; `dukascopy.download(..., polite=True)`): one worker, at least 1.5 s between requests,
-  a 5-minute sleep on the first 429/503/timeout (escalating x2), a hard stop after three in a
-  row that leaves the run resumable. Never use more than that.
+  https://wiki.dukascopy.com/en/development/data-export/"}`, single polite requests included, for
+  about two hours. That page now sends bulk users to a requester-pays AWS S3 bucket
+  (`cfg-public-proper-wallaby`, eu-west-1) that needs paid AWS credentials. Answers were erratic
+  for a few minutes (200, 429 and 503 within one minute, including a 429 for a file already
+  fetched before), then from about 12:28 UTC on 2026-11-10 slow requests worked again.
+* **Measured safe rates.** One request every 20 s: 11 of 12 answered 200 (the first was a 503).
+  One request every 3 s (`--delay 3`, the setting used for US30): 0 throttle signals over the
+  first minutes of the run (see the log for the whole run). Unsafe: 2 to 3 requests a second with
+  several workers. Nothing between 3 s and 0.4 s has been tried, and it stays untried.
+* Polite mode is the default of `pull` for Dukascopy (`dukascopy.download(..., polite=True)`):
+  one worker, at least 1.5 s between requests (`--delay`), a 5-minute sleep on the first
+  429/503/timeout (escalating x2), a hard stop after three in a row that leaves the run
+  resumable (rerun the same command). `--fast` restores the multi-worker mode; do not use it.
 
 ### Crypto
 

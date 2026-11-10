@@ -19,5 +19,9 @@ if [ -z "$(ls -A data/bars 2>/dev/null)" ]; then
   echo "  .venv/bin/riz data pull --symbols EURUSD,XAUUSD,US500,BTCUSDT --start 2015-01-01"
 fi
 
+if [ ! -f .env ] && [ -z "${LSE_API_KEY:-}" ]; then
+  echo "No LSE_API_KEY: FX, metal and oil downloads will not run until the key is supplied."
+fi
+
 echo "== health"
 .venv/bin/riz doctor || true

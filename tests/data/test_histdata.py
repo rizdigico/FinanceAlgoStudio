@@ -302,6 +302,12 @@ def test_live_eurusd_year_form_and_zip(data_env, monkeypatch):
         pytest.skip(f"vendor refused: {st['stopped']}")
     bars = store.load_bars("EURUSD", start="2019-03-01", end="2019-03-11")
     assert 5000 < len(bars) < 9000 and 1.0 < bars.bid_c[0] < 1.3
-    # winter weekly open: first bar of the week is at 22:00-22:10 UTC on a Sunday
-    first = dt.datetime.fromtimestamp(bars.ts[0] / 1e9, dt.UTC)
-    assert first.hour in (21, 22) and first.weekday() in (6, 4)
+    # The weekly open must land at the real 17:00 New York time. 2019-03-03 is a winter Sunday
+    # (22:00 UTC); 2019-03-10 is the day US clocks changed (21:00 UTC): the vendor stamps the
+    # second open 16:00, the stamp rule must still put it at 21:00 UTC.
+    opens = {}
+    for t in bars.ts:
+        d = dt.datetime.fromtimestamp(t / 1e9, dt.UTC)
+        if d.weekday() == 6:
+            opens.setdefault(d.date(), d)
+    assert opens[dt.date(2019, 3, 3)].hour == 22 and opens[dt.date(2019, 3, 10)].hour == 21

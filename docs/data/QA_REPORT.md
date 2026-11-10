@@ -1,6 +1,6 @@
 # Data QA report
 
-Generated 2026-11-10 12:24 UTC by `rizalgo.data.qa.report_all()`. 20 symbols, 1 with hard errors.
+Generated 2026-11-10 12:39 UTC by `rizalgo.data.qa.report_all()`. 21 symbols, 0 with hard errors.
 
 Checks cover the whole stored history, lockbox period included (integrity only).
 Spread columns are bps of mid at the bar close; single-price sources (crypto, LSE,
@@ -13,20 +13,21 @@ HistData) store no spread (0.00): theirs is synthetic and applied on load.
 | BCHUSDT | yes | 3,605,760 | 2020-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 561 | 0 | 1 | - | 2 |
 | BNBUSDT | yes | 3,547,679 | 2020-02-10 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 789 | 0 | 1 | - | 2 |
 | BTCUSDT | yes | 3,605,760 | 2020-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 629 | 0 | 1 | - | 2 |
-| DE40 | yes | 2,305,689 | 2015-01-02 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 303 | 0 | 27 | 98% @ None | 2 |
-| DOGEUSDT | **NO** | 3,330,180 | 2020-07-10 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 1552 | 1 | 1 | - | 3 |
+| DE40 | yes | 2,305,689 | 2015-01-02 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 303 | 0 | 27 | 98% @ 00:02 | 2 |
+| DOGEUSDT | yes | 3,330,180 | 2020-07-10 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 1552 | 0 | 1 | - | 3 |
 | DOTUSDT | yes | 3,268,380 | 2020-08-22 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 280 | 0 | 1 | - | 2 |
 | ETHUSDT | yes | 3,605,760 | 2020-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 483 | 0 | 1 | - | 2 |
-| EURUSD | yes | 4,362,202 | 2015-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 202 | 0 | 9 | 98% @ None | 2 |
-| GBPUSD | yes | 1,851,833 | 2015-01-02 | 2019-12-31 | 0.00 | 0.00 | 0 | 0 | 212 | 0 | 4 | 92% @ None | 2 |
-| JP225 | yes | 3,519,280 | 2015-01-01 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 80 | 0 | 23 | 85% @ None | 3 |
+| EURUSD | yes | 4,362,202 | 2015-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 202 | 0 | 9 | 98% @ 17:04 | 2 |
+| GBPUSD | yes | 1,851,833 | 2015-01-02 | 2019-12-31 | 0.00 | 0.00 | 0 | 0 | 212 | 0 | 4 | 92% @ 17:00 | 2 |
+| JP225 | yes | 3,519,280 | 2015-01-01 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 80 | 0 | 23 | 85% @ 18:00 | 3 |
 | LINKUSDT | yes | 3,582,240 | 2020-01-17 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 372 | 0 | 1 | - | 2 |
 | LTCUSDT | yes | 3,586,551 | 2020-01-09 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 473 | 0 | 3 | - | 2 |
 | SOLUSDT | yes | 3,228,060 | 2020-09-14 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 444 | 0 | 3 | - | 2 |
-| UK100 | yes | 3,411,524 | 2015-01-02 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 252 | 0 | 42 | 94% @ None | 2 |
-| US500 | yes | 3,670,715 | 2015-01-01 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 557 | 0 | 21 | 96% @ None | 2 |
-| USTEC | yes | 3,995,625 | 2015-01-01 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 627 | 0 | 22 | 91% @ None | 3 |
-| XAUUSD | yes | 4,122,194 | 2015-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 425 | 0 | 28 | 97% @ None | 2 |
+| UK100 | yes | 3,411,524 | 2015-01-02 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 252 | 0 | 42 | 94% @ 23:02 | 2 |
+| US30 | yes | 37,303 | 2026-10-01 | 2026-11-09 | 0.38 | 0.43 | 0 | 0 | 1 | 0 | 0 | - | 1 |
+| US500 | yes | 3,670,715 | 2015-01-01 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 557 | 0 | 21 | 96% @ 18:00 | 2 |
+| USTEC | yes | 3,995,625 | 2015-01-01 | 2026-11-06 | 0.00 | 0.00 | 0 | 0 | 627 | 0 | 22 | 91% @ 18:00 | 3 |
+| XAUUSD | yes | 4,122,194 | 2015-01-01 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 425 | 0 | 28 | 97% @ 18:00 | 2 |
 | XRPUSDT | yes | 3,590,859 | 2020-01-06 | 2026-11-09 | 0.00 | 0.00 | 0 | 0 | 860 | 0 | 3 | - | 2 |
 
 ## Sources and price labels
@@ -53,6 +54,7 @@ full spread in bps of price) when loaded. Only Dukascopy bars carry a real sprea
 | LTCUSDT | binance_um | LTCUSDT | one price per bar: trade price | 2 |
 | SOLUSDT | binance_um | SOLUSDT | one price per bar: trade price | 2 |
 | UK100 | histdata | UKXGBP | one price per bar: the BID only (HistData publishes no ask) | 2 |
+| US30 | dukascopy | USA30IDXUSD | true bid and ask bars | from bars |
 | US500 | histdata | SPXUSD | one price per bar: the BID only (HistData publishes no ask) | 1.5 |
 | USTEC | histdata | NSXUSD | one price per bar: the BID only (HistData publishes no ask) | 1.5 |
 | XAUUSD | lse | commodities:XAU/USD | one price per bar: the MID of bid and ask (verified against Dukascopy bid/ask) | 3 |
@@ -92,13 +94,17 @@ Time alignment, day by day (best shift of the second source among 0, -60, +60 mi
 
 ## Vendor notes (read before trusting a series)
 
-- **Dukascopy is closed to this machine.** After 2 months of EURUSD (2015-01, 2015-02) the
-  datafeed answered HTTP 503, then `429 {"error": "Too Many Requests. For instructions, see:
+- **Dukascopy was closed to this machine, and only polite access works.** After 2 months of
+  EURUSD (2015-01, 2015-02) the datafeed answered HTTP 503 (107-byte body), then
+  `429 {"error": "Too Many Requests. For instructions, see:
   https://wiki.dukascopy.com/en/development/data-export/"}` to every request, including single
-  polite ones half an hour apart. That page moves bulk access to a requester-pays AWS S3 bucket
-  that needs paid AWS credentials. The raw files of the two months are kept in
-  `data/raw/dukascopy/` and `data/xcheck/EURUSD_dukascopy_2015.parquet` (used for the
-  cross-checks above); the stored EURUSD series itself is now the LSE series.
+  polite ones, for about two hours. That page moves bulk access to a requester-pays AWS S3
+  bucket that needs paid AWS credentials. From about 12:28 UTC on 2026-11-10 slow requests were
+  answered again (12 requests 20 s apart: 11 x 200, the first 503; then a run at one request
+  per 3 s over several hours, see `data/logs/dukascopy_us30.log`). It is used only for US30,
+  which no free source covers at 1 minute, always in polite mode. The raw files of the two
+  EURUSD months are kept in `data/raw/dukascopy/` and `data/xcheck/EURUSD_dukascopy_2015.parquet`
+  (used for the cross-checks above); the stored EURUSD series itself is the LSE series.
 - **LSE (London Strategic Edge)** supplies FX, metals and energy. Bars are the MID of bid and
   ask built from quotes, time-stamped with the bar open in true UTC (checked: median close
   difference to the Dukascopy mid 0.000 bps, return correlation 0.99 at lag 0 and about 0 at
@@ -116,8 +122,8 @@ Time alignment, day by day (best shift of the second source among 0, -60, +60 mi
   it on every symbol.
 - **Index history.** LSE has no 1-minute index CFD history before 2023-02 (cash session only),
   and its `futures` market (S&P 500, Nasdaq 100, Dow, Russell, 24 h) starts 2017-04, so the
-  index CFDs stay on HistData. US30 has no free 1-minute source for 2015-2022 and is not
-  stored.
+  index CFDs stay on HistData. HistData has no Dow Jones: US30 comes from Dukascopy (true
+  bid and ask).
 
 
 ## Per-symbol findings
@@ -219,7 +225,7 @@ Time alignment, day by day (best shift of the second source among 0, -60, +60 mi
 ### DOGEUSDT
 
 - warn: 1552 one-bar returns beyond 2.44% (30 robust sigmas); 123 revert on the next bar; largest: +30.26% at 2025-10-10T21:21:00Z, -25.01% at 2025-10-10T21:18:00Z, -23.99% at 2025-10-10T21:20:00Z
-- ERROR: 1 scale jumps between consecutive daily median prices: x4.06 on 2021-01-29
+- warn: 1 multi-fold daily moves without a one-minute discontinuity (genuine price run, not a scale error): x4.06 on 2021-01-29
 - warn: 1 gaps longer than 60 min; largest: 24.0h after 2026-10-27T23:59:00Z
 
 | Year | Rows | Days | Bars/day | % of 24h |
@@ -380,6 +386,14 @@ Time alignment, day by day (best shift of the second source among 0, -60, +60 mi
 | 2024 | 333,259 | 313 | 1065 | 73.9 |
 | 2025 | 337,370 | 311 | 1085 | 75.3 |
 | 2026 | 290,219 | 265 | 1095 | 76.1 |
+
+### US30
+
+- warn: 1 one-bar returns beyond 0.43% (30 robust sigmas); 0 revert on the next bar; largest: -0.44% at 2026-10-14T12:30:00Z
+
+| Year | Rows | Days | Bars/day | % of 24h |
+|---|---:|---:|---:|---:|
+| 2026 | 37,303 | 34 | 1097 | 76.2 |
 
 ### US500
 

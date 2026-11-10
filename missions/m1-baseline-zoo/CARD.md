@@ -23,8 +23,21 @@ Purpose: first end-to-end run of the lab on real data. The strategies are benchm
 expected outcome for most of them is Reject or Park.
 
 ## Log
-Dated notes: what was tried, what was learned, what was abandoned and why.
+- 2026-11-10: Ran each strategy at its default parameters with its declared grid through
+  RVS-1 on EURUSD and XAUUSD (1h; 5m for the opening-range breakout), development data
+  2015-01 to 2024-06. Lockbox not opened. Costs as in `configs/costs.yaml`.
 
 ## Outcome
-Verdicts are written to `verdicts/` by the gauntlet. Summarise here when the mission closes,
-including what did NOT work.
+All six rejected at G2 (not profitable after costs). Net annual Sharpe at defaults:
+atr_trend -0.30, trend_ema -0.43, donchian -0.72, orb -1.02, meanrev_z -1.16,
+time_of_day -1.90. Nothing reached the statistical gates.
+
+What this does and does not show: the default configurations of these textbook rules have no
+net edge on these two instruments at these bar sizes. Only the defaults were submitted; the
+other grid members were not evaluated because the gauntlet stops at the first hard failure.
+Useful next steps, each a new mission: lower-turnover variants (daily bars), the wider
+instrument set once its history lands, and filters that trade only when the expected move is
+large relative to cost.
+
+A PropSim run on `atr_trend-1h` is in `propsim/` as a pipeline check. It has no validated
+edge, so it shows the zero-edge case only.

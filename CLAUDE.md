@@ -53,6 +53,19 @@ artifacts live in the local `data/` cache (gitignored) and in external storage w
 - Knowledge cutoff caution: ideas an AI proposes may reflect knowledge of market history up to
   its training cutoff. The lockbox includes all data after mid-2026 for that reason.
 
+## Data sources and keys
+
+| Instruments | Source | Notes |
+|---|---|---|
+| FX, gold, silver, oil | London Strategic Edge (`LSE_API_KEY` in the gitignored `.env`) | Mid prices; 12.5M rows a day on the free plan, so a full backfill takes days. The downloader stops at 85% of the budget and resumes after 00:00 UTC |
+| Index CFDs | HistData | Bid only; DE40 has a quarantined gap 2020-06 to 2023-12 |
+| Crypto perpetuals | Binance bulk archive | Trade bars |
+| US30 | Dukascopy, polite mode only | Above about one request every 3 seconds this machine gets blocked |
+
+Mid-price and bid-only sources get a modelled spread from `configs/costs.yaml`. Read
+`docs/data/QA_REPORT.md` before trusting an instrument. The `.env` file does not survive the
+container: if `LSE_API_KEY` is missing, ask the owner to supply it through the credential form.
+
 ## Delegation
 
 The main session orchestrates, reviews and does final fixes. Bulk building and research work

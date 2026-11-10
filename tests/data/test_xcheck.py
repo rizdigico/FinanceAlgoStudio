@@ -80,4 +80,4 @@ def test_results_are_recorded_and_rendered_into_the_report(data_env):
     assert set(xcheck.load_results()) == {"EURUSD A vs B", "alignment X"}
     md = qa.render([qa.QAReport(symbol="EURUSD", rows=0, first=None, last=None)])
     assert "## Source cross-checks" in md and "EURUSD A vs B" in md and "2021-01-04 -> +0" in md
-    assert "## Sources and price labels" in md and "Dukascopy is closed" in md
+    assert "## Sources and price labels" in md and "Dukascopy was closed" in md

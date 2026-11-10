@@ -482,13 +482,17 @@ def _xcheck_section() -> list[str]:
 
 VENDOR_NOTES = """## Vendor notes (read before trusting a series)
 
-- **Dukascopy is closed to this machine.** After 2 months of EURUSD (2015-01, 2015-02) the
-  datafeed answered HTTP 503, then `429 {"error": "Too Many Requests. For instructions, see:
+- **Dukascopy was closed to this machine, and only polite access works.** After 2 months of
+  EURUSD (2015-01, 2015-02) the datafeed answered HTTP 503 (107-byte body), then
+  `429 {"error": "Too Many Requests. For instructions, see:
   https://wiki.dukascopy.com/en/development/data-export/"}` to every request, including single
-  polite ones half an hour apart. That page moves bulk access to a requester-pays AWS S3 bucket
-  that needs paid AWS credentials. The raw files of the two months are kept in
-  `data/raw/dukascopy/` and `data/xcheck/EURUSD_dukascopy_2015.parquet` (used for the
-  cross-checks above); the stored EURUSD series itself is now the LSE series.
+  polite ones, for about two hours. That page moves bulk access to a requester-pays AWS S3
+  bucket that needs paid AWS credentials. From about 12:28 UTC on 2026-11-10 slow requests were
+  answered again (12 requests 20 s apart: 11 x 200, the first 503; then a run at one request
+  per 3 s over several hours, see `data/logs/dukascopy_us30.log`). It is used only for US30,
+  which no free source covers at 1 minute, always in polite mode. The raw files of the two
+  EURUSD months are kept in `data/raw/dukascopy/` and `data/xcheck/EURUSD_dukascopy_2015.parquet`
+  (used for the cross-checks above); the stored EURUSD series itself is the LSE series.
 - **LSE (London Strategic Edge)** supplies FX, metals and energy. Bars are the MID of bid and
   ask built from quotes, time-stamped with the bar open in true UTC (checked: median close
   difference to the Dukascopy mid 0.000 bps, return correlation 0.99 at lag 0 and about 0 at
@@ -506,8 +510,8 @@ VENDOR_NOTES = """## Vendor notes (read before trusting a series)
   it on every symbol.
 - **Index history.** LSE has no 1-minute index CFD history before 2023-02 (cash session only),
   and its `futures` market (S&P 500, Nasdaq 100, Dow, Russell, 24 h) starts 2017-04, so the
-  index CFDs stay on HistData. US30 has no free 1-minute source for 2015-2022 and is not
-  stored.
+  index CFDs stay on HistData. HistData has no Dow Jones: US30 comes from Dukascopy (true
+  bid and ask).
 """
 
 

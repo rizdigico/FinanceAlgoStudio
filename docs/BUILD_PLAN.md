@@ -1,6 +1,11 @@
 # RizAlgoStudio: Build Plan and Report
 
-Version 1.0, 10 November 2026. Status: awaiting review. Nothing below is built yet.
+Version 1.0, 10 November 2026. Status: **built the same day.** This document is the design
+rationale and is kept as written. Where the build differs, these are authoritative:
+`docs/VALIDATION_STANDARD.md` (the standard), `docs/CALIBRATION_REPORT.md` (its measured error
+rates), `docs/data/QA_REPORT.md` and `data/README.md` (data sources, which changed: London
+Strategic Edge for FX, metals and energy; HistData for index CFDs; Binance for crypto;
+Dukascopy only for US30), `docs/propsim/FIRMS.md` (firm rules and verification status).
 
 ---
 

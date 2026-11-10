@@ -6,13 +6,14 @@ description: Pull, check, and persist market data for RizAlgoStudio. Use at sess
 # Market data
 
 - What is on disk: `.venv/bin/riz data status`
-- Download or extend (resumable; Dukascopy is throttled, so long ranges take hours):
+- Download or extend (resumable; sources and their limits are in `CLAUDE.md` and `data/README.md`;
+  the FX source has a daily row limit, so add `--lse-wait` to a detached run to let it resume itself):
   ```bash
   .venv/bin/riz data pull --symbols EURUSD,XAUUSD --start 2015-01-01
   ```
   For long backfills run it detached and check the log:
   ```bash
-  setsid nohup .venv/bin/python -m rizalgo.data.pull --start 2015-01-01 > data/logs/backfill.log 2>&1 &
+  setsid nohup .venv/bin/python -m rizalgo.data.pull --start 2015-01-01 --lse-wait > data/logs/backfill.log 2>&1 &
   ```
 - Quality checks after every pull: `.venv/bin/riz data qa` (writes `docs/data/QA_REPORT.md`).
   Do not research on an instrument whose QA has hard errors.

@@ -895,6 +895,13 @@ files:
     mtime_ns: 1794313170347927600
     rows: 290219
     sha256: 9748c91afea9c8d8f80146a4e167e96cb081741f046b4026615bb9124109119e
+  bars/US30/1m/2026.parquet:
+    bytes: 1146077
+    first_ts: '2026-10-01T00:00:00Z'
+    last_ts: '2026-11-09T23:59:00Z'
+    mtime_ns: 1794314330955996590
+    rows: 37303
+    sha256: 519374c0a140cd91b1b23f16f82f26e1e3509f408115ae8c600590462d7283be
   bars/US500/1m/2015.parquet:
     bytes: 3800128
     first_ts: '2015-01-01T23:00:00Z'
@@ -1280,7 +1287,7 @@ files:
     mtime_ns: 1794309739323723649
     rows: 7472
     sha256: e1179271930b3a1b943ce7fe6556eb82c75342f5a5d35be475bfbc486c69aee7
-generated_utc: '2026-11-10T12:29:47Z'
+generated_utc: '2026-11-10T12:39:52Z'
 note: sha256 of every stored parquet file; vendor data itself is not in git
 symbols:
   ADAUSDT:
@@ -1379,6 +1386,12 @@ symbols:
     first_ts: '2015-01-02T08:00:00Z'
     last_ts: '2026-11-06T20:59:00Z'
     rows: 3411524
+  US30:
+    bytes: 1146077
+    files: 1
+    first_ts: '2026-10-01T00:00:00Z'
+    last_ts: '2026-11-09T23:59:00Z'
+    rows: 37303
   US500:
     bytes: 80849892
     files: 12
