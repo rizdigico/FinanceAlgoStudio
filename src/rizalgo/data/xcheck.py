@@ -152,8 +152,22 @@ def histdata_year_frame(symbol: str, year: int, log=print) -> pl.DataFrame:
     return histdata.parse_csv(histdata.read_zip_csv(body), histdata.stamp_rule(year))
 
 
+def alignment_result(daily: list[tuple[str, int, float]]) -> dict:
+    corr = [c for _d, _l, c in daily]
+    return {
+        "days": len(daily),
+        "transitions": lag_transitions(daily),
+        "median_corr": float(np.median(corr)) if corr else None,
+        "min_corr": float(np.min(corr)) if corr else None,
+        "share_lag0": float(np.mean([lag == 0 for _d, lag, _c in daily])) if daily else None,
+    }
+
+
 def run_standard(
-    symbols: tuple[str, ...] = ("EURUSD", "GBPUSD", "XAUUSD"), year: int = 2019, log=print
+    symbols: tuple[str, ...] = ("EURUSD", "GBPUSD", "XAUUSD"),
+    year: int = 2019,
+    log=print,
+    align_years: tuple[int, ...] = (2016, 2019, 2022, 2025),
 ) -> dict:
     """Run the standard cross-checks that the data on disk allows and record them."""
     done: dict = {}
@@ -191,6 +205,25 @@ def run_standard(
             f"{key}: overlap {r['overlap']}, median {r.get('median_diff_bps')} bps, "
             f"corr lag0 {r.get('return_corr', {}).get('0')}"
         )
+    # time alignment of HistData after the stamp conversion, day by day, against LSE (true UTC)
+    for y in align_years:
+        try:
+            hd = histdata_year_frame("EURUSD", y, log)
+        except Exception as e:  # noqa: BLE001
+            log(f"EURUSD HistData {y} unavailable ({type(e).__name__}: {e})")
+            continue
+        mine = store.read_frame("EURUSD", store.to_ns(f"{y}-01-01"), store.to_ns(f"{y + 1}-01-01"))
+        if mine.is_empty():
+            continue
+        res = alignment_result(daily_best_lag(mine, hd))
+        res["note"] = (
+            f"day-by-day best shift (0, -60, +60 min) of HistData EURUSD {y} bars converted with "
+            f"stamp_rule('{histdata.stamp_rule(y)}') against LSE; a single transition to lag 0 "
+            "means every day is aligned"
+        )
+        record(f"alignment EURUSD HistData {y} vs LSE", res)
+        done[f"alignment {y}"] = res
+        log(f"alignment {y}: {res['transitions']} corr median {res['median_corr']:.3f}")
     return done
 
 
@@ -261,3 +294,34 @@ def lag_transitions(daily: list[tuple[str, int, float]]) -> list[tuple[str, int]
         if not out or out[-1][1] != lag:
             out.append((d, lag))
     return out
+
+
+def index_alignment_vs_futures(
+    symbol: str = "US500", futures_symbol: str = "SP500", year: int = 2019, log=print
+) -> dict:
+    """Day-by-day alignment of a HistData index against the LSE ``futures`` market (24 h).
+
+    Uses about 350,000 rows of LSE quota for one year. Result is recorded in results.json.
+    """
+    import datetime as _dt
+
+    from rizalgo.data import lse
+
+    c = lse.LseClient()
+    try:
+        body, _facts = c.export(
+            "futures", futures_symbol, _dt.date(year, 1, 1), _dt.date(year + 1, 1, 1), "parquet"
+        )
+    finally:
+        c.close()
+    fut = lse.parse_candles(body)
+    mine = store.read_frame(symbol, store.to_ns(f"{year}-01-01"), store.to_ns(f"{year + 1}-01-01"))
+    res = alignment_result(daily_best_lag(fut, mine))
+    res["note"] = (
+        f"day-by-day best shift of stored {symbol} {year} (HistData, stamp rule applied) against "
+        f"the LSE {futures_symbol} futures 1-minute series (cash index CFD against futures, so "
+        "return correlation is below FX-vs-FX levels)"
+    )
+    record(f"alignment {symbol} HistData {year} vs LSE {futures_symbol} futures", res)
+    log(f"alignment {symbol} {year}: {res['transitions']}")
+    return res

@@ -155,8 +155,9 @@ made in the same change as a strategy that benefits from it.
 ### Change log
 - 1.0-provisional (2026-11-10): initial thresholds, before calibration.
 - 1.0 (2026-11-10): frozen after mission M0. The provisional thresholds met every target, so
-  the values are unchanged. Calibrated on four crypto perpetuals over 4.5 years of development
-  data; to be re-run when FX, metal and index history is on disk.
+  the values are unchanged. First calibrated on four crypto perpetuals (4.5 years), then re-run
+  the same day on EURUSD, XAUUSD, US500 and BTCUSDT (9.5 years): the same thresholds were
+  chosen, so the version did not change. `docs/CALIBRATION_REPORT.md` holds the second run.
 
 ## Differences from `docs/BUILD_PLAN.md` section 6
 

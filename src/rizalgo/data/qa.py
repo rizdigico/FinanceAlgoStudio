@@ -11,7 +11,9 @@ HARD errors (``ok`` becomes False)
     * OHLC inconsistency (high < max(open, close), low > min(open, close), high < low) on
       more than ``OHLC_TOLERANCE`` of the bars
     * scale jumps: consecutive daily median prices differing by more than ``SCALE_JUMP``x
-      (the known Dukascopy x10 price-scale error)
+      (the known Dukascopy x10 price-scale error) that also contain a one-minute move of at least
+      ``SCALE_JUMP_MINUTE_FACTOR``; a multi-fold daily move made of ordinary minutes is only a
+      warning (DOGEUSDT, 2021-01-29)
 
     * weekly-open alignment (session instruments): within a calendar year the first bar after
       each weekend gap must sit at one constant local clock time of the instrument's market
@@ -48,6 +50,7 @@ from rizalgo.data import store
 CROSSED_TOLERANCE = 1e-4  # fraction of bars
 OHLC_TOLERANCE = 1e-4  # fraction of bars
 SCALE_JUMP = 3.0  # ratio of consecutive daily medians
+SCALE_JUMP_MINUTE_FACTOR = 2.0  # ... and a single 1-minute move at least this large
 EXTREME_SIGMAS = 30.0  # robust sigmas for a one-bar return to count as extreme
 EXTREME_MIN_ABS = 0.003  # and at least 0.3 %
 GAP_DAYS = 3.0
@@ -99,7 +102,9 @@ def _open_zones(symbol: str) -> list[str]:
     return ["America/New_York"]
 
 
-def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None) -> QAReport:
+def check_frame(
+    symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None, check_open: bool = True
+) -> QAReport:
     """Run every check on a frame in the store schema (not necessarily sorted or clean)."""
     if is_crypto is None:
         try:
@@ -247,9 +252,31 @@ def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None)
         with np.errstate(invalid="ignore", divide="ignore"):
             ratio = dmed[1:] / dmed[:-1]
         jump = np.isfinite(ratio) & ((ratio > SCALE_JUMP) | (ratio < 1.0 / SCALE_JUMP))
-        st["scale_jumps"] = int(jump.sum())
-        if jump.any():
-            j = np.flatnonzero(jump)
+        # A scale error is a DISCONTINUITY: one minute where the price jumps by a large factor.
+        # A genuine multi-fold daily move (a meme-coin squeeze) is a run of ordinary minutes.
+        hard = np.zeros(len(ratio), dtype=bool)
+        if jump.any() and m > 2:
+            dayr = day[1:]
+            absr = np.abs(r)
+            for i in np.flatnonzero(jump):
+                sel = (dayr == day_ids[i]) | (dayr == day_ids[i + 1])
+                if sel.any() and np.nanmax(absr[sel]) >= np.log(SCALE_JUMP_MINUTE_FACTOR):
+                    hard[i] = True
+        else:
+            hard = jump
+        st["scale_jumps"] = int(hard.sum())
+        st["gradual_daily_jumps"] = int((jump & ~hard).sum())
+        if (jump & ~hard).any():
+            g = np.flatnonzero(jump & ~hard)
+            ex = ", ".join(
+                f"x{ratio[i]:.3g} on {_iso(day_ids[i + 1] * NS_PER_DAY)[:10]}" for i in g[:5]
+            )
+            rep.warn(
+                f"{len(g)} multi-fold daily moves without a one-minute discontinuity "
+                f"(genuine price run, not a scale error): {ex}"
+            )
+        if hard.any():
+            j = np.flatnonzero(hard)
             ex = ", ".join(
                 f"x{ratio[i]:.3g} on {_iso(day_ids[i + 1] * NS_PER_DAY)[:10]}" for i in j[:5]
             )
@@ -272,7 +299,7 @@ def check_frame(symbol: str, df: pl.DataFrame, *, is_crypto: bool | None = None)
             rep.warn(f"{len(g)} gaps longer than {label}; largest: {ex}")
 
     # 8b. weekly open at a constant local time of the instrument's market (clock / DST check)
-    if not is_crypto and m > 1:
+    if check_open and not is_crypto and m > 1:
         zones = _open_zones(symbol)
         wk = np.flatnonzero(d > 40 * 3600 * NS_PER_SEC) + 1  # first bar after a weekend-sized gap
         opens = ts[wk]
@@ -423,6 +450,8 @@ def _xcheck_section() -> list[str]:
         "corr lag -1 | corr lag 0 | corr lag +1 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
+    align = {k: v for k, v in res.items() if k.startswith("alignment")}
+    res = {k: v for k, v in res.items() if k not in align}
     for key in sorted(res):
         r = res[key]
         c = r.get("return_corr", {})
@@ -433,6 +462,21 @@ def _xcheck_section() -> list[str]:
         )
     lines += [""]
     lines += [f"- {k}: {res[k]['note']}" for k in sorted(res) if res[k].get("note")]
+    if align:
+        lines += [
+            "",
+            "Time alignment, day by day (best shift of the second source among 0, -60, +60 minutes):",
+            "",
+            "| Check | Weekdays | Best-shift transitions (first day, shift) | Median corr | Min corr |",
+            "|---|---:|---|---:|---:|",
+        ]
+        for key in sorted(align):
+            a = align[key]
+            tr = "; ".join(f"{d} -> {lag:+d}" for d, lag in a.get("transitions", []))
+            lines.append(
+                f"| {key.removeprefix('alignment ')} | {a.get('days', 0)} | {tr} | "
+                f"{_fmt(a.get('median_corr'), 3)} | {_fmt(a.get('min_corr'), 3)} |"
+            )
     return lines + [""]
 
 
@@ -493,7 +537,7 @@ def render(reports: list[QAReport]) -> str:
             f"{_fmt(s.get('spread_bps_median'))} | {_fmt(s.get('spread_bps_p99'))} | "
             f"{s.get('crossed_bars', 0)} | {s.get('ohlc_inconsistent_bars', 0)} | "
             f"{s.get('extreme_returns', 0)} | {s.get('scale_jumps', 0)} | {s.get('gaps', 0)} | "
-            f"{'-' if oa is None else f'{100 * oa:.0f}% @ {s.get("open_ny_mode")}'} | "
+            f"{'-' if oa is None else f'{100 * oa:.0f}% @ {s.get("open_local_mode")}'} | "
             f"{len(r.issues)} |"
         )
     lines.append("")

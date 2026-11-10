@@ -73,6 +73,7 @@ KEY_HEADER = "X-API-Key"
 KEY_ENV = "LSE_API_KEY"
 MIN_INTERVAL = 2.0  # seconds between calls: 30 a minute against a limit of 60
 DAILY_FRACTION = 0.85
+MAX_TRANSIENT_TRIES = 4
 JOB_POLL_SECONDS = 5.0
 JOB_MAX_POLLS = 120
 
@@ -238,14 +239,30 @@ class LseClient:
         self._last = self._clock()
 
     def get(self, path: str, params: dict | None = None, *, headers: dict | None = None):
-        """GET ``path``. A per-minute 429 waits the server's ``Retry-After`` once; every other
+        """GET ``path`` with the key header.
 
-        refusal raises :class:`LseError` (quota codes raise :class:`QuotaStop`)."""
+        * per-minute 429 (``calls-exhausted``): wait the server's ``Retry-After`` once, then stop;
+        * our own previous download still open (``connections-exhausted`` / ``exports-busy``):
+          wait 30 s, up to three times;
+        * any other 429 or ``allowance-exhausted``: :class:`QuotaStop`, never retried;
+        * transport errors and 502/503/504: back off 15, 30, 60 s (at most four tries);
+        * everything else raises :class:`LseError`.
+        """
         h = {KEY_HEADER: self._key, **(headers or {})}
-        for attempt in (1, 2):
+        waited_calls = False
+        busy = 0
+        transient = 0
+        while True:
             self._pace()
             self.calls += 1
-            r = self.http.get(path, params=params, headers=h)
+            try:
+                r = self.http.get(path, params=params, headers=h)
+            except (httpx.TransportError, httpx.StreamError) as e:
+                transient += 1
+                if transient >= MAX_TRANSIENT_TRIES:
+                    raise LseError(0, "transport", type(e).__name__) from None
+                self._sleep(15.0 * 2 ** (transient - 1))
+                continue
             if r.status_code < 400:
                 return r
             code, msg, retry = "", "", 0.0
@@ -255,15 +272,25 @@ class LseClient:
                 retry = float(j.get("retry_after") or r.headers.get("retry-after") or 0)
             except (ValueError, TypeError, AttributeError):
                 msg = r.text[:200]
-            if r.status_code == 429 and code == "calls-exhausted" and attempt == 1:
+            if r.status_code == 429 and code == "calls-exhausted" and not waited_calls:
+                waited_calls = True
                 self._sleep(max(retry, 1.0) + 1.0)
                 continue
-            if r.status_code == 429 and code in ("connections-exhausted", "exports-busy"):
-                raise LseError(429, code, msg)  # our own previous download still open: caller waits
+            if r.status_code in (429, 503) and code in ("connections-exhausted", "exports-busy"):
+                busy += 1
+                if busy > 3:
+                    raise LseError(r.status_code, code, msg)
+                self._sleep(30.0)
+                continue
             if r.status_code == 429 or code in ("allowance-exhausted", "calls-exhausted"):
                 raise QuotaStop(f"{code or 'HTTP 429'}: {msg}", retry)
+            if r.status_code in (502, 503, 504):
+                transient += 1
+                if transient >= MAX_TRANSIENT_TRIES:
+                    raise LseError(r.status_code, code, msg)
+                self._sleep(15.0 * 2 ** (transient - 1))
+                continue
             raise LseError(r.status_code, code, msg)
-        raise AssertionError("unreachable")
 
     # ---- calls
 
@@ -433,6 +460,7 @@ def download(
         "fetched": 0,
         "cached": 0,
         "empty": 0,
+        "failed": 0,
         "rows_written": 0,
         "bytes": 0,
         "calls": 0,
@@ -475,6 +503,12 @@ def download(
                 stats["resets_in"] = q.resets_in
                 say(f"{symbol}: STOP at {key}: {q.reason}")
                 break
+            except LseError as e:
+                if e.status in (401, 403):  # key or plan problem: every window would fail
+                    raise
+                stats["failed"] += 1
+                say(f"{symbol} {key}: FAILED {e}; continuing with the next window")
+                continue
             if not body:
                 stats["empty"] += 1
                 continue

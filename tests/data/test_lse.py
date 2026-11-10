@@ -245,6 +245,63 @@ def test_calls_exhausted_waits_retry_after_once_then_stops():
     assert e.value.resets_in == 7.0 and SECRET not in str(e.value)
 
 
+def test_transient_failures_are_retried_with_backoff_then_raise():
+    sleeps: list[float] = []
+    seq = iter(
+        [
+            httpx.ConnectError("reset"),
+            httpx.Response(503, json={"code": "query-busy", "message": "x"}),
+        ]
+    )
+
+    def handler(req):
+        r = next(seq, None)
+        if isinstance(r, Exception):
+            raise r
+        return r or httpx.Response(200, json={"ok": True})
+
+    c = lse.LseClient(
+        SECRET,
+        client=httpx.Client(transport=httpx.MockTransport(handler), base_url=lse.BASE_URL),
+        min_interval=0.0,
+        sleep=sleeps.append,
+    )
+    assert c.get("/v3/health").json() == {"ok": True}
+    assert sleeps == [15.0, 30.0]  # transport error, then 503: escalating, no storm
+
+    def always_down(req):
+        return httpx.Response(502, text="bad gateway")
+
+    c2 = lse.LseClient(
+        SECRET,
+        client=httpx.Client(transport=httpx.MockTransport(always_down), base_url=lse.BASE_URL),
+        min_interval=0.0,
+        sleep=lambda s: None,
+    )
+    with pytest.raises(lse.LseError) as e:
+        c2.get("/v3/health")
+    assert e.value.status == 502 and c2.calls == lse.MAX_TRANSIENT_TRIES
+
+
+def test_own_download_still_open_waits_a_little_then_gives_up():
+    sleeps: list[float] = []
+
+    def handler(req):
+        return httpx.Response(
+            429, json={"code": "connections-exhausted", "message": "one at a time"}
+        )
+
+    c = lse.LseClient(
+        SECRET,
+        client=httpx.Client(transport=httpx.MockTransport(handler), base_url=lse.BASE_URL),
+        min_interval=0.0,
+        sleep=sleeps.append,
+    )
+    with pytest.raises(lse.LseError) as e:
+        c.get("/v3/export")
+    assert e.value.code == "connections-exhausted" and sleeps == [30.0, 30.0, 30.0]
+
+
 def test_allowance_exhausted_stops_without_retrying():
     n = {"c": 0}
 
@@ -371,6 +428,29 @@ def test_download_stops_when_the_daily_budget_is_reached_and_resumes_later(lse_e
     server.usage["rows"]["used_today"] = 0
     st2 = lse.download("EURUSD", "2019-01-01", "2021-12-31", client=c)
     assert st2["cached"] == 2 and st2["fetched"] == 1 and not st2["stopped"]
+
+
+def test_a_failed_window_is_skipped_and_retried_next_run(lse_env):
+    server = FakeLse(rows_per_window=50)
+    real = server.__call__
+    state = {"fail": True}
+
+    def flaky(req):
+        if (
+            state["fail"]
+            and req.url.path == "/v3/export"
+            and req.url.params["from"].startswith("2020")
+        ):
+            return httpx.Response(500, json={"code": "export-failed", "message": "boom"})
+        return real(req)
+
+    http = httpx.Client(transport=httpx.MockTransport(flaky), base_url=lse.BASE_URL)
+    c = lse.LseClient(SECRET, client=http, min_interval=0.0, sleep=lambda s: None)
+    st = lse.download("EURUSD", "2020-01-01", "2021-12-31", client=c)
+    assert st["failed"] == 1 and st["fetched"] == 1
+    state["fail"] = False
+    st2 = lse.download("EURUSD", "2020-01-01", "2021-12-31", client=c)
+    assert st2["fetched"] == 1 and st2["cached"] == 1 and st2["failed"] == 0
 
 
 def test_only_lse_instruments_are_accepted(data_env):

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import datetime as dt
+
 import numpy as np
 import polars as pl
 import pytest
@@ -195,7 +197,7 @@ def test_thin_year_coverage_is_reported():
         parts.append(ts[(ts // NS_MIN) % step == 0])
     ts = np.concatenate(parts)
     df = make_frame("", 0, ts=ts, vol=5e-5, spread=0.0001)
-    rep = run(df)
+    rep = run(df, check_open=False)  # synthetic weeks open at Monday 00:00 UTC, not a real session
     assert rep.ok
     assert any(i.startswith("warn: 2020: thin intraday coverage") for i in rep.issues)
     cov = rep.stats["coverage_by_year"]
@@ -221,3 +223,63 @@ def test_check_reads_store_and_report_all_writes_markdown(data_env, clean, tmp_p
     assert out.read_text() == md + "\n"
     assert "| EURUSD | yes |" in md and "| GBPUSD | **NO** |" in md
     assert "non-positive prices" in md and "## EURUSD" in md
+
+
+def _weeks(n_weeks: int, start: str, open_utc_hour_fn) -> np.ndarray:
+    """Minute stamps for ``n_weeks`` weeks of 3 hours after each Sunday open."""
+    out = []
+    d0 = dt.datetime.fromisoformat(start).replace(tzinfo=dt.UTC)  # a Sunday
+    for w in range(n_weeks):
+        day = d0 + dt.timedelta(days=7 * w)
+        h = open_utc_hour_fn(day)
+        t0 = int((day.replace(hour=h) - dt.datetime(1970, 1, 1, tzinfo=dt.UTC)).total_seconds())
+        out.append((t0 + np.arange(180) * 60) * 10**9)
+        out.append(out[-1] + 5 * 86_400 * 10**9)  # and Friday-ish bars so each week has a close
+    return np.sort(np.concatenate(out).astype(np.int64))
+
+
+def _ny_open_hour_utc(day: dt.datetime) -> int:
+    """UTC hour of 17:00 America/New_York on that Sunday (daylight saving aware)."""
+    from zoneinfo import ZoneInfo
+
+    local = dt.datetime(day.year, day.month, day.day, 17, tzinfo=ZoneInfo("America/New_York"))
+    return local.astimezone(dt.UTC).hour
+
+
+def test_weekly_open_at_constant_new_york_time_passes():
+    ts = _weeks(120, "2019-01-06", _ny_open_hour_utc)
+    rep = run(make_frame("", 0, ts=ts, vol=5e-5, spread=0.0001))
+    assert rep.stats["open_align_share"] > 0.95 and rep.stats["open_local_mode"] == "17:00"
+    assert not any("weekly open" in i for i in rep.issues)
+
+
+def test_weekly_open_at_constant_utc_hour_is_a_timezone_error():
+    # a vendor whose stamps use a fixed offset while the market follows New York daylight saving
+    ts = _weeks(120, "2019-01-06", lambda day: 22)
+    rep = run(make_frame("", 0, ts=ts, vol=5e-5, spread=0.0001))
+    assert not rep.ok
+    assert any("weekly open is not at a constant America/New_York time" in i for i in rep.issues)
+    assert "stamps carry a time-zone / daylight-saving error" in " ".join(rep.issues)
+
+
+def test_gradual_multifold_daily_move_is_a_warning_but_a_discontinuity_is_an_error():
+    n = 3 * 1440
+    ts = ns("2021-01-04T00:00:00") + np.arange(n, dtype=np.int64) * NS_MIN
+    base = np.full(n, 100.0)
+    ramp = base.copy()
+    ramp[1440:] = 100.0 * np.exp(
+        np.minimum(np.arange(n - 1440) * 0.004, np.log(4.5))
+    )  # x4.5 in ~6 h
+
+    def frame(px: np.ndarray) -> pl.DataFrame:
+        d = make_frame("", 0, ts=ts, vol=0.0, spread=0.0, price=1.0)
+        return as_store(d.with_columns(*[pl.Series(c, px) for c in store.PRICE_COLS]))
+
+    gradual = qa.check_frame("BTCUSDT", frame(ramp))
+    assert gradual.ok and gradual.stats["scale_jumps"] == 0
+    assert gradual.stats["gradual_daily_jumps"] >= 1
+    assert any("without a one-minute discontinuity" in i for i in gradual.issues)
+    step = base.copy()
+    step[1440 + 600 :] = 450.0  # one minute: x4.5
+    hard = qa.check_frame("BTCUSDT", frame(step))
+    assert not hard.ok and hard.stats["scale_jumps"] >= 1
