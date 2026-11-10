@@ -326,21 +326,27 @@ def _g1_integrity(c, provider, ev: Evaluation, sr_ann, ppy, g1c, seed) -> GateRe
 
     # (a) causality: signals up to bar k must not change when everything after k is removed
     causal = True
-    for sym in c.symbols[:3]:
-        md = provider.dev(sym, c.freq)
-        n = len(md.bars)
-        if n < 200:
-            continue
-        ctx = Context(md.inst, md.q2a, aux=md.aux)
-        full = c.strategy.signals(md.bars, c.params, ctx)
-        for k in sorted(rng.integers(n // 2, n - 1, size=g1c["causality_cuts"])):
-            k = int(k)
-            mdk = md.truncated(k)
-            part = c.strategy.signals(mdk.bars, c.params, Context(mdk.inst, mdk.q2a, aux=mdk.aux))
-            same, why = _signals_equal(full, part, k)
-            if not same:
-                causal = False
-                notes.append(f"look-ahead on {sym}: {why}")
+    members = getattr(c.strategy, "members", None)
+    parts = ([(m, p, f or c.freq) for m, p, _w, f in members] if members
+             else [(c.strategy, c.params, c.freq)])  # fmt: skip
+    for strat, sparams, sfreq in parts:
+        for sym in c.symbols[:3]:
+            md = provider.dev(sym, sfreq)
+            n = len(md.bars)
+            if n < 200:
+                continue
+            ctx = Context(md.inst, md.q2a, aux=md.aux)
+            full = strat.signals(md.bars, sparams, ctx)
+            for k in sorted(rng.integers(n // 2, n - 1, size=g1c["causality_cuts"])):
+                k = int(k)
+                mdk = md.truncated(k)
+                part = strat.signals(mdk.bars, sparams, Context(mdk.inst, mdk.q2a, aux=mdk.aux))
+                same, why = _signals_equal(full, part, k)
+                if not same:
+                    causal = False
+                    notes.append(f"look-ahead in {strat.name} on {sym}: {why}")
+                    break
+            if not causal:
                 break
         if not causal:
             break
@@ -801,7 +807,11 @@ def run_holdout_gauntlet(
         static_w = ev.static_return(lambda d: d >= fd)[w]
         avg_expo = float(np.mean([e[1][e[0] >= fd].mean() for e in ev.exposure.values()
                                   if (e[0] >= fd).any()] or [0.0]))  # fmt: skip
-    e_w = r_w - static_w
+    # Take out the AVERAGE static return, not its daily path. Netting the path leaves a
+    # residual with almost no variance for a near-static strategy, and a meaningless Sharpe.
+    # Removing the mean keeps the strategy's own risk in the denominator: the result is the
+    # part of its Sharpe that timing contributed.
+    e_w = r_w - (float(static_w.mean()) if len(static_w) else 0.0)
 
     # ---- G3 on the confirmation window, charged for the confirmation budget only
     st = stats.sharpe_stats(e_w)
@@ -873,7 +883,7 @@ def run_holdout_gauntlet(
             lb = evaluate(c.strategy, c.params, c.symbols, c.freq, provider, lockbox_token=token)
             e_lb = lb.ret
             if holdout.net_of_exposure:
-                e_lb = lb.ret - lb.static_return()
+                e_lb = lb.ret - float(lb.static_return().mean())
             T = len(e_lb)
             sr_lock = _ann_sharpe(e_lb, ppy)
             mu = S["shrunk_sr"]

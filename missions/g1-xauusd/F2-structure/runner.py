@@ -172,7 +172,7 @@ def detail(setup: str, freq: str, over: dict) -> dict:
     if len(ent):
         hr, _, _ = local_clock(md.bars.ts[ent], NY)
         out["entry_hours_NY"] = np.bincount(np.floor(hr).astype(int), minlength=24).tolist()
-        bar_min = {"5m": 5, "15m": 15, "1h": 60, "4h": 240}[freq]
+        bar_min = {"5m": 5, "15m": 15, "30m": 30, "1h": 60, "4h": 240, "1d": 1440}[freq]
         out["avg_hold_min"] = round(float((tr.pos != 0).sum() / len(ent) * bar_min), 1)
     # limit-fill sanity: trades that exit by stop but made money (engine limitation in TOOLKIT section 8)
     return out

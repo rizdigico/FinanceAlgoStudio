@@ -176,6 +176,13 @@ made in the same change as a strategy that benefits from it.
   rest of the standard (best-of-100 data-mined strategies taken through the path: 3.3%
   accepted at zero costs, 0% at real costs; planted edges accepted 13%, 38%, 67% and 82% of
   the time at true Sharpe 0.5, 1.0, 1.5 and 2.0). `docs/CALIBRATION_REPORT.md` has the run.
+- 1.1.1 (2026-11-10): correction to the holdout path's timing measure, thresholds unchanged.
+  The static position it nets out (holding the asset at the strategy's average exposure) now
+  pays the same financing the strategy pays. Before, a long-biased strategy was charged
+  financing that its benchmark was not (found by gold family F3). The measure also now removes
+  the average static return and keeps the strategy's own volatility in the denominator;
+  netting the daily path gave near-static strategies a residual with almost no variance and a
+  meaningless Sharpe (found by the lab's own test). Made before any candidate was confirmed.
 - Cost model, XAUUSD (2026-11-10): changed from 3 bps spread plus 0.35 bps commission a side
   to a dollar-based estimate ($0.25 spread, $0.035 an ounce a side commission, 3 cents
   slippage a fill; about $0.38 round trip), on the owner's instruction to use estimates.

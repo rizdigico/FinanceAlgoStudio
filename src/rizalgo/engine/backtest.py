@@ -143,5 +143,5 @@ def run_backtest(
             "slippage": float(tot_slip),
             "financing": float(tot_carry),
         },
-        meta={"exec": cfg, "costs": c},
+        meta={"exec": cfg, "costs": c, "carry": (cl, cs)},
     )

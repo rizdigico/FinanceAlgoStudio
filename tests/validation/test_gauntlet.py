@@ -227,3 +227,33 @@ def test_holdout_judges_timing_not_exposure(world_md):
     raw = run_holdout_gauntlet(cand, prov, Ledger.memory(),
                                Holdout(start_ns=h.start_ns, looks=8, net_of_exposure=False), cfg)  # fmt: skip
     assert raw.gates["G3"].metrics["sharpe_annual_timing_only"] > 1.0
+
+
+def test_ensemble_is_the_weighted_sum_of_its_members(world_md):
+    from rizalgo.strategies import library
+    from rizalgo.strategies.base import Ensemble
+
+    prov = cal.world(world_md)
+    a, b = library.get("trend_ema"), library.get("meanrev_z")
+    ea = evaluate(a, a.params(), ["SYN"], "15m", prov)
+    eb = evaluate(b, b.params(), ["SYN"], "15m", prov)
+    ens = Ensemble([(a, {}, 0.7), (b, {}, 0.3)], name="mix")
+    ee = evaluate(ens, ens.params(), ["SYN"], "15m", prov)
+    assert np.allclose(ee.ret, 0.7 * ea.ret + 0.3 * eb.ret)
+    assert ee.n_trades == ea.n_trades + eb.n_trades
+    assert np.allclose(
+        ee.exposure["SYN"][1], 0.7 * ea.exposure["SYN"][1] + 0.3 * eb.exposure["SYN"][1]
+    )
+    # the gauntlet checks every member for look-ahead and judges the mix as one candidate
+    cfg = {**CFG, "g1_integrity": {**CFG["g1_integrity"], "placebo_runs": 2}}
+    rep = run_gauntlet(
+        Candidate("m", ens, ens.params(), ["SYN"], "15m"), prov, Ledger.memory(), cfg
+    )
+    assert rep.gates["G1"].metrics["causal"] is True
+    leak = Ensemble([(a, {}, 0.5), (cal.LeakNextClose(), {}, 0.5)], name="leaky")
+    rep2 = run_gauntlet(
+        Candidate("m", leak, leak.params(), ["SYN"], "15m"), prov, Ledger.memory(), cfg
+    )
+    assert rep2.gates["G1"].status == "fail" and "leak_next_close" in " ".join(
+        rep2.gates["G1"].notes
+    )

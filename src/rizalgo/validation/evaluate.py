@@ -9,7 +9,7 @@ import numpy as np
 
 from rizalgo.core.types import BarData, CostModel, Daily, ExecConfig, Instrument
 from rizalgo.engine.backtest import run_backtest
-from rizalgo.strategies.base import Context, Strategy
+from rizalgo.strategies.base import Context, Ensemble, Strategy
 
 
 @dataclass
@@ -130,8 +130,9 @@ class Evaluation:
     n_trades: int
     per_symbol: dict[str, Daily]
     # per symbol: (day, average signed notional exposure as a fraction of capital that day,
-    # the asset's own daily return). Lets a caller separate timing from simply holding.
-    exposure: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = field(default_factory=dict)
+    # the asset's own daily return, financing cost that day per unit of long exposure, the
+    # same per unit of short exposure). Lets a caller separate timing from simply holding.
+    exposure: dict[str, tuple] = field(default_factory=dict)
 
     def static_return(self, mask_fn=None) -> np.ndarray:
         """Daily return of holding each asset at the strategy's AVERAGE exposure.
@@ -144,13 +145,15 @@ class Evaluation:
         if not self.exposure:
             return out
         w = 1.0 / len(self.exposure)
-        for day, expo, aret in self.exposure.values():
+        for day, expo, aret, fin_long, fin_short in self.exposure.values():
             m = np.ones(len(day), dtype=bool) if mask_fn is None else mask_fn(day)
             if not m.any():
                 continue
             avg = float(expo[m].mean())
             idx = np.searchsorted(self.daily.day, day[m])
-            out[idx] += w * avg * aret[m]
+            # holding is not free: the static position pays the same financing the strategy does
+            fin = fin_long[m] if avg > 0 else fin_short[m]
+            out[idx] += w * (avg * aret[m] - abs(avg) * fin)
         return out
 
     @property
@@ -201,6 +204,8 @@ def evaluate(
     to MarketData before signals are computed (used for surrogate-market placebos).
     """
     cfg = exec_cfg or ExecConfig()
+    if isinstance(strategy, Ensemble):
+        return _evaluate_ensemble(strategy, symbols, freq, provider, cfg, lockbox_token, transform)
     parts: dict[str, Daily] = {}
     expos: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
     trade_rets = []
@@ -219,14 +224,14 @@ def evaluate(
         res = run_backtest(md.bars, sig, md.inst, md.costs, cfg, q2a=md.q2a, carry=md.carry)
         d = res.daily
         tr = res.trades
-        ex = _daily_exposure(md, res.position, cfg)
+        ex = _daily_exposure(md, res.position, cfg, res.meta.get("carry"))
         if lb_ns is not None:
             roll_ns = cfg.day_roll_utc_hour * 3600 * 1_000_000_000
             first_day = (lb_ns - roll_ns) // 86_400_000_000_000 + 1
             keep = d.day >= first_day
             d = Daily(d.day[keep], d.ret[keep], d.low[keep], d.high[keep], d.n_trades[keep])
             ek = ex[0] >= first_day
-            ex = (ex[0][ek], ex[1][ek], ex[2][ek])
+            ex = tuple(a[ek] for a in ex)
             tkeep = md.bars.ts[tr.entry_i] >= lb_ns
             pnl = tr.pnl[tkeep]
         else:
@@ -243,8 +248,44 @@ def evaluate(
     )
 
 
-def _daily_exposure(md: MarketData, position: np.ndarray, cfg: ExecConfig):
-    """Per trading day: average signed notional / capital, and the asset's own daily return."""
+def _evaluate_ensemble(ens, symbols, freq, provider, cfg, lockbox_token, transform) -> Evaluation:
+    evs, ws = [], []
+    for strat, params, w, mfreq in ens.members:
+        evs.append(evaluate(strat, params, symbols, mfreq or freq, provider, cfg,
+                            lockbox_token=lockbox_token, transform=transform))  # fmt: skip
+        ws.append(w)
+    w = np.asarray(ws, dtype=float)
+    daily = combine_daily([e.daily for e in evs], weights=w)
+    per_symbol = {}
+    exposure = {}
+    for sym in symbols:
+        have = [(e, wi) for e, wi in zip(evs, w, strict=True) if sym in e.per_symbol]
+        if not have:
+            continue
+        per_symbol[sym] = combine_daily([e.per_symbol[sym] for e, _ in have],
+                                        weights=np.array([wi for _, wi in have]))  # fmt: skip
+        days = np.unique(np.concatenate([e.exposure[sym][0] for e, _ in have]))
+        expo = np.zeros(len(days))
+        aret = np.zeros(len(days))
+        fl = np.zeros(len(days))
+        fs = np.zeros(len(days))
+        for e, wi in have:
+            d, x, a, f_long, f_short = e.exposure[sym]
+            idx = np.searchsorted(days, d)
+            expo[idx] += wi * x
+            aret[idx] = a
+            fl[idx] = f_long
+            fs[idx] = f_short
+        exposure[sym] = (days, expo, aret, fl, fs)
+    # per-symbol paths were averaged over symbols inside each member; undo that for exposure
+    trade_ret = np.concatenate([e.trade_ret * wi for e, wi in zip(evs, w, strict=True)])
+    return Evaluation(daily=daily, trade_ret=trade_ret, n_trades=sum(e.n_trades for e in evs),
+                      per_symbol=per_symbol, exposure=exposure)  # fmt: skip
+
+
+def _daily_exposure(md: MarketData, position: np.ndarray, cfg: ExecConfig, carry=None):
+    """Per trading day: average signed notional / capital, the asset's own daily return, and
+    the financing charged that day per unit of long and of short exposure."""
     b = md.bars
     roll_ns = cfg.day_roll_utc_hour * 3600 * 1_000_000_000
     day = (b.ts - roll_ns) // 86_400_000_000_000
@@ -258,7 +299,12 @@ def _daily_exposure(md: MarketData, position: np.ndarray, cfg: ExecConfig):
     aret = np.zeros(len(days))
     aret[1:] = close[1:] / close[:-1] - 1.0
     aret[0] = close[0] / b.mid_o[0] - 1.0
-    return days, expo, aret
+    fin_long = np.zeros(len(days))
+    fin_short = np.zeros(len(days))
+    if carry is not None:
+        fin_long = np.add.reduceat(carry[0] / mid, first)
+        fin_short = np.add.reduceat(carry[1] / mid, first)
+    return days, expo, aret, fin_long, fin_short
 
 
 def surrogate_market(md: MarketData, seed: int) -> MarketData:

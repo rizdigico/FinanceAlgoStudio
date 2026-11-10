@@ -97,3 +97,30 @@ def hold_direction(direction: np.ndarray, units: np.ndarray) -> np.ndarray:
     idx = np.where(change, np.arange(n), 0)
     np.maximum.accumulate(idx, out=idx)
     return d * units[idx]
+
+
+class Ensemble(Strategy):
+    """Several strategies run side by side at fixed weights and judged as one candidate.
+
+    Each member trades its own positions; the ensemble's return is the weighted sum of the
+    members' returns. Members are ``(strategy, params, weight)`` or
+    ``(strategy, params, weight, freq)``; a member without its own bar size uses the
+    candidate's. The weights are part of the frozen specification.
+    """
+
+    fitted = False
+    tunable: list[str] = []
+
+    def __init__(self, members: list[tuple], name: str = "ensemble"):
+        if not members:
+            raise ValueError("an ensemble needs at least one member")
+        self.name = name
+        self.members = [(m[0], m[0].params(m[1]), float(m[2]), m[3] if len(m) > 3 else None)
+                        for m in members]  # fmt: skip
+        self.defaults = {
+            "members": [[m.name, p, w, f] for m, p, w, f in self.members],
+        }
+        self.grid = None
+
+    def signals(self, bars: BarData, params: dict, ctx: Context) -> Signals:
+        raise NotImplementedError("an ensemble is evaluated member by member, not as one signal")
