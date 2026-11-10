@@ -227,6 +227,18 @@
   "freq": "1h",
   "strategy": "f3_break",
   "params": {
+   "ref": "prevday",
+   "comp": "none",
+   "dirmode": 1,
+   "lag": 2
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2628
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
    "ref": "asia",
    "comp": "harlo",
    "cthr": 0.5,

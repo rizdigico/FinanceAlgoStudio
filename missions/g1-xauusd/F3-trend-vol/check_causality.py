@@ -28,6 +28,7 @@ CASES = [
  ("f3_break", {"ref": "prevday", "comp": "lowvol", "dirmode": 2}),
  ("f3_break", {"ref": "asia", "comp": "narrow", "cthr": 0.7, "dirmode": 0}),
  ("f3_break", {"ref": "prevday", "comp": "harhi", "cthr": 0.5, "dirmode": 1}),
+ ("f3_break", {"ref": "prevday", "comp": "none", "dirmode": 1, "lag": 2}),
  ("f3_break", {"ref": "asia", "comp": "harlo", "cthr": 0.5, "dirmode": 1}),
  ("f3_session", {"kind": "tod", "direction": 1, "a": 20.0, "b": 27.0, "wd_mask": 15}),
  ("f3_session", {"kind": "xsess", "p0": 27.0, "p1": 28.0, "t0": 28.0, "t1": 32.0, "sgn": -1}),

@@ -128,6 +128,8 @@ CASES = [
     ("f2_ob", {"mode": "fail"}),
     ("f2_bos", {}),
     ("f2_bos", {"kind": "choch", "entry": "retest", "stop_mode": "atr"}),
+    ("f2_donch", {"n": 20, "bias": "1h"}),
+    ("f2_bos", {"bias": "1h", "side": "long"}),
     ("f2_disp", {}),
     ("f2_disp", {"mode": "fade", "stop_mode": "bar", "vol_lo": 0.3, "vol_hi": 1.0}),
 ]

@@ -1,0 +1,564 @@
+[
+ {
+  "label": "C1a ldn_orb rng>=0.25",
+  "setup": "f1_orb",
+  "freq": "5m",
+  "params": {
+   "tz": "Europe/London",
+   "start_hour": 8.0,
+   "minutes": 30,
+   "trade_end_hour": 12.0,
+   "mode": "break",
+   "stop_mode": "range",
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "rng_pd_min": 0.25
+  },
+  "trades": 253,
+  "sharpe_net_1x": 0.539,
+  "sharpe_timing_1x": 0.539,
+  "max_drawdown": 0.0876,
+  "sub_periods_timing_1x": {
+   "2015-17": 0.613,
+   "2018-19": 0.661,
+   "2020-21": 0.391
+  },
+  "timing_sharpe_drop_best_1pct_days": -0.977,
+  "best_1pct_days_share_of_total_timing_pnl": 2.146,
+  "sharpe_by_cost_mult": {
+   "0": 0.869,
+   "1": 0.539,
+   "1.5": 0.404,
+   "2": 0.278
+  },
+  "breakeven_cost_mult": 2.89,
+  "entries_by_ny_hour": {
+   "3": 106,
+   "4": 83,
+   "5": 42,
+   "6": 21,
+   "7": 1
+  },
+  "avg_hold_hours": 7.77,
+  "exit_reasons": {
+   "stop": 135,
+   "target": 0,
+   "time": 118
+  },
+  "legs": {
+   "long": {
+    "trades": 140,
+    "sharpe_net_1x": -0.017,
+    "sharpe_timing_1x": -0.102
+   },
+   "short": {
+    "trades": 143,
+    "sharpe_net_1x": 0.472,
+    "sharpe_timing_1x": 0.548
+   }
+  }
+ },
+ {
+  "label": "C1b ldn_orb rng>=0.30",
+  "setup": "f1_orb",
+  "freq": "5m",
+  "params": {
+   "tz": "Europe/London",
+   "start_hour": 8.0,
+   "minutes": 30,
+   "trade_end_hour": 12.0,
+   "mode": "break",
+   "stop_mode": "range",
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "rng_pd_min": 0.3
+  },
+  "trades": 151,
+  "sharpe_net_1x": 0.692,
+  "sharpe_timing_1x": 0.695,
+  "max_drawdown": 0.0531,
+  "sub_periods_timing_1x": {
+   "2015-17": 0.781,
+   "2018-19": 0.406,
+   "2020-21": 0.843
+  },
+  "timing_sharpe_drop_best_1pct_days": -0.944,
+  "best_1pct_days_share_of_total_timing_pnl": 1.802,
+  "sharpe_by_cost_mult": {
+   "0": 0.871,
+   "1": 0.692,
+   "1.5": 0.601,
+   "2": 0.508
+  },
+  "breakeven_cost_mult": 4.64,
+  "entries_by_ny_hour": {
+   "3": 63,
+   "4": 46,
+   "5": 29,
+   "6": 12,
+   "7": 1
+  },
+  "avg_hold_hours": 8.13,
+  "exit_reasons": {
+   "stop": 76,
+   "target": 0,
+   "time": 75
+  },
+  "legs": {
+   "long": {
+    "trades": 79,
+    "sharpe_net_1x": 0.344,
+    "sharpe_timing_1x": 0.294
+   },
+   "short": {
+    "trades": 88,
+    "sharpe_net_1x": 0.526,
+    "sharpe_timing_1x": 0.59
+   }
+  }
+ },
+ {
+  "label": "C2a round50 first break stop3",
+  "setup": "f1_round_event",
+  "freq": "15m",
+  "params": {
+   "event": "break",
+   "dir": "with",
+   "max_prior": 0,
+   "max_trades_per_day": 2,
+   "levels": [
+    "rn"
+   ],
+   "step": 50.0,
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "stop_atr": 3.0
+  },
+  "trades": 195,
+  "sharpe_net_1x": 0.825,
+  "sharpe_timing_1x": 0.823,
+  "max_drawdown": 0.0416,
+  "sub_periods_timing_1x": {
+   "2015-17": -0.038,
+   "2018-19": 1.156,
+   "2020-21": 1.321
+  },
+  "timing_sharpe_drop_best_1pct_days": -0.891,
+  "best_1pct_days_share_of_total_timing_pnl": 1.551,
+  "sharpe_by_cost_mult": {
+   "0": 0.939,
+   "1": 0.825,
+   "1.5": 0.574,
+   "2": 0.477
+  },
+  "breakeven_cost_mult": 3.59,
+  "entries_by_ny_hour": {
+   "0": 4,
+   "1": 9,
+   "2": 16,
+   "3": 12,
+   "4": 12,
+   "5": 9,
+   "6": 8,
+   "7": 10,
+   "8": 29,
+   "9": 21,
+   "10": 24,
+   "11": 13,
+   "12": 7,
+   "13": 2,
+   "14": 13,
+   "15": 4,
+   "16": 2
+  },
+  "avg_hold_hours": 6.21,
+  "exit_reasons": {
+   "stop": 71,
+   "target": 0,
+   "time": 124
+  },
+  "legs": {
+   "long": {
+    "trades": 92,
+    "sharpe_net_1x": 0.584,
+    "sharpe_timing_1x": 0.543
+   },
+   "short": {
+    "trades": 103,
+    "sharpe_net_1x": 0.588,
+    "sharpe_timing_1x": 0.634
+   }
+  }
+ },
+ {
+  "label": "C2b round50 first break stop2",
+  "setup": "f1_round_event",
+  "freq": "15m",
+  "params": {
+   "event": "break",
+   "dir": "with",
+   "max_prior": 0,
+   "max_trades_per_day": 2,
+   "levels": [
+    "rn"
+   ],
+   "step": 50.0,
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "stop_atr": 2.0
+  },
+  "trades": 196,
+  "sharpe_net_1x": 0.529,
+  "sharpe_timing_1x": 0.528,
+  "max_drawdown": 0.0627,
+  "sub_periods_timing_1x": {
+   "2015-17": 0.067,
+   "2018-19": 0.83,
+   "2020-21": 0.741
+  },
+  "timing_sharpe_drop_best_1pct_days": -1.661,
+  "best_1pct_days_share_of_total_timing_pnl": 2.443,
+  "sharpe_by_cost_mult": {
+   "0": 0.728,
+   "1": 0.529,
+   "1.5": 0.417,
+   "2": 0.26
+  },
+  "breakeven_cost_mult": 3.08,
+  "entries_by_ny_hour": {
+   "0": 4,
+   "1": 9,
+   "2": 16,
+   "3": 12,
+   "4": 12,
+   "5": 9,
+   "6": 8,
+   "7": 10,
+   "8": 29,
+   "9": 22,
+   "10": 24,
+   "11": 13,
+   "12": 7,
+   "13": 2,
+   "14": 13,
+   "15": 4,
+   "16": 2
+  },
+  "avg_hold_hours": 4.62,
+  "exit_reasons": {
+   "stop": 104,
+   "target": 0,
+   "time": 92
+  },
+  "legs": {
+   "long": {
+    "trades": 92,
+    "sharpe_net_1x": 0.378,
+    "sharpe_timing_1x": 0.344
+   },
+   "short": {
+    "trades": 104,
+    "sharpe_net_1x": 0.37,
+    "sharpe_timing_1x": 0.408
+   }
+  }
+ },
+ {
+  "label": "C2c round100 first break stop2",
+  "setup": "f1_round_event",
+  "freq": "15m",
+  "params": {
+   "event": "break",
+   "dir": "with",
+   "max_prior": 0,
+   "max_trades_per_day": 2,
+   "levels": [
+    "rn"
+   ],
+   "step": 100.0,
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "stop_atr": 2.0
+  },
+  "trades": 116,
+  "sharpe_net_1x": 0.596,
+  "sharpe_timing_1x": 0.601,
+  "max_drawdown": 0.0467,
+  "sub_periods_timing_1x": {
+   "2015-17": 0.325,
+   "2018-19": 0.921,
+   "2020-21": 0.585
+  },
+  "timing_sharpe_drop_best_1pct_days": -1.636,
+  "best_1pct_days_share_of_total_timing_pnl": 2.082,
+  "sharpe_by_cost_mult": {
+   "0": 0.749,
+   "1": 0.596,
+   "1.5": 0.503,
+   "2": 0.406
+  },
+  "breakeven_cost_mult": 4.26,
+  "entries_by_ny_hour": {
+   "0": 2,
+   "1": 4,
+   "2": 10,
+   "3": 8,
+   "4": 9,
+   "5": 7,
+   "6": 6,
+   "7": 3,
+   "8": 17,
+   "9": 15,
+   "10": 14,
+   "11": 8,
+   "12": 4,
+   "13": 1,
+   "14": 5,
+   "15": 2,
+   "16": 1
+  },
+  "avg_hold_hours": 5.11,
+  "exit_reasons": {
+   "stop": 55,
+   "target": 0,
+   "time": 61
+  },
+  "legs": {
+   "long": {
+    "trades": 54,
+    "sharpe_net_1x": 0.363,
+    "sharpe_timing_1x": 0.336
+   },
+   "short": {
+    "trades": 62,
+    "sharpe_net_1x": 0.473,
+    "sharpe_timing_1x": 0.507
+   }
+  }
+ },
+ {
+  "label": "C2d round20 first break stop2",
+  "setup": "f1_round_event2",
+  "freq": "15m",
+  "params": {
+   "event": "break",
+   "dir": "with",
+   "max_prior": 0,
+   "max_trades_per_day": 2,
+   "levels": [
+    "rn"
+   ],
+   "step": 20.0,
+   "step_offset": 0.0,
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "stop_atr": 2.0
+  },
+  "trades": 441,
+  "sharpe_net_1x": 0.484,
+  "sharpe_timing_1x": 0.485,
+  "max_drawdown": 0.13,
+  "sub_periods_timing_1x": {
+   "2015-17": 0.81,
+   "2018-19": -0.52,
+   "2020-21": 0.857
+  },
+  "timing_sharpe_drop_best_1pct_days": -1.117,
+  "best_1pct_days_share_of_total_timing_pnl": 2.461,
+  "sharpe_by_cost_mult": {
+   "0": 0.831,
+   "1": 0.484,
+   "1.5": 0.277,
+   "2": 0.054
+  },
+  "breakeven_cost_mult": 2.14,
+  "entries_by_ny_hour": {
+   "0": 11,
+   "1": 22,
+   "2": 28,
+   "3": 33,
+   "4": 23,
+   "5": 20,
+   "6": 22,
+   "7": 24,
+   "8": 70,
+   "9": 49,
+   "10": 56,
+   "11": 32,
+   "12": 17,
+   "13": 4,
+   "14": 16,
+   "15": 12,
+   "16": 2
+  },
+  "avg_hold_hours": 4.79,
+  "exit_reasons": {
+   "stop": 233,
+   "target": 0,
+   "time": 208
+  },
+  "legs": {
+   "long": {
+    "trades": 217,
+    "sharpe_net_1x": 0.413,
+    "sharpe_timing_1x": 0.356
+   },
+   "short": {
+    "trades": 224,
+    "sharpe_net_1x": 0.277,
+    "sharpe_timing_1x": 0.346
+   }
+  }
+ },
+ {
+  "label": "C3 pd+pw break 1h hold72 stop3",
+  "setup": "f1_level_event",
+  "freq": "1h",
+  "params": {
+   "event": "break",
+   "dir": "with",
+   "max_trades_per_day": 1,
+   "levels": [
+    "pd",
+    "pw"
+   ],
+   "stop_atr": 3.0,
+   "max_hold_bars": 72
+  },
+  "trades": 696,
+  "sharpe_net_1x": 0.572,
+  "sharpe_timing_1x": 0.549,
+  "max_drawdown": 0.1139,
+  "sub_periods_timing_1x": {
+   "2015-17": 0.53,
+   "2018-19": 0.326,
+   "2020-21": 0.791
+  },
+  "timing_sharpe_drop_best_1pct_days": -0.116,
+  "best_1pct_days_share_of_total_timing_pnl": 1.192,
+  "sharpe_by_cost_mult": {
+   "0": 0.965,
+   "1": 0.572,
+   "1.5": 0.339,
+   "2": 0.164
+  },
+  "breakeven_cost_mult": 2.4,
+  "entries_by_ny_hour": {
+   "0": 17,
+   "1": 17,
+   "2": 26,
+   "3": 41,
+   "4": 49,
+   "5": 26,
+   "6": 19,
+   "7": 16,
+   "8": 29,
+   "9": 75,
+   "10": 64,
+   "11": 42,
+   "12": 26,
+   "13": 17,
+   "14": 20,
+   "15": 21,
+   "16": 11,
+   "19": 43,
+   "20": 19,
+   "21": 45,
+   "22": 50,
+   "23": 23
+  },
+  "avg_hold_hours": 43.5,
+  "exit_reasons": {
+   "stop": 408,
+   "target": 0,
+   "time": 287
+  },
+  "legs": {
+   "long": {
+    "trades": 431,
+    "sharpe_net_1x": 0.537,
+    "sharpe_timing_1x": 0.207
+   },
+   "short": {
+    "trades": 413,
+    "sharpe_net_1x": -0.197,
+    "sharpe_timing_1x": 0.192
+   }
+  }
+ },
+ {
+  "label": "C2e round20 first break stop2 bias_pw+",
+  "setup": "f1_round_event2",
+  "freq": "15m",
+  "params": {
+   "event": "break",
+   "dir": "with",
+   "max_prior": 0,
+   "max_trades_per_day": 2,
+   "levels": [
+    "rn"
+   ],
+   "step": 20.0,
+   "step_offset": 0.0,
+   "max_hold_bars": 0,
+   "flat_hour": 16.5,
+   "stop_atr": 2.0,
+   "bias_pw": 1
+  },
+  "trades": 219,
+  "sharpe_net_1x": 0.867,
+  "sharpe_timing_1x": 0.867,
+  "max_drawdown": 0.0516,
+  "sub_periods_timing_1x": {
+   "2015-17": 1.535,
+   "2018-19": 0.353,
+   "2020-21": 0.266
+  },
+  "timing_sharpe_drop_best_1pct_days": -0.812,
+  "best_1pct_days_share_of_total_timing_pnl": 1.499,
+  "sharpe_by_cost_mult": {
+   "0": 1.094,
+   "1": 0.867,
+   "1.5": 0.719,
+   "2": 0.553
+  },
+  "breakeven_cost_mult": 3.92,
+  "entries_by_ny_hour": {
+   "0": 5,
+   "1": 9,
+   "2": 12,
+   "3": 18,
+   "4": 11,
+   "5": 12,
+   "6": 9,
+   "7": 11,
+   "8": 43,
+   "9": 23,
+   "10": 20,
+   "11": 17,
+   "12": 8,
+   "13": 2,
+   "14": 9,
+   "15": 8,
+   "16": 2
+  },
+  "avg_hold_hours": 5.01,
+  "exit_reasons": {
+   "stop": 107,
+   "target": 0,
+   "time": 112
+  },
+  "legs": {
+   "long": {
+    "trades": 109,
+    "sharpe_net_1x": 0.708,
+    "sharpe_timing_1x": 0.673
+   },
+   "short": {
+    "trades": 110,
+    "sharpe_net_1x": 0.503,
+    "sharpe_timing_1x": 0.56
+   }
+  }
+ }
+]

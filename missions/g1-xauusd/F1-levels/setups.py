@@ -395,6 +395,22 @@ def f1_round_event2(bars, ctx, p):
     return _event_setup(bars, ctx, p, fam, ["rn"])
 
 
+@register_setup("f1_leg_wrap", {"base": "f1_level_event", "leg": "long"})
+def f1_leg_wrap(bars, ctx, p):
+    """Run another registered F1 setup (``base``) with its parameters in ``p`` and keep only the
+    long or only the short signals (``leg``): used for the long-only / short-only robustness legs."""
+    from rizalgo.strategies.events import SETUPS
+
+    spec = SETUPS[p["base"]]
+    su = spec.fn(bars, ctx, {**spec.defaults, **p})
+    z = np.zeros(len(bars), bool)
+    if p["leg"] == "long":
+        su.short = z
+    else:
+        su.long = z
+    return su
+
+
 # --------------------------------------------------------------------------- range events
 
 

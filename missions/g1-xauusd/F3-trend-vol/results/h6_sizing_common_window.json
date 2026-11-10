@@ -1,0 +1,252 @@
+[
+ {
+  "base": "long (benchmark)",
+  "sizing": "frozen at entry (trail)",
+  "sharpe": 0.259,
+  "ann_ret": 0.0253,
+  "ann_vol": 0.0978,
+  "max_dd": 0.196,
+  "vol_dispersion": 0.428,
+  "worst_day": -0.0538
+ },
+ {
+  "base": "long (benchmark)",
+  "sizing": "trail, resize 25%",
+  "sharpe": 0.36,
+  "ann_ret": 0.038,
+  "ann_vol": 0.1055,
+  "max_dd": 0.1909,
+  "vol_dispersion": 0.137,
+  "worst_day": -0.0383
+ },
+ {
+  "base": "long (benchmark)",
+  "sizing": "rv22",
+  "sharpe": 0.375,
+  "ann_ret": 0.0388,
+  "ann_vol": 0.1035,
+  "max_dd": 0.1884,
+  "vol_dispersion": 0.143,
+  "worst_day": -0.0387
+ },
+ {
+  "base": "long (benchmark)",
+  "sizing": "ewma .94",
+  "sharpe": 0.381,
+  "ann_ret": 0.0386,
+  "ann_vol": 0.1014,
+  "max_dd": 0.1723,
+  "vol_dispersion": 0.161,
+  "worst_day": -0.0358
+ },
+ {
+  "base": "long (benchmark)",
+  "sizing": "HAR",
+  "sharpe": 0.378,
+  "ann_ret": 0.0404,
+  "ann_vol": 0.1067,
+  "max_dd": 0.194,
+  "vol_dispersion": 0.144,
+  "worst_day": -0.0342
+ },
+ {
+  "base": "A ema24/240",
+  "sizing": "frozen at entry (trail)",
+  "sharpe": -0.062,
+  "ann_ret": -0.0069,
+  "ann_vol": 0.1106,
+  "max_dd": 0.3102,
+  "vol_dispersion": 0.195,
+  "worst_day": -0.0541
+ },
+ {
+  "base": "A ema24/240",
+  "sizing": "trail, resize 25%",
+  "sharpe": -0.018,
+  "ann_ret": -0.0019,
+  "ann_vol": 0.1067,
+  "max_dd": 0.3078,
+  "vol_dispersion": 0.161,
+  "worst_day": -0.0541
+ },
+ {
+  "base": "A ema24/240",
+  "sizing": "rv22",
+  "sharpe": -0.048,
+  "ann_ret": -0.0053,
+  "ann_vol": 0.11,
+  "max_dd": 0.3161,
+  "vol_dispersion": 0.174,
+  "worst_day": -0.059
+ },
+ {
+  "base": "A ema24/240",
+  "sizing": "ewma .94",
+  "sharpe": -0.06,
+  "ann_ret": -0.0064,
+  "ann_vol": 0.1063,
+  "max_dd": 0.3245,
+  "vol_dispersion": 0.173,
+  "worst_day": -0.055
+ },
+ {
+  "base": "A ema24/240",
+  "sizing": "HAR",
+  "sharpe": 0.043,
+  "ann_ret": 0.0046,
+  "ann_vol": 0.1079,
+  "max_dd": 0.3025,
+  "vol_dispersion": 0.161,
+  "worst_day": -0.052
+ },
+ {
+  "base": "C donch120/40",
+  "sizing": "frozen at entry (trail)",
+  "sharpe": 0.059,
+  "ann_ret": 0.0049,
+  "ann_vol": 0.0828,
+  "max_dd": 0.1564,
+  "vol_dispersion": 0.184,
+  "worst_day": -0.0406
+ },
+ {
+  "base": "C donch120/40",
+  "sizing": "trail, resize 25%",
+  "sharpe": 0.068,
+  "ann_ret": 0.0056,
+  "ann_vol": 0.0818,
+  "max_dd": 0.1578,
+  "vol_dispersion": 0.172,
+  "worst_day": -0.0406
+ },
+ {
+  "base": "C donch120/40",
+  "sizing": "rv22",
+  "sharpe": 0.051,
+  "ann_ret": 0.0043,
+  "ann_vol": 0.085,
+  "max_dd": 0.1637,
+  "vol_dispersion": 0.186,
+  "worst_day": -0.0463
+ },
+ {
+  "base": "C donch120/40",
+  "sizing": "ewma .94",
+  "sharpe": 0.059,
+  "ann_ret": 0.0049,
+  "ann_vol": 0.0831,
+  "max_dd": 0.1584,
+  "vol_dispersion": 0.182,
+  "worst_day": -0.0429
+ },
+ {
+  "base": "C donch120/40",
+  "sizing": "HAR",
+  "sharpe": 0.084,
+  "ann_ret": 0.0071,
+  "ann_vol": 0.0845,
+  "max_dd": 0.1502,
+  "vol_dispersion": 0.176,
+  "worst_day": -0.0392
+ },
+ {
+  "base": "B mom1000",
+  "sizing": "frozen at entry (trail)",
+  "sharpe": 0.325,
+  "ann_ret": 0.0393,
+  "ann_vol": 0.1211,
+  "max_dd": 0.2955,
+  "vol_dispersion": 0.329,
+  "worst_day": -0.0473
+ },
+ {
+  "base": "B mom1000",
+  "sizing": "trail, resize 25%",
+  "sharpe": 0.414,
+  "ann_ret": 0.0429,
+  "ann_vol": 0.1036,
+  "max_dd": 0.2544,
+  "vol_dispersion": 0.125,
+  "worst_day": -0.0367
+ },
+ {
+  "base": "B mom1000",
+  "sizing": "rv22",
+  "sharpe": 0.436,
+  "ann_ret": 0.0463,
+  "ann_vol": 0.1063,
+  "max_dd": 0.2315,
+  "vol_dispersion": 0.134,
+  "worst_day": -0.0377
+ },
+ {
+  "base": "B mom1000",
+  "sizing": "ewma .94",
+  "sharpe": 0.373,
+  "ann_ret": 0.0386,
+  "ann_vol": 0.1034,
+  "max_dd": 0.2605,
+  "vol_dispersion": 0.143,
+  "worst_day": -0.0358
+ },
+ {
+  "base": "B mom1000",
+  "sizing": "HAR",
+  "sharpe": 0.452,
+  "ann_ret": 0.0481,
+  "ann_vol": 0.1064,
+  "max_dd": 0.2543,
+  "vol_dispersion": 0.145,
+  "worst_day": -0.0342
+ },
+ {
+  "base": "D mom24",
+  "sizing": "frozen at entry (trail)",
+  "sharpe": 0.428,
+  "ann_ret": 0.0447,
+  "ann_vol": 0.1045,
+  "max_dd": 0.2193,
+  "vol_dispersion": 0.126,
+  "worst_day": -0.0385
+ },
+ {
+  "base": "D mom24",
+  "sizing": "trail, resize 25%",
+  "sharpe": 0.46,
+  "ann_ret": 0.0482,
+  "ann_vol": 0.1048,
+  "max_dd": 0.2169,
+  "vol_dispersion": 0.124,
+  "worst_day": -0.0385
+ },
+ {
+  "base": "D mom24",
+  "sizing": "rv22",
+  "sharpe": 0.458,
+  "ann_ret": 0.0489,
+  "ann_vol": 0.1069,
+  "max_dd": 0.2202,
+  "vol_dispersion": 0.127,
+  "worst_day": -0.0392
+ },
+ {
+  "base": "D mom24",
+  "sizing": "ewma .94",
+  "sharpe": 0.465,
+  "ann_ret": 0.0486,
+  "ann_vol": 0.1044,
+  "max_dd": 0.2171,
+  "vol_dispersion": 0.13,
+  "worst_day": -0.0361
+ },
+ {
+  "base": "D mom24",
+  "sizing": "HAR",
+  "sharpe": 0.427,
+  "ann_ret": 0.0453,
+  "ann_vol": 0.1059,
+  "max_dd": 0.2337,
+  "vol_dispersion": 0.133,
+  "worst_day": -0.0328
+ }
+]

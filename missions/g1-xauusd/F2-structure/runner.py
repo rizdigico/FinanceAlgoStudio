@@ -117,3 +117,62 @@ def peek(setup: str, freq: str, over: dict) -> dict:
                 dist.append(abs(px - st))
         out["avg_stop_usd"] = round(float(np.mean(dist)), 2) if dist else None
     return out
+
+
+# ---------------------------------------------------------------------------------- round 3 detail
+SUBPERIODS = {"2015-17": ("2015-01-01", "2017-12-31"), "2018-19": ("2018-01-01", "2019-12-31"),
+              "2020-21": ("2020-01-01", "2021-12-31")}
+
+
+def _sharpe(r, day):
+    from rizalgo.engine.metrics import summary
+
+    return float(summary(r, day)["sharpe"]) if len(r) > 20 else float("nan")
+
+
+def detail(setup: str, freq: str, over: dict) -> dict:
+    """Round-3 statistics for a configuration that is ALREADY in the results file (so the
+    ``trial`` calls below re-run a logged configuration and add nothing to the ledger):
+    timing Sharpe by sub-period (full-sample average exposure removed), per-trade R at 1x and 0x
+    costs, win rate, best-days dependence, entry hours and average hold."""
+    from rizalgo.core.types import ExecConfig
+
+    key = _key(setup, freq, over)
+    assert key in {r["key"] for r in load_results()}, "scan the configuration first"
+    strat = EventStrategy(setup)
+    p = strat.params({**over, "setup": setup})
+    risk = float(p["risk_frac"])
+    ev1, st1 = lab.trial(MISSION, strat, over, ["XAUUSD"], freq, provider=PROV, exec_cfg=ExecConfig(cost_mult=1.0))
+    ev0, st0 = lab.trial(MISSION, strat, over, ["XAUUSD"], freq, provider=PROV, exec_cfg=ExecConfig(cost_mult=0.0))
+    day = ev1.daily.day
+    timing = ev1.ret - ev1.static_return()
+    out = {"setup": setup, "freq": freq, "params": over, "trades": int(ev1.n_trades),
+           "sharpe_net": round(st1["sharpe"], 3), "sharpe_gross": round(st0["sharpe"], 3),
+           "sharpe_timing": round(_sharpe(timing, day), 3)}  # fmt: skip
+    dates = day.astype("datetime64[D]")
+    for name, (a, b) in SUBPERIODS.items():
+        m = (dates >= np.datetime64(a)) & (dates <= np.datetime64(b))
+        out[f"timing_{name}"] = round(_sharpe(timing[m], day[m]), 3)
+        out[f"gross_{name}"] = round(_sharpe(ev0.ret[m], day[m]), 3) if len(ev0.ret) == len(day) else None
+    tr1, tr0 = ev1.trade_ret / risk, ev0.trade_ret / risk
+    out.update(avg_R_net=round(float(tr1.mean()), 4), avg_R_gross=round(float(tr0.mean()), 4),
+               win_rate=round(float((tr1 > 0).mean()), 3), cost_R=round(float(tr0.mean() - tr1.mean()), 4))  # fmt: skip
+    # dependence on a few days
+    o = np.sort(timing)[::-1]
+    tot = float(timing.sum())
+    out["best5_share_of_total"] = round(float(o[:5].sum() / tot), 2) if tot > 0 else None
+    out["timing_ex_best10"] = round(_sharpe(np.sort(timing)[:-10], day[:-10]), 3)
+    # entry hours (New York) and average hold from the strategy's own simulation
+    from rizalgo.features.sessions import NY, local_clock
+
+    md = PROV.dev("XAUUSD", freq)
+    ctx = Context(instrument=md.inst, q2a=md.q2a, capital=100_000.0, aux=md.aux)
+    sig, tr = strat.simulate(md.bars, p, ctx)
+    ent = np.flatnonzero((tr.ev & 1) > 0)
+    if len(ent):
+        hr, _, _ = local_clock(md.bars.ts[ent], NY)
+        out["entry_hours_NY"] = np.bincount(np.floor(hr).astype(int), minlength=24).tolist()
+        bar_min = {"5m": 5, "15m": 15, "1h": 60, "4h": 240}[freq]
+        out["avg_hold_min"] = round(float((tr.pos != 0).sum() / len(ent) * bar_min), 1)
+    # limit-fill sanity: trades that exit by stop but made money (engine limitation in TOOLKIT section 8)
+    return out

@@ -156,6 +156,11 @@ def _filters(bars, p: dict, a: np.ndarray):
         tr = _struct_trend(bars, s, int(p["struct_n"]))
         okl &= tr == 1
         oks &= tr == -1
+    side = p.get("side")  # robustness legs: "long" or "short" only (absent = both)
+    if side == "long":
+        oks = np.zeros(n, dtype=bool)
+    elif side == "short":
+        okl = np.zeros(n, dtype=bool)
     assert len(okl) == n
     return okl, oks
 
@@ -679,6 +684,31 @@ def f2_ob(bars, ctx, p):
         return Setup(long, short, entry_kind="market")
 
 
+def _placebo_bos(bars, a, okl, oks, long, short, sl, ss, seed):
+    """Move each long/short event to a random bar with the same New York half-hour where the
+    same filters (bias, session...) allow that direction; keep the stop distance in ATR units."""
+    rng = np.random.default_rng(seed)
+    c = bars.mid_c
+    n = len(c)
+    hour, _, _ = local_clock(bars.ts, NY)
+    hb = np.floor(hour * 2.0).astype(np.int64)
+    good = np.isfinite(a) & (a > 0)
+    nl, ns = np.zeros(n, dtype=bool), np.zeros(n, dtype=bool)
+    nsl, nss = (None if sl is None else np.full(n, np.nan)), (None if ss is None else np.full(n, np.nan))
+    for direction, flags, ok, stop, nflag, nstop in ((1, long, okl, sl, nl, nsl), (-1, short, oks, ss, ns, nss)):
+        pools = {b: np.flatnonzero((hb == b) & good & ok) for b in range(48)}
+        for j in np.flatnonzero(flags):
+            pool = pools.get(int(hb[j]))
+            if pool is None or len(pool) == 0:
+                continue
+            t = int(pool[rng.integers(len(pool))])
+            nflag[t] = True
+            if stop is not None:
+                d_atr = (c[j] - stop[j]) / a[j] if direction > 0 else (stop[j] - c[j]) / a[j]
+                nstop[t] = c[t] - d_atr * a[t] if direction > 0 else c[t] + d_atr * a[t]
+    return nl, ns, nsl, nss
+
+
 # ------------------------------------------------------------------ f2_bos
 BOS_DEFAULTS = {
     "kind": "bos",  # bos (continuation) | choch (reversal)
@@ -727,6 +757,9 @@ def f2_bos(bars, ctx, p):
             ds = ss - c
             long &= np.isfinite(dl) & (dl > 0) & (dl <= float(p["max_stop_atr"]) * a)
             short &= np.isfinite(ds) & (ds > 0) & (ds <= float(p["max_stop_atr"]) * a)
+    seed = int(p.get("placebo_seed", 0))
+    if seed > 0:  # NULL reference: same events moved to random bars (same NY half-hour, bias-aligned)
+        long, short, sl, ss = _placebo_bos(bars, a, okl, oks, long, short, sl, ss, seed)
     if p["entry"] == "retest":
         return Setup(long, short, stop_long=sl, stop_short=ss, entry_long=ms.break_level,
                      entry_short=ms.break_level, entry_kind="limit")  # fmt: skip
@@ -772,3 +805,51 @@ def f2_disp(bars, ctx, p):
     if p["stop_mode"] == "bar":
         return Setup(long, short, stop_long=l - buf, stop_short=h + buf, entry_kind="market")
     return Setup(long, short, entry_kind="market")
+
+
+# ------------------------------------------------------------------ f2_donch (control, not an ICT concept)
+DONCH_DEFAULTS = {
+    "n": 20,  # channel length in bars
+    "bias": None,
+    "bias_ma": 20,
+    "bias_slope": 5,
+    "bias_thr": 0.1,
+    "sig_session": None,
+    "struct": None,
+    "struct_n": 3,
+    "vol_lo": 0.0,
+    "vol_hi": 1.0,
+    "stop_buf_atr": 0.1,
+    "max_stop_atr": 4.0,
+    "target_r": 3.0,
+    "flat_hour": 16.5,
+    "max_trades_per_day": 0,
+    "stop_atr": 1.5,
+}
+
+
+@register_setup("f2_donch", DONCH_DEFAULTS)
+def f2_donch(bars, ctx, p):
+    """CONTROL for f2_bos: a plain channel breakout. First close above the previous `n` bars' high
+    (below their low) -> trade it at the next open; stop at the other side of the channel (skipped
+    if more than `max_stop_atr` ATR away). Same bias filter, exits and management as f2_bos, so a
+    structure break can be compared with an ordinary breakout of similar frequency."""
+    from rizalgo.features.levels import prior_high, prior_low
+
+    h, l, c = bars.mid_h, bars.mid_l, bars.mid_c
+    a = atr(h, l, c, int(p["atr_len"]))
+    n = int(p["n"])
+    ph, pl_ = prior_high(h, n), prior_low(l, n)
+    pc = np.concatenate([[np.nan], c[:-1]])
+    prev_ph, prev_pl = np.concatenate([[np.nan], ph[:-1]]), np.concatenate([[np.nan], pl_[:-1]])
+    with np.errstate(invalid="ignore"):
+        up = (c > ph) & ~(pc > prev_ph)  # first close beyond the channel
+        dn = (c < pl_) & ~(pc < prev_pl)
+    okl, oks = _filters(bars, p, a)
+    buf = float(p["stop_buf_atr"]) * a
+    sl, ss = pl_ - buf, ph + buf
+    with np.errstate(invalid="ignore"):
+        dl, ds = c - sl, ss - c
+        long = okl & up & np.isfinite(dl) & (dl > 0) & (dl <= float(p["max_stop_atr"]) * a)
+        short = oks & dn & np.isfinite(ds) & (ds > 0) & (ds <= float(p["max_stop_atr"]) * a)
+    return Setup(long, short, stop_long=sl, stop_short=ss, entry_kind="market")

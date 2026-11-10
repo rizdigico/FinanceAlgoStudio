@@ -386,7 +386,7 @@ class F3Break(Strategy):
     defaults = {
         "ref": "prevday", "comp": "none", "cthr": 0.3, "dirmode": 0, "tl": 240,
         "e0": 27.0, "e1": 36.0, "exit_h": 40.0, "hold_days": 1,
-        "a0": 20.0, "a1": 27.0, "ann_vol": 0.10, "sizing": "trail", "resize": 0.0,
+        "a0": 20.0, "a1": 27.0, "side": 0, "lag": 1, "ann_vol": 0.10, "sizing": "trail", "resize": 0.0,
     }  # fmt: skip
 
     def signals(self, bars: BarData, params: dict, ctx: Context) -> Signals:
@@ -427,12 +427,13 @@ class F3Break(Strategy):
             elif comp != "none":
                 raise ValueError(comp)
             cd &= full
+            lag = max(1, int(p["lag"]))  # lag > 1 = placebo reference: the range of the day `lag` days back
             prev_ok = np.zeros(nd, dtype=bool)
-            prev_ok[1:] = cd[:-1]
+            prev_ok[lag:] = cd[:-lag]
             hi_d = np.full(nd, np.nan)
             lo_d = np.full(nd, np.nan)
-            hi_d[1:] = dh[:-1]
-            lo_d[1:] = dl[:-1]
+            hi_d[lag:] = dh[:-lag]
+            lo_d[lag:] = dl[:-lag]
             cond = prev_ok[kd]
             if comp in ("harhi", "harlo"):
                 cond = cond & _har_day_cond(bars, first, comp, float(p["cthr"]))[kd]
@@ -470,6 +471,10 @@ class F3Break(Strategy):
             float(p["e0"]), float(p["e1"]), float(p["exit_h"]), int(p["hold_days"]),
             int(p["dirmode"]),
         )  # fmt: skip
+        if p["side"] > 0:
+            d = np.maximum(d, 0.0)
+        elif p["side"] < 0:
+            d = np.minimum(d, 0.0)
         return finish(bars, ctx, p, d, ck, exec_ok(ck))
 
 
