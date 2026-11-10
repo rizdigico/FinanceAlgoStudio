@@ -46,7 +46,7 @@ import polars as pl
 from rizalgo.core import config as _cfg
 from rizalgo.core.types import NS_PER_DAY, NS_PER_SEC
 from rizalgo.data import store
-from rizalgo.data._http import Backoff, fetch, make_client
+from rizalgo.data._http import Backoff, PoliteGate, ThrottleStop, fetch, make_client
 
 BASE_URL = "https://datafeed.dukascopy.com/datafeed"
 SIDES = ("BID", "ASK")
@@ -213,11 +213,21 @@ def _month_days(
     return out
 
 
-def _fetch_day(client, backoff: Backoff, vendor_symbol: str, day: dt.date, side: str, today: dt.date):
+def _fetch_day(
+    client,
+    backoff: Backoff | None,
+    vendor_symbol: str,
+    day: dt.date,
+    side: str,
+    today: dt.date,
+    gate: PoliteGate | None = None,
+):
     """Download one file into the cache. Returns (outcome, bytes, tries);
 
-    outcome is 'data', 'empty' or 'failed'."""
-    res = fetch(client, candle_url(vendor_symbol, day, side), backoff)
+    outcome is 'data', 'empty' or 'failed'. With ``gate`` (polite mode) the request is paced
+    and throttling raises ``ThrottleStop`` instead of being retried here."""
+    url = candle_url(vendor_symbol, day, side)
+    res = gate.request(client, url) if gate is not None else fetch(client, url, backoff)
     if res.ok and res.body:
         try:
             rec = decode_bi5(res.body)
@@ -277,6 +287,10 @@ def download(
     newest_first: bool = True,
     skip_saturdays: bool = True,
     log: Log | None = None,
+    polite: bool = False,
+    delay: float = 1.5,
+    penalty: float = 300.0,
+    max_strikes: int = 3,
 ) -> dict:
     """Download BID and ASK 1-minute candles for ``symbol`` and build bars into the store.
 
@@ -293,6 +307,13 @@ def download(
     Throttling: 429/5xx/timeouts/resets pause ALL workers with exponential back-off (2 s
     doubling to 5 min); a file that still fails after 8 tries is left uncached and retried on
     the next run. If most of a month fails, the run sleeps 10 minutes before going on.
+
+    Polite mode (``polite=True``, the mode to use after the server has rate-limited us): ONE
+    worker, ``delay`` seconds (default 1.5, never below it) between requests, a ``penalty``
+    sleep of minutes on the first throttle signal (no retry storm, escalating x2 per
+    consecutive signal), and a hard stop after ``max_strikes`` consecutive signals. The stop is
+    clean: files already fetched are built into the store, ``stats["stopped"]`` says why, and
+    a rerun resumes from the cache.
 
     Returns counters: files fetched, bytes, empty days, failures, throttle signals, rows
     written, seconds, files per second.
@@ -320,14 +341,16 @@ def download(
         "dead_minutes": 0,
         "one_sided_days": 0,
         "months_built": 0,
+        "stopped": "",
         "seconds": 0.0,
         "files_per_sec": 0.0,
     }
     if d0 is None or d1 < d0:
         return stats
     t0 = time.monotonic()
-    workers = max(1, int(workers))
+    workers = 1 if polite else max(1, int(workers))
     backoff = Backoff()
+    gate = PoliteGate(max(1.5, delay), penalty, max_strikes) if polite else None
     client = make_client(max_connections=workers)
     try:
         with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="duka") as pool:
@@ -343,17 +366,22 @@ def download(
                 got = empty = failed = 0
                 if todo:
                     results = pool.map(
-                        lambda job: _fetch_day(client, backoff, vs, job[0], job[1], today), todo
+                        lambda job: _fetch_day(client, backoff, vs, job[0], job[1], today, gate),
+                        todo,
                     )
-                    for outcome, nbytes, tries in results:
-                        stats["retries"] += tries - 1
-                        if outcome == "data":
-                            got += 1
-                            stats["bytes"] += nbytes
-                        elif outcome == "empty":
-                            empty += 1
-                        else:
-                            failed += 1
+                    try:
+                        for outcome, nbytes, tries in results:
+                            stats["retries"] += tries - 1
+                            if outcome == "data":
+                                got += 1
+                                stats["bytes"] += nbytes
+                            elif outcome == "empty":
+                                empty += 1
+                            else:
+                                failed += 1
+                    except ThrottleStop as stop:
+                        stats["stopped"] = str(stop)
+                        say(f"{symbol}: STOP, {stop}")
                     stats["fetched"] += got
                     stats["empty"] += empty
                     stats["failed"] += failed
@@ -373,12 +401,14 @@ def download(
                         f"{rows} bars, {el:.0f}s ({len(todo) / max(el, 1e-9):.2f} req/s, "
                         f"throttle signals so far {backoff.hits})"
                     )
-                    if failed > max(4, len(todo) // 2):
+                    if failed > max(4, len(todo) // 2) and not polite:
                         say(f"{symbol}: most of {year}-{month:02d} failed; sleeping 10 min")
                         time.sleep(600)
+                if stats["stopped"]:
+                    break
     finally:
         client.close()
-    stats["throttle_signals"] = backoff.hits
+    stats["throttle_signals"] = gate.hits if gate is not None else backoff.hits
     stats["seconds"] = round(time.monotonic() - t0, 1)
     done = stats["fetched"] + stats["empty"] + stats["failed"]
     stats["files_per_sec"] = round(done / stats["seconds"], 3) if stats["seconds"] > 0 else 0.0

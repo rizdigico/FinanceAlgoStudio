@@ -132,3 +132,94 @@ def fetch(
             err = f"{type(e).__name__}: {e}"
         backoff.hit()
     return Fetch(status, b"", max_tries, err)
+
+
+# --------------------------------------------------------------------------- polite mode
+
+
+class ThrottleStop(RuntimeError):
+    """Raised by :class:`PoliteGate` after sustained throttling: stop the run, it is resumable."""
+
+
+class PoliteGate:
+    """One-request-at-a-time access to a host that has already shown it will rate-limit us.
+
+    * ``min_delay`` seconds between the starts of consecutive requests (default 1.5 s).
+    * The FIRST throttle signal (429, 503 or any 5xx, 403, timeout, reset) sleeps ``penalty``
+      seconds (default 5 minutes) and retries the same URL. Consecutive signals escalate the
+      sleep (x2, x4, ... capped at ``max_penalty``); there is no retry storm.
+    * ``max_strikes`` consecutive throttle signals raise :class:`ThrottleStop`. Callers must let
+      it propagate after saving what they have, so a later run resumes where this one stopped.
+    * 200 and 404 are final answers and reset the strike count.
+
+    ``sleep`` and ``clock`` are injectable so tests run instantly.
+    """
+
+    def __init__(
+        self,
+        min_delay: float = 1.5,
+        penalty: float = 300.0,
+        max_strikes: int = 3,
+        max_penalty: float = 1800.0,
+        sleep=time.sleep,
+        clock=time.monotonic,
+    ) -> None:
+        self.min_delay = float(min_delay)
+        self.penalty = float(penalty)
+        self.max_strikes = int(max_strikes)
+        self.max_penalty = float(max_penalty)
+        self._sleep = sleep
+        self._clock = clock
+        self._last = -1e18
+        self.strikes = 0  # consecutive throttle signals right now
+        self.hits = 0  # throttle signals this run
+        self.requests = 0
+        self.slept = 0.0
+
+    def _pace(self) -> None:
+        wait = self._last + self.min_delay - self._clock()
+        if wait > 0:
+            self._sleep(wait)
+            self.slept += wait
+        self._last = self._clock()
+
+    def request(
+        self,
+        client: httpx.Client,
+        url: str,
+        *,
+        method: str = "GET",
+        data: dict | None = None,
+        headers: dict | None = None,
+        ok_statuses: tuple[int, ...] = (200,),
+        final_statuses: tuple[int, ...] = (404,),
+    ) -> Fetch:
+        """One paced request with the back-off policy above. Never returns a throttle answer."""
+        while True:
+            self._pace()
+            self.requests += 1
+            err = ""
+            status = 0
+            try:
+                r = client.request(method, url, data=data, headers=headers)
+                status = r.status_code
+                if status in ok_statuses:
+                    self.strikes = 0
+                    return Fetch(status, r.content, 1)
+                if status in final_statuses:
+                    self.strikes = 0
+                    return Fetch(status, b"", 1)
+                err = f"HTTP {status}"
+            except (httpx.TransportError, httpx.StreamError) as e:
+                err = f"{type(e).__name__}: {e}"
+            self.strikes += 1
+            self.hits += 1
+            if self.strikes >= self.max_strikes:
+                raise ThrottleStop(
+                    f"{self.strikes} consecutive throttle signals (last: {err}) from {url}; "
+                    "stopping so the run can be resumed later"
+                )
+            pause = min(self.max_penalty, self.penalty * 2 ** (self.strikes - 1))
+            self._sleep(pause)
+            self.slept += pause
+            self._last = self._clock()
