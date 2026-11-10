@@ -14,7 +14,9 @@ Intraday ordering is unknown, so the engine is pessimistic on the breach side:
 1. The policy's own daily stop / daily cap are applied first (see ``policy.py``); if a day
    touches both, the loss is taken.
 2. Intraday-trailing drawdown: the day's HIGH is assumed to come first. The floor ratchets up to
-   (start + high - amount) and only then is the LOW tested against it.
+   (start + high - amount) and only then is the LOW tested against it. A day whose low is zero
+   (it never dipped below its open) is tested at its CLOSE instead: the open is not a point the
+   path revisits after the high, so testing it would breach every large up day.
 3. Static and end-of-day-trailing floors are tested against the day's low; an EOD-trailing floor
    moves only on closing balances.
 4. Daily loss: tested against the day's low when ``includes_floating`` else against the close.

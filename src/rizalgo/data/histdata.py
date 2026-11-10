@@ -169,7 +169,11 @@ def parse_csv(csv: bytes) -> pl.DataFrame:
         .str.strip_chars()
         .str.strptime(pl.Datetime("ns"), "%Y%m%d %H%M%S", strict=False)
     ).drop_nulls(["stamp", "o", "h", "l", "c"])
-    ts = (pl.col("stamp") + pl.duration(hours=EST_TO_UTC_HOURS)).dt.replace_time_zone("UTC")
+    ts = (
+        (pl.col("stamp") + pl.duration(hours=EST_TO_UTC_HOURS))
+        .dt.replace_time_zone("UTC")
+        .dt.cast_time_unit("ns")
+    )
     out = df.select(
         ts.alias("ts"),
         pl.col("o").alias("bid_open"),
