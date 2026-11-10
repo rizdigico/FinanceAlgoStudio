@@ -1,0 +1,17 @@
+# Trading-cost assumptions, per side. Deliberately conservative and PROVISIONAL: there is no
+# independent measurement of retail slippage on prop-firm feeds, so these are corrected from
+# our own fills during incubation (gate G8). Spread comes from the bid/ask bars where the
+# vendor provides both sides; spread_bps is used only for trade-bar sources.
+# swap_*_bps_day > 0 is a cost, < 0 is a credit. Credits are not assumed by default.
+version: 1
+asset_class:
+  fx:     {commission_bps: 0.35, slippage_ticks: 2,  swap_long_bps_day: 0.5, swap_short_bps_day: 0.5}
+  metal:  {commission_bps: 0.35, slippage_ticks: 5,  swap_long_bps_day: 1.0, swap_short_bps_day: 0.0}
+  index:  {commission_bps: 0.0,  slippage_bps: 0.5,  swap_long_bps_day: 1.5, swap_short_bps_day: 0.0}
+  energy: {commission_bps: 0.0,  slippage_bps: 1.0,  swap_long_bps_day: 1.5, swap_short_bps_day: 0.0}
+  crypto: {commission_bps: 5.0,  slippage_bps: 1.0,  spread_bps: 2.0, swap_long_bps_day: 3.0, swap_short_bps_day: 0.0}
+symbol:
+  BTCUSDT: {spread_bps: 0.5, slippage_bps: 0.5}
+  ETHUSDT: {spread_bps: 0.8, slippage_bps: 0.5}
+  GBPJPY:  {slippage_ticks: 3}
+  XAGUSD:  {slippage_ticks: 10}

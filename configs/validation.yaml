@@ -1,0 +1,55 @@
+# RVS-1: the lab's validation standard. Thresholds are PROVISIONAL until mission M0
+# (calibration) has measured the standard's error rates; after that they are frozen and any
+# change needs a version bump and a written reason in docs/VALIDATION_STANDARD.md.
+version: "1.0-provisional"
+frozen: false
+
+lockbox:
+  # Sealed holdout. One global date so every instrument and every portfolio shares it.
+  # It covers roughly the last 20% of a 2015-onward history and all data after the AI
+  # models' knowledge cutoff. The loader refuses to serve it without a logged unlock.
+  start: "2024-07-01"
+
+g1_integrity:
+  causality_cuts: 8          # random truncation points for the look-ahead test
+  leak_tripwire_sharpe: 4.0  # annualised net Sharpe above this triggers a leak audit
+  placebo_runs: 20           # surrogate markets with all directional predictability removed
+  placebo_max_sharpe: 0.5    # mean annualised Sharpe on surrogates above this means a leak
+
+g2_costs:
+  hard_cost_mult: 1.5        # must stay profitable at this multiple of modelled costs
+  report_cost_mult: 2.0
+  min_trades: 30             # below this nothing can be judged; verdict is Park
+
+g3_evidence:
+  grade_a: 0.95              # deflated Sharpe thresholds
+  grade_b: 0.80
+  grade_c: 0.50
+  trim_frac: 0.01            # drop best 1% of days; Sharpe must stay positive
+
+g4_generalisation:
+  cpcv_groups: 8
+  cpcv_test_groups: 2
+  embargo_days: 5
+  pbo_good: 0.30
+  pbo_max: 0.50
+
+g5_stress:
+  max_year_share: 0.50       # no single year may supply more than this share of profit
+  min_years: 5               # the concentration test needs at least this many calendar years
+  delay_bars: 1
+  slippage_mult: 2.0
+  skip_prob: 0.10
+  param_shift: 0.10          # +/-10% neighbourhood; only a sign flip fails
+
+g6_lockbox:
+  interval: 0.90             # lockbox Sharpe must sit inside this predictive interval
+
+planning:
+  implementation_haircut: 0.30   # prior; replaced by the lab's measured backtest-to-live ratio
+  half_edge_rule: true           # deploy only if PropSim EV > 0 at half the planning Sharpe
+
+g8_incubation:
+  min_trades: 30
+  min_weeks: 4
+  min_trade_match: 0.90

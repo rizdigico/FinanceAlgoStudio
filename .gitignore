@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+# local data cache and large artifacts (synced to external storage, never to git)
+data/*
+!data/manifest.yaml
+!data/README.md
+registry/returns/
+artifacts/
+# secrets never go in git
+.env
+.env.*
+secrets/
+*.pem
+*.key

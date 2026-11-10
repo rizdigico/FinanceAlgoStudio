@@ -1,0 +1,65 @@
+[project]
+name = "rizalgo"
+version = "0.1.0"
+description = "RizAlgoStudio: quant research lab, validation standard (RVS-1) and prop-firm simulator"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # core data and compute
+    "numpy", "pandas", "polars", "pyarrow", "duckdb", "numba", "scipy",
+    # statistics
+    "statsmodels", "arch", "scikit-learn",
+    # config, cli, io
+    "pydantic>=2", "pyyaml", "typer", "rich", "httpx", "tenacity",
+    "exchange-calendars",
+]
+
+[project.optional-dependencies]
+ml = ["lightgbm", "xgboost", "catboost", "torch", "optuna", "shap"]
+forecast = ["statsforecast", "mlforecast", "sktime"]
+foundation = ["chronos-forecasting"]
+portfolio = ["skfolio", "cvxpy", "riskfolio-lib"]
+regime = ["hmmlearn", "ruptures"]
+rl = ["gymnasium", "stable-baselines3"]
+vendors = ["ccxt", "databento", "yfinance", "huggingface_hub"]
+plot = ["matplotlib", "plotly"]
+# everything the lab uses day to day
+full = ["rizalgo[ml,forecast,foundation,portfolio,regime,rl,vendors,plot]"]
+# second-opinion engines, installed when a strategy heads for live
+engines = ["nautilus_trader", "vectorbt", "hftbacktest"]
+# installed when a mission needs them
+ondemand = ["neuralforecast", "pymc", "darts", "tsfresh", "river", "jupyterlab", "mlflow"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "hypothesis", "ruff", "mypy"]
+
+[project.scripts]
+riz = "rizalgo.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rizalgo"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: long-running tests", "network: needs internet"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["E501", "E741"]
