@@ -10,4 +10,5 @@ $PY a00_checks.py
 ( $PY a05_fvg.py > /dev/null ) & ( $PY a06_news.py > /dev/null ) ; wait
 ( $PY a07_cross.py > /dev/null ) & ( $PY a08_days.py > /dev/null ) ; wait
 $PY a09_sizes.py > /dev/null
+$PY a10_multiple_testing.py > /dev/null
 $PY build_atlas.py

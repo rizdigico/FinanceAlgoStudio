@@ -1,0 +1,543 @@
+[
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "mom",
+   "lb": 120
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1509
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "mom",
+   "lb": 240,
+   "band": 0.5,
+   "decide_hour": 10.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 128
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "vol": "hi"
+  },
+  "mismatches": 0,
+  "n_signal_changes": 682
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "vol": "rise",
+   "vthr": 1.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 672
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "sma",
+   "fast": 24,
+   "slow": 240,
+   "agree": 120,
+   "agree2": 600
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2053
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "donch",
+   "entry": 120,
+   "exit": 40,
+   "intraday": true,
+   "h0": 27.0,
+   "h1": 40.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2499
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ens",
+   "lbs": [
+    24,
+    120,
+    480
+   ],
+   "decide_hour": 10.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 985
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "er_n": 240,
+   "er_thr": 0.1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1241
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "long",
+   "pickup": true,
+   "sizing": "har",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 70
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "mom",
+   "lb": 120,
+   "no_weekend": true,
+   "exec_lo": 27.0,
+   "exec_hi": 36.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 876
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "sizing": "har",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 386
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "sizing": "rv22",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 355
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "sizing": "ewma",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 355
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
+   "ref": "prevday",
+   "comp": "nr7",
+   "dirmode": 0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 304
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
+   "ref": "prevday",
+   "comp": "inside",
+   "dirmode": 1,
+   "hold_days": 2
+  },
+  "mismatches": 0,
+  "n_signal_changes": 430
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
+   "ref": "prevday",
+   "comp": "lowvol",
+   "dirmode": 2
+  },
+  "mismatches": 0,
+  "n_signal_changes": 862
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
+   "ref": "asia",
+   "comp": "narrow",
+   "cthr": 0.7,
+   "dirmode": 0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 664
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
+   "ref": "prevday",
+   "comp": "harhi",
+   "cthr": 0.5,
+   "dirmode": 1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 798
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_break",
+  "params": {
+   "ref": "asia",
+   "comp": "harlo",
+   "cthr": 0.5,
+   "dirmode": 1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1630
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_session",
+  "params": {
+   "kind": "tod",
+   "direction": 1,
+   "a": 20.0,
+   "b": 27.0,
+   "wd_mask": 15
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2872
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_session",
+  "params": {
+   "kind": "xsess",
+   "p0": 27.0,
+   "p1": 28.0,
+   "t0": 28.0,
+   "t1": 32.0,
+   "sgn": -1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 3560
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_session",
+  "params": {
+   "kind": "xsess",
+   "p0": 20.0,
+   "p1": 27.0,
+   "t0": 27.0,
+   "t1": 36.0,
+   "sgn": 1,
+   "thr": 0.5
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2394
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_reversal",
+  "params": {
+   "k": 2.0,
+   "sgn": -1,
+   "hold": 2,
+   "s0": 27.0,
+   "s1": 40.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2890
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_pullback",
+  "params": {
+   "mode": 0,
+   "k": 1.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 479
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_pullback",
+  "params": {
+   "mode": 1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 641
+ },
+ {
+  "freq": "1h",
+  "strategy": "f3_pullback",
+  "params": {
+   "mode": 2,
+   "maxhold": 48
+  },
+  "mismatches": 0,
+  "n_signal_changes": 876
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "mom",
+   "lb": 120
+  },
+  "mismatches": 0,
+  "n_signal_changes": 6283
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "mom",
+   "lb": 240,
+   "band": 0.5,
+   "decide_hour": 10.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 454
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "vol": "hi"
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2528
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "vol": "rise",
+   "vthr": 1.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2442
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "sma",
+   "fast": 24,
+   "slow": 240,
+   "agree": 120,
+   "agree2": 600
+  },
+  "mismatches": 0,
+  "n_signal_changes": 8495
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "donch",
+   "entry": 120,
+   "exit": 40,
+   "intraday": true,
+   "h0": 27.0,
+   "h1": 40.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 3453
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ens",
+   "lbs": [
+    24,
+    120,
+    480
+   ],
+   "decide_hour": 10.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1129
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "er_n": 240,
+   "er_thr": 0.1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 4975
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "long",
+   "pickup": true,
+   "sizing": "har",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 84
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "mom",
+   "lb": 120,
+   "no_weekend": true,
+   "exec_lo": 27.0,
+   "exec_hi": 36.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 3218
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "sizing": "har",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1223
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "sizing": "rv22",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1273
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_trend",
+  "params": {
+   "kind": "ema",
+   "fast": 24,
+   "slow": 240,
+   "sizing": "ewma",
+   "resize": 0.25
+  },
+  "mismatches": 0,
+  "n_signal_changes": 1296
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_session",
+  "params": {
+   "kind": "tod",
+   "direction": 1,
+   "a": 20.0,
+   "b": 27.0,
+   "wd_mask": 15
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2872
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_session",
+  "params": {
+   "kind": "xsess",
+   "p0": 27.0,
+   "p1": 28.0,
+   "t0": 28.0,
+   "t1": 32.0,
+   "sgn": -1
+  },
+  "mismatches": 0,
+  "n_signal_changes": 3560
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_session",
+  "params": {
+   "kind": "xsess",
+   "p0": 20.0,
+   "p1": 27.0,
+   "t0": 27.0,
+   "t1": 36.0,
+   "sgn": 1,
+   "thr": 0.5
+  },
+  "mismatches": 0,
+  "n_signal_changes": 2394
+ },
+ {
+  "freq": "15m",
+  "strategy": "f3_reversal",
+  "params": {
+   "k": 2.0,
+   "sgn": -1,
+   "hold": 2,
+   "s0": 27.0,
+   "s1": 40.0
+  },
+  "mismatches": 0,
+  "n_signal_changes": 10534
+ }
+]

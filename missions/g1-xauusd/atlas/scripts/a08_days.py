@@ -67,16 +67,23 @@ for lab_ in ["all"] + C.PLABELS:
     row["mean_range_over_ATR14"] = x["rng_atr"].mean()
     row["P(trend day closes up | trend)"] = (x.loc[x["type"] == "trend", "dir"] > 0).mean()
     rows.append(row)
-# random-walk reference: 276 five-minute Gaussian steps per day, constant volatility, 20,000 simulated days
-walk = np.cumsum(rng.standard_normal((20000, 276)), axis=1)
-walk = np.concatenate([np.zeros((20000, 1)), walk], axis=1)
-eff_rw = np.abs(walk[:, -1]) / (walk.max(axis=1) - walk.min(axis=1))
-rows.append({"period": "random-walk reference", "days": 20000, "P(trend)": (eff_rw >= 0.5).mean(), "P(mixed)": ((eff_rw > 0.25) & (eff_rw < 0.5)).mean(),
-             "P(range)": (eff_rw <= 0.25).mean(), "P(trend) alt 0.6/0.2": (eff_rw >= 0.6).mean(), "P(mixed) alt 0.6/0.2": ((eff_rw > 0.2) & (eff_rw < 0.6)).mean(),
-             "P(range) alt 0.6/0.2": (eff_rw <= 0.2).mean(), "mean_efficiency": eff_rw.mean()})
+# random-walk references: driftless Gaussian walks with 276 five-minute steps a day, 20,000 simulated days; (a) constant volatility,
+# (b) volatility following the empirical intraday variance profile (30-minute NY slots from t03, ordered from the 18:00 NY start)
+prof = pd.read_csv(C.TABLES / "t03_intraday_variance_profile.csv")
+mins_of = prof["slot_NY"].str.slice(0, 2).astype(int) * 60 + prof["slot_NY"].str.slice(3, 5).astype(int)
+prof = prof.assign(order=(mins_of - 18 * 60) % 1440).sort_values("order")
+step_var = np.repeat(prof["rel_variance_share"].values / 6.0, 6)[:276]
+step_var = step_var / step_var.mean()
+for nm_, sv in [("random-walk reference (constant volatility)", np.ones(276)), ("random-walk reference (empirical intraday volatility profile)", step_var)]:
+    walk = np.cumsum(rng.standard_normal((20000, 276)) * np.sqrt(sv), axis=1)
+    walk = np.concatenate([np.zeros((20000, 1)), walk], axis=1)
+    eff_rw = np.abs(walk[:, -1]) / (walk.max(axis=1) - walk.min(axis=1))
+    rows.append({"period": nm_, "days": 20000, "P(trend)": (eff_rw >= 0.5).mean(), "P(mixed)": ((eff_rw > 0.25) & (eff_rw < 0.5)).mean(),
+                 "P(range)": (eff_rw <= 0.25).mean(), "P(trend) alt 0.6/0.2": (eff_rw >= 0.6).mean(), "P(mixed) alt 0.6/0.2": ((eff_rw > 0.2) & (eff_rw < 0.6)).mean(),
+                 "P(range) alt 0.6/0.2": (eff_rw <= 0.2).mean(), "mean_efficiency": eff_rw.mean()})
 BR = pd.DataFrame(rows)
 C.save_table(BR, "t08_base_rates", title="Day types: base rates (trend: efficiency >= 0.5, range: <= 0.25; alt split 0.6 / 0.2)",
-             note="The last row simulates a driftless Gaussian random walk (276 steps a day, constant volatility) to show what these classes would give by chance.")
+             note="The last two rows simulate driftless Gaussian random walks (276 five-minute steps a day) to show what these classes would give by chance, with constant volatility and with gold's intraday volatility profile.")
 
 # ------------------------------------------------------------------------ predictors
 p0 = D["trend"].mean()

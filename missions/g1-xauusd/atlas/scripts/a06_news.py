@@ -336,6 +336,24 @@ C.save_table(FXw, "t06_london_fixes", title="Returns around the London fixes (bp
              K=[8, 24],
              note="Times are London local time. For corr(pre, post) the 'mean_bps' columns hold the correlation. Fix-window |move| vs ordinary 5-minute windows (09:00-16:00 London, "
              "excluding the fixes): " + "; ".join(f"{r.fix}: {r.abs_over_ordinary_5m_abs:.2f}x ({r.mean_abs_bps:.1f} bps)" for r in fixabs.itertuples()) + ".")
+
+# ---- is the 15:00 London spike a fix effect or the 10:00 NY data hour? (weeks when London is 4h vs 5h ahead of New York)
+noon = mf[mf["ny_min"] == 12 * 60]
+offs = pd.Series(((noon["ldn_min"] - noon["ny_min"]) % 1440).values // 60, index=pd.DatetimeIndex(noon["tday"].values))
+offs = offs[~offs.index.duplicated()].reindex(days)
+a_ldn15 = np.abs(wret(LDO, LDC, 900, 905))
+a_ny10 = np.abs(wret(NYO, NYC, 600, 605))
+a_ny0830 = np.abs(wret(NYO, NYC, 510, 515))
+a_ldn1030 = np.abs(wret(LDO, LDC, 630, 635))
+ordv = np.nanmean(np.array([np.abs(wret(LDO, LDC, s_, s_ + 5)) for s_ in range(9 * 60, 16 * 60, 5) if abs(s_ - 630) > 10 and abs(s_ - 900) > 10]))
+rows = []
+for nm, sel in [("5h offset (usual weeks)", offs.values == 5), ("4h offset (US summer time, UK not)", offs.values == 4)]:
+    rows.append({"weeks": nm, "days": int(sel.sum()), "ordinary 5m |move| (bps)": ordv, "|move| 15:00 London": np.nanmean(a_ldn15[sel]), "|move| 10:00 NY": np.nanmean(a_ny10[sel]),
+                 "|move| 10:30 London": np.nanmean(a_ldn1030[sel]), "|move| 08:30 NY": np.nanmean(a_ny0830[sel])})
+PM = pd.DataFrame(rows)
+C.save_table(PM, "t06_pm_fix_vs_us_data", title="Separating the London PM fix (15:00 London) from the 10:00 NY data hour: mean |5-minute move| (bps) in weeks with a 5h vs 4h London-New York offset",
+             note="In 4h-offset weeks 15:00 London falls at 11:00 NY and 10:00 NY falls at 14:00 London. If the spike follows the NY clock it is US data; if it follows the London clock it is the fix.")
+print(PM.round(2).to_string())
 print("a06 done")
 print(LMc.round(2).to_string())
 print(VPc.round(2).to_string())

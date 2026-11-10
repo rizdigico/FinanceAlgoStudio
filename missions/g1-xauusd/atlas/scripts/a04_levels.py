@@ -507,6 +507,35 @@ hrs = EV.groupby(["fam", "sess"]).size().unstack("sess").reindex(columns=C.SESSI
 hrs = hrs.div(hrs.sum(axis=1), axis=0).reset_index().rename(columns={"fam": "family"})
 C.save_table(hrs, "t04_touch_by_session", title="Share of first touches by session (where in the day levels get hit)")
 
+
+# ---------------------------------------------------------------- distribution of forward returns in ATR units (event vs pooled pseudo-event baseline)
+rows = []
+QS = [0.1, 0.25, 0.5, 0.75, 0.9]
+for fam in FAMILIES:
+    ef = EV[(EV["fam"] == fam) & EV["ok_base"]]
+    ps = pseudo_all.get(fam)
+    if ps is None:
+        continue
+    for cls in ["break", "sweep"]:
+        for hz in HOR:
+            x = ef.loc[ef["class"] == cls, f"R_{hz}"].dropna()
+            b = ps.loc[ps["class"] == cls, f"R_{hz}"].dropna()
+            if len(x) < 20 or len(b) < 100:
+                continue
+            row = {"family": fam, "class": cls, "horizon": hz, "n_events": len(x), "n_baseline_pseudo_events": len(b)}
+            for qq, vv in zip(QS, np.quantile(x, QS)):
+                row[f"event_p{int(qq * 100)}"] = vv
+            for qq, vv in zip(QS, np.quantile(b, QS)):
+                row[f"baseline_p{int(qq * 100)}"] = vv
+            row["event P(R>+0.25 ATR)"] = (x > 0.25).mean()
+            row["baseline P(R>+0.25 ATR)"] = (b > 0.25).mean()
+            row["event P(R<-0.25 ATR)"] = (x < -0.25).mean()
+            row["baseline P(R<-0.25 ATR)"] = (b < -0.25).mean()
+            rows.append(row)
+DIST = pd.DataFrame(rows)
+C.save_table(DIST, "t04_forward_distribution", title="Distribution of the signed forward return after a first touch, in daily-ATR14 units (positive = continued through the level)",
+             note="Event quantiles vs pooled pseudo-event baseline quantiles (the pooled baseline is not re-weighted to the events' strata, so it only shows the scale and shape of the "
+             "distribution; the matched comparison is the table above). 0.25 ATR is about 30 bps.")
 print("a04 done")
 print(COMP.round(2).to_string())
 print(SW_out.round(3).to_string())
