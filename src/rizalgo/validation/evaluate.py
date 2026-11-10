@@ -217,8 +217,9 @@ def surrogate_market(md: MarketData, seed: int) -> MarketData:
     """A market with the same volatility path but no directional predictability.
 
     Each bar's log return (and its gap from the previous close) keeps its size and gets a
-    random sign; highs and lows are mirrored to match. Volatility clustering, intraday
-    seasonality in range, and the spread are preserved. Anything a strategy earns here beyond
+    random sign (with a small drift correction so the price is a martingale); highs and lows
+    are mirrored to match. Volatility clustering, intraday seasonality in range, and the spread
+    are preserved. Anything a strategy earns here beyond
     chance is not coming from the market, so it points to a leak or an accounting error.
     """
     b = md.bars
@@ -235,7 +236,10 @@ def surrogate_market(md: MarketData, seed: int) -> MarketData:
     dn = np.log(ml / mo)  # <= 0
     s = np.where(flip, -1.0, 1.0)
     gap_s = gap * s
-    body_s = body * s
+    # A random sign on a LOG return leaves a positive arithmetic drift of about half the
+    # variance (large for crypto), which would pay any long-biased strategy for nothing.
+    # Subtracting log cosh of the bar's total move makes the surrogate price a martingale.
+    body_s = body * s - np.log(np.cosh(gap + body))
     up_s = np.where(flip, -dn, up)
     dn_s = np.where(flip, -up, dn)
     # rebuild the path: open_i = close_{i-1} * exp(gap), close_i = open_i * exp(body)
@@ -261,4 +265,9 @@ def surrogate_market(md: MarketData, seed: int) -> MarketData:
         ask_c=c2 + half(b.ask_c, b.bid_c),
         volume=b.volume,
     )
-    return MarketData(bars2, md.inst, md.costs, md.q2a, md.aux, md.carry)
+    carry = md.carry
+    if carry is not None:
+        # measured financing is quoted in price units, so it follows the surrogate price level
+        k = o2 / mo
+        carry = (carry[0] * k, carry[1] * k)
+    return MarketData(bars2, md.inst, md.costs, md.q2a, md.aux, carry)

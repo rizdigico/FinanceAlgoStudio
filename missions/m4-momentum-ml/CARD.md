@@ -76,7 +76,47 @@ Dated notes: what was tried, what was learned, what was abandoned and why.
   stale GBPUSD (1.32 against a true 1.07 to 1.42). The error is a scale factor on one of five
   streams, not a directional bias, and UK100 is reported separately. Library change needed:
   USDJPY and GBPUSD (2020-onward) history.
+- 2026-11-10: Causality checks (`check_causality.py`): signals and every aux array identical when the
+  data (panel and rank tables included) is cut at random bars, 31 of 31 cases. Stage A scans on
+  discovery (`run_stage_a.py`, `run_diag.py`, `run_a5.py`): crypto trend and cross-sectional
+  momentum 1.0 to 1.6 net Sharpe at 1x; FX/CFD nothing above gross 0.2, negative at 1x. Always-long
+  vol-targeted crypto basket scored 1.33 net, so most of the crypto number is beta (long legs
+  1.0-1.6, short legs 0.3-0.5). Stage B ML on discovery (`run_stage_b.py`): crypto LightGBM best
+  0.64 net (h2) and the rest 0.0-0.2, logistic negative, regressor 0.1-0.15, 4h 0.85 (h6) and
+  -0.21, filter on the 2-week rule 1.41 against the rule's 1.57; FX/CFD ML 0.25 at best.
+- 2026-11-10: Confirmation, once each (`run_confirm.py`): xs_mom w3 k3 1.52 net, ts_mom w2 1.32,
+  crypto ML 1.00 (slice), FX/CFD ML logistic 0.015 (slice, no profit). Always-long baskets:
+  crypto 1.04, FX/CFD 0.04. Gauntlet (`run_validate.py`): ts_mom, xs_mom and crypto ML all PARK
+  (grade F, planning Sharpe 0), deflated Sharpe 0.32 / 0.26 / 0.02 after 117 trials; xs_mom PBO 0.51,
+  ML PBO 0.59 and one year giving 70% of its profit. FX/CFD ML not validated (failed confirmation).
+- 2026-11-10: Follow-ups. Regression on the always-long basket (`analyze_beta.py`): ts_mom beta 0.41,
+  alpha t 2.3; xs_mom beta 0.01, alpha t 3.0; ML alpha t 0.2. Survivorship-lighter universe of 8
+  coins (`run_survivor.py`, frozen parameters): xs_mom confirmation slice falls to 0.77 (k=3) and
+  0.17 (k=2); ts_mom stays 1.43 against the basket's 1.41. ML diagnostics (`analyze_ml.py`): the
+  model's top features are market/BTC 28-day momentum (long beta), its side agrees with own 2-week
+  momentum 51% of the time. Surrogate-placebo diagnostics: the placebo is biased for long-biased
+  crypto strategies (always-long basket scores Sharpe 1.38 on surrogates without funding; funding
+  carry is not rescaled on the surrogate path). Ledger: 122 trials for this mission (111
+  discovery, 4 confirmation, 7 full-development), against about 150 planned.
 
 ## Outcome
-Verdicts are written to `verdicts/` by the gauntlet. Summarise here when the mission closes,
-including what did NOT work.
+Closed 2026-11-10. No edge validated. Verdicts (full development period, 1x costs): `ts_mom`
+2 weeks PARK, `xs_mom` 3 weeks k=3 PARK, crypto `panel_ml` horizon 2 PARK (all grade F, planning
+Sharpe 0, deflated Sharpe 0.32 / 0.26 / 0.02). Nothing else reached the gauntlet.
+
+What worked (as a gross or low-cost finding, not an edge): crypto momentum, net Sharpe 1.3 to 1.6
+in discovery and in confirmation, costs almost irrelevant (break-even 16x to 100x) because of the
+small volatility-targeted notional. What did NOT work: everything in FX, gold and index CFDs
+(best pooled gross 0.2, negative at 1x, break-even 0.3x to 0.7x of costs); ML in both universes
+(below its rule, no alpha against the long basket, worse as a filter in crypto); 4h bars (more
+turnover, no gain); the trend-strength filter (a lower Sharpe than the plain rule in crypto,
+still negative in FX/CFD). What undermines the crypto result: it is about the same as the
+always-long basket (1.33 discovery, 1.04 to 1.55 confirmation), the 12 coins are ex-post
+survivors with late listings, the cross-sectional edge halves or disappears on 8 coins in
+confirmation, and two bull regimes dominate 4.5 years. Not checked: the lockbox, PropSim, a
+PyTorch model, delisted coins, funding drag separated from the rest. Library changes needed: put
+the data window into the ledger trial id; add USDJPY and GBPUSD (2020 on) bars; fix the
+surrogate placebo for carry and drift; promote the pooled `PanelML` scaffold. `REPORT.md` was NOT
+written: the harness refused the write in this session, so the full write-up is in the hand-back
+message of the researcher session; every number is reproducible from `results/` (JSON per scan,
+`table_discovery.md` with all 111 discovery rows) and `verdicts/`.

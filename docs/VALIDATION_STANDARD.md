@@ -159,6 +159,13 @@ made in the same change as a strategy that benefits from it.
   the same day on EURUSD, XAUUSD, US500 and BTCUSDT (9.5 years): the same thresholds were
   chosen, so the version did not change. `docs/CALIBRATION_REPORT.md` holds the second run.
 
+- 1.0.1 (2026-11-10): correction to the G1 surrogate-market placebo, thresholds unchanged.
+  Random signs on log returns left a positive drift of about half the variance, so an
+  always-long position earned a Sharpe above 1 on crypto surrogates and long-biased
+  strategies could fail G1 for the wrong reason (found by mission m4). The surrogate price is
+  now a martingale, and measured financing follows the surrogate price level. No strategy's
+  verdict depended on it: every m2-m4 candidate passed G1 and was parked on other grounds.
+
 ## Differences from `docs/BUILD_PLAN.md` section 6
 
 1. A negative trimmed Sharpe costs one grade instead of failing outright, and each G5 failure

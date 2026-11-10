@@ -15,6 +15,27 @@
   "sharpe_full": 0.16,
   "sharpe_since_ml_start": 0.32
  },
+ "importance": {
+  "mom_14d": 0.1313,
+  "dist_hi_28d": 0.1195,
+  "dist_hi_84d": 0.1028,
+  "mom_84d": 0.0877,
+  "vol_ratio_7_60": 0.0748,
+  "vol_level_28d": 0.0716,
+  "dist_lo_84d": 0.0702,
+  "mom_56d": 0.0637,
+  "dist_lo_28d": 0.0606,
+  "range_7d": 0.0548,
+  "ref_mom_7d": 0.0389,
+  "rel_strength_28d": 0.0282,
+  "mom_28d": 0.0228,
+  "mom_7d": 0.0227,
+  "mom_1d": 0.017,
+  "mom_3d": 0.0102,
+  "dow_cos": 0.0083,
+  "ref_mom_28d": 0.0076,
+  "dow_sin": 0.0075
+ },
  "agree_with_mom2w": 0.473,
  "in_market": 0.451
 }

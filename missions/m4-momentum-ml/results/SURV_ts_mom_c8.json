@@ -1,0 +1,83 @@
+[
+ {
+  "params": {
+   "weeks": 2,
+   "_window": "fulldev"
+  },
+  "sharpe_0x": 1.352,
+  "sharpe_0.25x": 1.331,
+  "sharpe_1x": 1.268,
+  "trades": 1459,
+  "days": 1644,
+  "max_drawdown": 0.0938,
+  "breakeven_cost_mult": 16.08,
+  "gross_ann_return": 0.1737,
+  "strategy": "ts_mom",
+  "universe": "crypto8",
+  "freq": "1d",
+  "slices": {
+   "disc": {
+    "sharpe_0x": 1.252,
+    "sharpe_0.25x": 1.236,
+    "sharpe_1x": 1.189
+   },
+   "conf": {
+    "sharpe_0x": 1.553,
+    "sharpe_0.25x": 1.521,
+    "sharpe_1x": 1.427
+   }
+  },
+  "years": 4.5,
+  "trades_per_year_per_symbol": 40.5,
+  "per_symbol": {
+   "BTCUSDT": {
+    "sharpe_0x": 1.564,
+    "sharpe_0.25x": 1.547,
+    "sharpe_1x": 1.497,
+    "trades_per_year": 40.7
+   },
+   "ETHUSDT": {
+    "sharpe_0x": 0.649,
+    "sharpe_0.25x": 0.633,
+    "sharpe_1x": 0.584,
+    "trades_per_year": 42.9
+   },
+   "BNBUSDT": {
+    "sharpe_0x": 0.925,
+    "sharpe_0.25x": 0.912,
+    "sharpe_1x": 0.876,
+    "trades_per_year": 39.5
+   },
+   "XRPUSDT": {
+    "sharpe_0x": 1.029,
+    "sharpe_0.25x": 1.02,
+    "sharpe_1x": 0.99,
+    "trades_per_year": 39.8
+   },
+   "ADAUSDT": {
+    "sharpe_0x": 1.64,
+    "sharpe_0.25x": 1.629,
+    "sharpe_1x": 1.598,
+    "trades_per_year": 36.7
+   },
+   "LINKUSDT": {
+    "sharpe_0x": 0.109,
+    "sharpe_0.25x": 0.094,
+    "sharpe_1x": 0.049,
+    "trades_per_year": 43.8
+   },
+   "LTCUSDT": {
+    "sharpe_0x": 0.016,
+    "sharpe_0.25x": 0.001,
+    "sharpe_1x": -0.043,
+    "trades_per_year": 40.7
+   },
+   "BCHUSDT": {
+    "sharpe_0x": 0.424,
+    "sharpe_0.25x": 0.409,
+    "sharpe_1x": 0.365,
+    "trades_per_year": 40.2
+   }
+  }
+ }
+]

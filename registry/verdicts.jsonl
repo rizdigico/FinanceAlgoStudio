@@ -8,3 +8,4 @@
 {"ts": "2026-11-10T13:35:56Z", "mission": "m3-sessions", "name": "tom_INDEX4_pre0_post2", "config_hash": "32db38dfab0d1785", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
 {"ts": "2026-11-10T13:39:43Z", "mission": "m4-momentum-ml", "name": "ts_mom-w2-crypto12-1d", "config_hash": "8a79d28b4be2eb41", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
 {"ts": "2026-11-10T13:39:43Z", "mission": "m4-momentum-ml", "name": "xs_mom-w3k3-crypto12-1d", "config_hash": "85cb2ce514086b11", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}
+{"ts": "2026-11-10T13:42:00Z", "mission": "m4-momentum-ml", "name": "panel_ml-h2-crypto12-1d", "config_hash": "905fd31f256d9ccc", "label": "PARK", "grade": "F", "planning_sharpe": 0.0, "standard": "1.0"}

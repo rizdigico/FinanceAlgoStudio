@@ -1,0 +1,162 @@
+{
+ "name": "panel_ml-h2-crypto12-1d",
+ "mission": "m4-momentum-ml",
+ "strategy": "panel_ml",
+ "params": {
+  "horizon": 2,
+  "retrain_days": 90,
+  "min_train": 1500,
+  "max_train": 60000,
+  "threshold": 0.02,
+  "ann_vol": 0.1,
+  "seed": 7,
+  "model": "lgbm",
+  "label": "dir",
+  "train_stride": 1
+ },
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "BNBUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "ADAUSDT",
+  "LINKUSDT",
+  "AVAXUSDT",
+  "LTCUSDT",
+  "BCHUSDT",
+  "DOTUSDT"
+ ],
+ "freq": "1d",
+ "config_hash": "905fd31f256d9ccc",
+ "standard_version": "1.0",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": -2.7258101597601945,
+    "placebo_max_sr": -0.40443260320560054,
+    "timing_p": 0.047619047619047616,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_1x": 0.00019372561930328542,
+    "mean_ret_1.5x": 0.00018213982951012744,
+    "mean_ret_2x": 0.0001705540494597948,
+    "mean_ret_optimistic": 0.00019372561930328542,
+    "breakeven_cost_mult": 9.360487468556517
+   },
+   "notes": []
+  },
+  "G3": {
+   "gate": "G3",
+   "status": "fail",
+   "metrics": {
+    "sharpe_annual": 0.7519523156752266,
+    "sharpe_se_annual": 0.48178483844071057,
+    "skew": -0.6849338442677874,
+    "kurtosis": 15.60583590931249,
+    "autocorr": 0.005963391863480331,
+    "trials_logged": 117,
+    "trials_avg_corr": 0.11213610563916174,
+    "trials_effective": 11.608869959281323,
+    "deflated_sharpe": 0.017564140443760316,
+    "psr_vs_zero": 0.943610881495228,
+    "trimmed_sharpe_positive": true,
+    "min_track_record_days": 1768.6582888188336
+   },
+   "notes": []
+  },
+  "G4": {
+   "gate": "G4",
+   "status": "fail",
+   "metrics": {
+    "configs": 6,
+    "pbo": 0.5883449883449884,
+    "median_oos_sharpe": 0.1406114348808415,
+    "oos_sharpe_p10": -0.7197571799258972,
+    "oos_sharpe_p90": 1.5317332256889653,
+    "oos_negative_share": 0.42857142857142855,
+    "cpcv_splits": 28
+   },
+   "notes": [
+    "the best in-sample configuration does not hold up out of sample"
+   ]
+  },
+  "G5": {
+   "gate": "G5",
+   "status": "warn",
+   "metrics": {
+    "max_year_share": 0.6976130883302722,
+    "positive_years": "4/6",
+    "mean_ret_delay": 0.00015535811982513291,
+    "mean_ret_slippage": 0.0001906438801191601,
+    "mean_ret_missed_trades": 0.00018575768486613845,
+    "worst_neighbour_ratio": 0.9762977965748021,
+    "fails": 1
+   },
+   "notes": [
+    "one year supplies 70% of the profit"
+   ]
+  },
+  "G6": {
+   "gate": "G6",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "lockbox not opened"
+   ]
+  }
+ },
+ "stats": {
+  "n_days": 1644,
+  "n_trades": 1852,
+  "ppy": 365.25,
+  "sr_ann": 0.7519523156752266,
+  "mean_ret": 0.00019372561930328542,
+  "g1_ok": true,
+  "placebo_mean_sr": -2.7258101597601945,
+  "timing_p": 0.047619047619047616,
+  "g2_ok": true,
+  "breakeven_cost_mult": 9.360487468556517,
+  "thin": false,
+  "has_grid": true,
+  "pbo": 0.5883449883449884,
+  "median_oos_sr": 0.1406114348808415,
+  "oos_neg_share": 0.42857142857142855,
+  "dsr": 0.017564140443760316,
+  "psr0": 0.943610881495228,
+  "trim_ok": true,
+  "n_eff": 11.608869959281323,
+  "sr_se_ann": 0.48178483844071057,
+  "skew": -0.6849338442677874,
+  "kurt": 15.60583590931249,
+  "rho": 0.005963391863480331,
+  "var_trials": 0.0013239125646523774,
+  "n_used": 117.0,
+  "trials_avg_corr": 0.11213610563916174,
+  "g5_fails": 1,
+  "max_year_share": 0.6976130883302722,
+  "n_selections": 117.0,
+  "selection_bias_sr": 1.2258988208382722,
+  "shrunk_sr": 0.0
+ },
+ "verdict": {
+  "label": "PARK",
+  "grade": "F",
+  "planning_sharpe": 0.0,
+  "reasons": [
+   "looks profitable alone but not after allowing for the number of trials or the length of history; needs more evidence"
+  ]
+ },
+ "created": "2026-11-10T13:42:00Z"
+}

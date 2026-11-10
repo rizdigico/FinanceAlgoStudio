@@ -94,10 +94,15 @@ for period, model, nrow in fitted:
     g = model.booster_.feature_importance(importance_type="gain") if hasattr(model, "booster_") else None
     if g is not None and g.sum() > 0:
         imp.append(g / g.sum())
+if not imp:  # logistic regression: mean absolute standardised coefficient
+    for period, model, nrow in fitted:
+        if model is not None and hasattr(model, "named_steps"):
+            c = np.abs(model[-1].coef_[0])
+            imp.append(c / c.sum())
 imp = np.mean(imp, axis=0) if imp else None
 if imp is not None:
     order = np.argsort(-imp)[:10]
-    print("  LightGBM gain importance (mean over refits), top 10:")
+    print("  importance (LightGBM gain share, or logistic |coef| share; mean over refits), top 10:")
     for i in order:
         print(f"    {names[i]:28s} {imp[i]:.3f}")
     out["importance"] = {names[i]: round(float(imp[i]), 4) for i in np.argsort(-imp)}

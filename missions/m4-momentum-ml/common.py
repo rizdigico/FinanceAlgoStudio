@@ -18,7 +18,7 @@ HERE = Path(__file__).parent
 RESULTS = HERE / "results"
 RESULTS.mkdir(exist_ok=True)
 
-UNIVERSE = {"crypto": P.CRYPTO12, "fx": P.FX6, "all": P.CRYPTO12 + P.FX6}
+UNIVERSE = {"crypto8": P.CRYPTO8, "crypto": P.CRYPTO12, "fx": P.FX6, "all": P.CRYPTO12 + P.FX6}
 COSTS = (0.0, 0.25, 1.0)
 
 

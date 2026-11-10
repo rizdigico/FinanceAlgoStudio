@@ -30,6 +30,8 @@ CRYPTO12 = [
     "BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "DOGEUSDT",
     "ADAUSDT", "LINKUSDT", "AVAXUSDT", "LTCUSDT", "BCHUSDT", "DOTUSDT",
 ]  # fmt: skip
+# coins already listed by 2020-02-10: a universe not chosen after the later booms (still survivors)
+CRYPTO8 = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "LINKUSDT", "LTCUSDT", "BCHUSDT"]
 FX6 = ["EURUSD", "XAUUSD", "US500", "USTEC", "UK100"]  # JP225 dropped: no USDJPY on disk
 
 # (start, end) per asset-class group; end is exclusive. The loader clamps to the lockbox anyway.
@@ -53,8 +55,10 @@ def _group(symbol: str) -> str:
 
 
 class MissionProvider:
-    def __init__(self, window: str = "disc", panel: bool = False, xs: bool = False):
+    def __init__(self, window: str = "disc", panel: bool = False, xs: bool = False,
+                 xs_symbols: list[str] | None = None):
         self.window = window
+        self.xs_symbols = list(xs_symbols or CRYPTO12)  # universe the cross-sectional rank uses
         self.want_panel = panel
         self.want_xs = xs
         self._base = {
@@ -98,10 +102,10 @@ class MissionProvider:
 
     def _crypto_grid(self, freq: str) -> tuple[np.ndarray, np.ndarray]:
         """Union timestamp grid and the (T x 12) close matrix of the crypto universe."""
-        mds = {s: self._raw(s, freq) for s in CRYPTO12}
+        mds = {s: self._raw(s, freq) for s in self.xs_symbols}
         grid = np.unique(np.concatenate([m.bars.ts for m in mds.values()]))
-        C = np.full((len(grid), len(CRYPTO12)), np.nan)
-        for j, s in enumerate(CRYPTO12):
+        C = np.full((len(grid), len(self.xs_symbols)), np.nan)
+        for j, s in enumerate(self.xs_symbols):
             C[np.searchsorted(grid, mds[s].bars.ts), j] = mds[s].bars.mid_c
         return grid, C
 
@@ -149,7 +153,7 @@ class MissionProvider:
         if _group(symbol) == "crypto":
             t = self._xs_tables(freq)
             rows = np.searchsorted(t["grid"], md.bars.ts)
-            col = CRYPTO12.index(symbol) if symbol in CRYPTO12 else None
+            col = self.xs_symbols.index(symbol) if symbol in self.xs_symbols else None
             aux["mkt_ret"] = t["mkt_ret"][rows]
             if self.want_xs and col is not None:
                 for k in (1, 2, 3, 4):

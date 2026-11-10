@@ -49,7 +49,7 @@ def test_surrogate_market_keeps_volatility_and_kills_drift(world_md):
     s = surrogate_market(world_md, 1)
     r0 = np.diff(np.log(world_md.bars.mid_c))
     r1 = np.diff(np.log(s.bars.mid_c))
-    assert np.allclose(np.abs(r0), np.abs(r1), atol=1e-12)
+    assert np.allclose(np.abs(r0), np.abs(r1), atol=1e-5)  # sizes kept, up to the drift correction
     assert (s.bars.ask_l >= s.bars.bid_l).all() and (s.bars.mid_h >= s.bars.mid_l - 1e-12).all()
     assert abs(np.corrcoef(r0, r1)[0, 1]) < 0.05
 
@@ -143,3 +143,32 @@ def test_ledger_counts_distinct_configs_once(tmp_path, world_md):
     assert again.count("m") == 3
     M = again.returns_matrix("m")
     assert M.shape[1] == 3
+
+
+def test_surrogate_market_has_no_drift_for_a_long_only_holder():
+    # crypto-like volatility: without the drift correction an always-long position earns a
+    # Sharpe above 1 on surrogates, which would wrongly fail long-biased strategies at G1
+    import sys
+
+    sys.path.insert(0, "tests")
+    from conftest import make_world
+    from rizalgo.core.types import BarData, CostModel
+
+    md = make_world(n=30_000, seed=11)
+    b = md.bars
+    rng = np.random.default_rng(3)
+    r = rng.standard_t(4, len(b)) * 0.012  # about 4h bars at 70%+ annual volatility
+    c = 100 * np.exp(np.cumsum(r))
+    o = np.roll(c, 1)
+    o[0] = c[0]
+    ts = (1577836800 * 10**9 + np.arange(len(b)) * 14400 * 10**9).astype(np.int64)
+    bars = BarData.from_mid(
+        "SYN", "4h", ts, o, np.maximum(o, c) * 1.002, np.minimum(o, c) * 0.998, c
+    )
+    hi = MarketData(bars, md.inst, CostModel(), np.ones(len(bars)))
+    drifts = []
+    for seed in range(40):
+        s2 = surrogate_market(hi, seed)
+        simple = np.diff(s2.bars.mid_c) / s2.bars.mid_c[:-1]
+        drifts.append(simple.mean() / simple.std() * np.sqrt(6 * 365))
+    assert abs(np.mean(drifts)) < 0.25  # was about +1 before the correction
