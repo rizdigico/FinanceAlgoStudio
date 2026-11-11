@@ -19,5 +19,8 @@ net_of_exposure: true
 # real spreads in 2003-2008 were wider than the modelled estimate, so read the 2x-cost figure.
 prehistory:
   start: "2003-01-01"
-  judge_from: "2003-07-01"
+  # Set to 2006 on 2026-11-11, before any pre-history result was seen: the vendor's intraday
+  # coverage is thin in 2003-2005 (about 100k to 280k one-minute bars a year against about
+  # 360k later), which intraday break rules cannot be judged on. 2003-05 to 2005 is warm-up.
+  judge_from: "2006-01-01"
   end: "2014-12-31"

@@ -1,2 +1,4 @@
 {"ts": "2026-11-10T15:09:34Z", "mission": "g1-xauusd", "name": "E1-break-basket", "config_hash": "412b49744bae62e9", "strategy": "g1_break_basket", "symbols": ["XAUUSD"], "freq": "15m"}
 {"ts": "2026-11-10T15:53:32Z", "mission": "g1-xauusd", "name": "E2-premium-plus-continuation", "config_hash": "fbf964f630d52ab0", "strategy": "g1_e2_premium_plus_continuation", "symbols": ["XAUUSD"], "freq": "15m"}
+{"ts": "2026-11-11T00:49:01Z", "mission": "g1-xauusd", "name": "E1-break-basket-prehistory", "config_hash": "412b49744bae62e9:prehistory", "window": "prehistory", "strategy": "g1_break_basket", "symbols": ["XAUUSD"], "freq": "15m"}
+{"ts": "2026-11-11T00:49:52Z", "mission": "g1-xauusd", "name": "E2-premium-plus-continuation-prehistory", "config_hash": "fbf964f630d52ab0:prehistory", "window": "prehistory", "strategy": "g1_e2_premium_plus_continuation", "symbols": ["XAUUSD"], "freq": "15m"}

@@ -580,6 +580,55 @@ files:
     mtime_ns: 1794312021811859327
     rows: 369342
     sha256: 790a9c02d1d27c148d00a1cac3e342ad996076f964aa112ce0e76b2b70ad197b
+  bars/GBPUSD/1m/2020.parquet:
+    bytes: 9641349
+    first_ts: '2020-01-02T06:59:00Z'
+    last_ts: '2020-12-31T14:01:00Z'
+    mtime_ns: 1794358102260653697
+    rows: 346253
+    sha256: 6cf4b8710c59550ee727f53b14d64417903f2d21ef072729541b3eec04cf0141
+  bars/GBPUSD/1m/2021.parquet:
+    bytes: 8363526
+    first_ts: '2021-01-03T22:00:00Z'
+    last_ts: '2021-12-31T21:58:00Z'
+    mtime_ns: 1794358107460654006
+    rows: 356771
+    sha256: 3a9c1c27695b9ab2359655e3727df3bf3e5a6c142a7b0de4ec093bea32a648b0
+  bars/GBPUSD/1m/2022.parquet:
+    bytes: 9144933
+    first_ts: '2022-01-02T22:03:00Z'
+    last_ts: '2022-12-30T21:58:00Z'
+    mtime_ns: 1794358113596654371
+    rows: 366826
+    sha256: 86b116b8691d3ee8e25caf3b26d35872081741efc3668718787ed201eaad1320
+  bars/GBPUSD/1m/2023.parquet:
+    bytes: 8645340
+    first_ts: '2023-01-01T23:05:00Z'
+    last_ts: '2023-12-29T21:58:00Z'
+    mtime_ns: 1794358119488654721
+    rows: 369080
+    sha256: 0662f07a4db878496ebad8254206627e27f45d6cb4f3de5e61506f52d220921f
+  bars/GBPUSD/1m/2024.parquet:
+    bytes: 8300460
+    first_ts: '2024-01-01T22:03:00Z'
+    last_ts: '2024-12-31T21:59:00Z'
+    mtime_ns: 1794358125580655083
+    rows: 371492
+    sha256: 01c87004e2619cf04b0ebc7338ecdc11992141be08a7595a85371cf626dab744
+  bars/GBPUSD/1m/2025.parquet:
+    bytes: 8669676
+    first_ts: '2025-01-01T22:04:00Z'
+    last_ts: '2025-12-31T21:59:00Z'
+    mtime_ns: 1794358131684655446
+    rows: 370556
+    sha256: b33cb230bf7e7fe2cc42d0cd01a38336649950000df53616a9dcd4781f8bc44d
+  bars/GBPUSD/1m/2026.parquet:
+    bytes: 7271077
+    first_ts: '2026-01-01T22:04:00Z'
+    last_ts: '2026-11-10T23:59:00Z'
+    mtime_ns: 1794358197080659333
+    rows: 319478
+    sha256: 5ce7e140a0f5702493047f4abb3053ea3b27164d14c9d232e1e8a3f1d40d2952
   bars/JP225/1m/2015.parquet:
     bytes: 3554734
     first_ts: '2015-01-01T23:00:00Z'
@@ -986,6 +1035,90 @@ files:
     mtime_ns: 1794313129755925187
     rows: 291837
     sha256: 6df6ee9f052f82d091fbf5f75a68c15c5f078ff149ba647195e75c5504932a71
+  bars/USDJPY/1m/2015.parquet:
+    bytes: 8898902
+    first_ts: '2015-01-02T03:44:00Z'
+    last_ts: '2015-12-31T18:02:00Z'
+    mtime_ns: 1794358203604659721
+    rows: 369340
+    sha256: 7f1776049f41b7392cbb10e6fe9865bc0245a945c5899e7118065b9ed902157b
+  bars/USDJPY/1m/2016.parquet:
+    bytes: 9528874
+    first_ts: '2016-01-03T22:00:00Z'
+    last_ts: '2016-12-30T21:58:00Z'
+    mtime_ns: 1794358209728660085
+    rows: 371894
+    sha256: 196304c1d09586895bb6699e502f985496d6cde865ac542773c6e9974e8c522d
+  bars/USDJPY/1m/2017.parquet:
+    bytes: 9072161
+    first_ts: '2017-01-01T23:12:00Z'
+    last_ts: '2017-12-29T21:57:00Z'
+    mtime_ns: 1794358215548660431
+    rows: 370653
+    sha256: 91ca0d886af3efc57ff6a03772c38e0b53c7bb7eb063bc3f9792f4259d0b0061
+  bars/USDJPY/1m/2018.parquet:
+    bytes: 8663625
+    first_ts: '2018-01-01T21:59:00Z'
+    last_ts: '2018-12-31T19:00:00Z'
+    mtime_ns: 1794358221568660789
+    rows: 370832
+    sha256: 305f5798eaa02ccaabab157d48a58d7e38b199109964c6b6228d0ec966f00b64
+  bars/USDJPY/1m/2019.parquet:
+    bytes: 7837663
+    first_ts: '2019-01-02T05:25:00Z'
+    last_ts: '2019-12-31T19:00:00Z'
+    mtime_ns: 1794358227548661145
+    rows: 348632
+    sha256: 1d21a3709ec2c4572dc0c47207cdd791cca0e5fca52f943e9f34c214eb12fe53
+  bars/USDJPY/1m/2020.parquet:
+    bytes: 7773997
+    first_ts: '2020-01-02T06:59:00Z'
+    last_ts: '2020-12-31T14:01:00Z'
+    mtime_ns: 1794358233384661491
+    rows: 334484
+    sha256: 3bc38673539c64aa9503680721dcea15886efab917978aa19456ea862b343576
+  bars/USDJPY/1m/2021.parquet:
+    bytes: 7483461
+    first_ts: '2021-01-03T22:00:00Z'
+    last_ts: '2021-12-31T21:58:00Z'
+    mtime_ns: 1794358239688661866
+    rows: 364615
+    sha256: 2c069993c0fa885049ba19229123402ff3a9003f940802eb928de3d271d9be59
+  bars/USDJPY/1m/2022.parquet:
+    bytes: 8569933
+    first_ts: '2022-01-02T22:03:00Z'
+    last_ts: '2022-12-30T21:58:00Z'
+    mtime_ns: 1794358245628662219
+    rows: 368569
+    sha256: cf38c061718090f2769a254c3fefd98344bdda7662cf6d0d1d87cc08ed127696
+  bars/USDJPY/1m/2023.parquet:
+    bytes: 8420693
+    first_ts: '2023-01-01T23:05:00Z'
+    last_ts: '2023-12-29T21:57:00Z'
+    mtime_ns: 1794358251524662570
+    rows: 368990
+    sha256: fa70899f24f4b0bb52e2035b47461530c60a8c6d8701442d55cbcf1fa06e38fd
+  bars/USDJPY/1m/2024.parquet:
+    bytes: 8586455
+    first_ts: '2024-01-01T22:03:00Z'
+    last_ts: '2024-12-31T21:59:00Z'
+    mtime_ns: 1794358257564662929
+    rows: 371167
+    sha256: 714416a6a6f7f31a53d02745144a5450437ae1a8671407c4c058df31d1ea644f
+  bars/USDJPY/1m/2025.parquet:
+    bytes: 8683575
+    first_ts: '2025-01-01T22:04:00Z'
+    last_ts: '2025-12-31T21:59:00Z'
+    mtime_ns: 1794358263500663282
+    rows: 370537
+    sha256: fedc6a8dab58d93e991a7d7616c7a75d06ea41afb5c16b745683c70c86b155ee
+  bars/USDJPY/1m/2026.parquet:
+    bytes: 7034256
+    first_ts: '2026-01-01T22:04:00Z'
+    last_ts: '2026-11-10T23:59:00Z'
+    mtime_ns: 1794358329024667177
+    rows: 318945
+    sha256: 39fbbc102983bb4d5aa4e4ea8b99df0ec7625bc65fba884b4d3004ca52811bd9
   bars/USTEC/1m/2015.parquet:
     bytes: 6189168
     first_ts: '2015-01-01T23:00:00Z'
@@ -1070,6 +1203,90 @@ files:
     mtime_ns: 1794313144239926048
     rows: 292090
     sha256: 77b55b6d3b5ca0d6abe929219e193bdff87e32394f38f7937f674b9b5ada85be
+  bars/XAUUSD/1m/2003.parquet:
+    bytes: 2762574
+    first_ts: '2003-05-05T00:01:00Z'
+    last_ts: '2003-12-31T23:49:00Z'
+    mtime_ns: 1794358011696648314
+    rows: 104074
+    sha256: c18c54c26ea2921d4ebe0f2ee3570be229a012abc1a92fd84a775b8dd6546381
+  bars/XAUUSD/1m/2004.parquet:
+    bytes: 5642937
+    first_ts: '2004-01-01T00:00:00Z'
+    last_ts: '2004-12-31T21:59:00Z'
+    mtime_ns: 1794358016520648600
+    rows: 211334
+    sha256: f747c688fafc9fb05f6347a4d64158254071b88f8eebafe552307726b402e2c7
+  bars/XAUUSD/1m/2005.parquet:
+    bytes: 7305232
+    first_ts: '2005-01-02T23:02:00Z'
+    last_ts: '2005-12-30T21:59:00Z'
+    mtime_ns: 1794358022532648958
+    rows: 277829
+    sha256: fde2ae4089bd95f44df46538414f3d9d60a87e1e51b4c5a53edf11e316890899
+  bars/XAUUSD/1m/2006.parquet:
+    bytes: 8961635
+    first_ts: '2006-01-01T23:01:00Z'
+    last_ts: '2006-12-31T23:59:00Z'
+    mtime_ns: 1794358028712649325
+    rows: 332148
+    sha256: 98fa44cc3f4ad9a71296362e447d615f5972fc6052d0621c569a24452663b752
+  bars/XAUUSD/1m/2007.parquet:
+    bytes: 8671050
+    first_ts: '2007-01-01T00:01:00Z'
+    last_ts: '2007-12-31T23:57:00Z'
+    mtime_ns: 1794358034696649681
+    rows: 346165
+    sha256: 79e371264a4933796316409baa9a2f278833d51a7f6280144551fe531cfa34e3
+  bars/XAUUSD/1m/2008.parquet:
+    bytes: 9814605
+    first_ts: '2008-01-01T00:00:00Z'
+    last_ts: '2008-12-31T23:56:00Z'
+    mtime_ns: 1794358041100650062
+    rows: 362409
+    sha256: 2c1f998d9e22d5df31020ba7f7668b96da2c95bd87c36f6d403b9c99bc6bf980
+  bars/XAUUSD/1m/2009.parquet:
+    bytes: 9824192
+    first_ts: '2009-01-01T00:03:00Z'
+    last_ts: '2009-12-31T23:56:00Z'
+    mtime_ns: 1794358046936650408
+    rows: 363587
+    sha256: 0db59dd58ad31464e6a3113b895605d3f336627ad669a0881f020da790510619
+  bars/XAUUSD/1m/2010.parquet:
+    bytes: 9911388
+    first_ts: '2010-01-01T00:02:00Z'
+    last_ts: '2010-12-31T21:59:00Z'
+    mtime_ns: 1794358052928650765
+    rows: 365689
+    sha256: dc0497763d4934044f1c8e97c79bd89abb3940b6936c04c72a5d98f0a0684974
+  bars/XAUUSD/1m/2011.parquet:
+    bytes: 10337055
+    first_ts: '2011-01-02T23:00:00Z'
+    last_ts: '2011-12-30T21:59:00Z'
+    mtime_ns: 1794358059120651133
+    rows: 362811
+    sha256: 0170ad00eb1c0ee35caacccb945207831daafe57a0efabc7c2a27e38c3e2ccac
+  bars/XAUUSD/1m/2012.parquet:
+    bytes: 9870093
+    first_ts: '2012-01-02T22:00:00Z'
+    last_ts: '2012-12-31T21:59:00Z'
+    mtime_ns: 1794358065008651483
+    rows: 360432
+    sha256: 5ce7368b141564981b3e524b4a9201a25476516ddf2eba3b3a3a39b31da7c5ea
+  bars/XAUUSD/1m/2013.parquet:
+    bytes: 9755495
+    first_ts: '2013-01-01T23:00:00Z'
+    last_ts: '2013-12-31T21:59:00Z'
+    mtime_ns: 1794358070932651835
+    rows: 351904
+    sha256: 112b392c8270c37c77c957dec53f609db70a99d2615c2c7ae585c830826446c8
+  bars/XAUUSD/1m/2014.parquet:
+    bytes: 9492892
+    first_ts: '2014-01-01T23:00:00Z'
+    last_ts: '2014-12-31T21:59:00Z'
+    mtime_ns: 1794358076888652189
+    rows: 351805
+    sha256: 1061975e550af4747523850481b3508f14dccc7b724aa39b099b45f8866cdc02
   bars/XAUUSD/1m/2015.parquet:
     bytes: 9099674
     first_ts: '2015-01-01T23:00:00Z'
@@ -1287,7 +1504,7 @@ files:
     mtime_ns: 1794309739323723649
     rows: 7472
     sha256: e1179271930b3a1b943ce7fe6556eb82c75342f5a5d35be475bfbc486c69aee7
-generated_utc: '2026-11-10T17:09:48Z'
+generated_utc: '2026-11-11T00:52:12Z'
 note: sha256 of every stored parquet file; vendor data itself is not in git
 symbols:
   ADAUSDT:
@@ -1351,11 +1568,11 @@ symbols:
     last_ts: '2026-11-09T23:59:00Z'
     rows: 4362202
   GBPUSD:
-    bytes: 50677189
-    files: 5
+    bytes: 110713550
+    files: 12
     first_ts: '2015-01-02T03:44:00Z'
-    last_ts: '2019-12-31T19:01:00Z'
-    rows: 1851833
+    last_ts: '2026-11-10T23:59:00Z'
+    rows: 4352289
   JP225:
     bytes: 71282698
     files: 12
@@ -1398,6 +1615,12 @@ symbols:
     first_ts: '2015-01-01T23:00:00Z'
     last_ts: '2026-11-06T21:13:00Z'
     rows: 3670715
+  USDJPY:
+    bytes: 100553595
+    files: 12
+    first_ts: '2015-01-02T03:44:00Z'
+    last_ts: '2026-11-10T23:59:00Z'
+    rows: 4328658
   USTEC:
     bytes: 102946258
     files: 12
@@ -1405,11 +1628,11 @@ symbols:
     last_ts: '2026-11-06T21:13:00Z'
     rows: 3995625
   XAUUSD:
-    bytes: 110248707
-    files: 12
-    first_ts: '2015-01-01T23:00:00Z'
+    bytes: 212597855
+    files: 24
+    first_ts: '2003-05-05T00:01:00Z'
     last_ts: '2026-11-09T22:00:00Z'
-    rows: 4122194
+    rows: 7912381
   XRPUSDT:
     bytes: 78376004
     files: 7

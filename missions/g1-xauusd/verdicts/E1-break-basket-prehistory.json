@@ -1,0 +1,304 @@
+{
+ "name": "E1-break-basket-prehistory",
+ "mission": "g1-xauusd",
+ "strategy": "g1_break_basket",
+ "params": {
+  "members": [
+   [
+    "event",
+    {
+     "setup": "f1_orb",
+     "atr_len": 14,
+     "stop_atr": 1.5,
+     "target_r": 0.0,
+     "max_hold_bars": 0,
+     "flat_hour": 16.5,
+     "flat_tz": "America/New_York",
+     "max_trades_per_day": 1,
+     "risk_frac": 0.005,
+     "cooldown_bars": 0,
+     "breakeven_at_r": 0.0,
+     "entry_ttl": 1,
+     "max_leverage": 20.0,
+     "sess_tz": "America/New_York",
+     "sess_start": null,
+     "sess_end": null,
+     "vr_hours": 120.0,
+     "vr_lo": null,
+     "vr_hi": null,
+     "er_len": 0,
+     "er_min": null,
+     "er_max": null,
+     "bias_pd": 0,
+     "bias_pw": 0,
+     "trend_dir": 0,
+     "htf": "1h",
+     "htf_ma": 20,
+     "htf_slope": 5,
+     "htf_thr": 0.1,
+     "pos_ref": null,
+     "pos_lo": -99.0,
+     "pos_hi": 99.0,
+     "tz": "Europe/London",
+     "start_hour": 8.0,
+     "minutes": 30,
+     "trade_end_hour": 12.0,
+     "mode": "break",
+     "cross": true,
+     "break_exc_atr": 0.0,
+     "fail_bars": 6,
+     "rng_pd_min": 0.3,
+     "rng_pd_max": null,
+     "ovn_dir": 0,
+     "ovn_thr": 0.0,
+     "stop_mode": "range",
+     "stop_k_atr": 0.2
+    },
+    0.279,
+    "5m"
+   ],
+   [
+    "event",
+    {
+     "setup": "f1_round_event2",
+     "atr_len": 14,
+     "stop_atr": 2.0,
+     "target_r": 0.0,
+     "max_hold_bars": 0,
+     "flat_hour": 16.5,
+     "flat_tz": "America/New_York",
+     "max_trades_per_day": 2,
+     "risk_frac": 0.005,
+     "cooldown_bars": 0,
+     "breakeven_at_r": 0.0,
+     "entry_ttl": 1,
+     "max_leverage": 20.0,
+     "sess_tz": "America/New_York",
+     "sess_start": null,
+     "sess_end": null,
+     "vr_hours": 120.0,
+     "vr_lo": null,
+     "vr_hi": null,
+     "er_len": 0,
+     "er_min": null,
+     "er_max": null,
+     "bias_pd": 0,
+     "bias_pw": 1,
+     "trend_dir": 0,
+     "htf": "1h",
+     "htf_ma": 20,
+     "htf_slope": 5,
+     "htf_thr": 0.1,
+     "pos_ref": null,
+     "pos_lo": -99.0,
+     "pos_hi": 99.0,
+     "levels": [
+      "rn"
+     ],
+     "event": "break",
+     "dir": "with",
+     "min_exc_atr": 0.0,
+     "app_atr": 1.0,
+     "max_prior": 0,
+     "min_prior": 0,
+     "stop_mode": "atr",
+     "stop_k_atr": 0.5,
+     "sw_left": 3,
+     "sw_right": 3,
+     "eq_tol_atr": 0.3,
+     "eq_min_count": 2,
+     "confl_min": 0,
+     "confl_tol_atr": 3.0,
+     "confl_with": [
+      "pd",
+      "pw",
+      "asia"
+     ],
+     "confl_round": 0.0,
+     "step": 20.0,
+     "step_offset": 0.0
+    },
+    0.2017,
+    "15m"
+   ],
+   [
+    "event",
+    {
+     "setup": "f2_bos",
+     "atr_len": 14,
+     "stop_atr": 1.5,
+     "target_r": 4.0,
+     "max_hold_bars": 0,
+     "flat_hour": 16.5,
+     "flat_tz": "America/New_York",
+     "max_trades_per_day": 0,
+     "risk_frac": 0.005,
+     "cooldown_bars": 0,
+     "breakeven_at_r": 0.0,
+     "entry_ttl": 1,
+     "max_leverage": 20.0,
+     "kind": "bos",
+     "entry": "market",
+     "left": 5,
+     "right": 5,
+     "stop_mode": "swing",
+     "max_stop_atr": 4.0,
+     "sig_session": null,
+     "bias": "1h",
+     "bias_ma": 20,
+     "bias_slope": 5,
+     "bias_thr": 0.1,
+     "struct": null,
+     "struct_n": 3,
+     "vol_lo": 0.0,
+     "vol_hi": 1.0,
+     "stop_buf_atr": 0.1
+    },
+    0.1627,
+    "15m"
+   ],
+   [
+    "f3_break",
+    {
+     "ref": "prevday",
+     "comp": "lowvol",
+     "cthr": 0.3,
+     "dirmode": 1,
+     "tl": 240,
+     "e0": 27.0,
+     "e1": 30.0,
+     "exit_h": 40.0,
+     "hold_days": 1,
+     "a0": 20.0,
+     "a1": 27.0,
+     "side": 0,
+     "lag": 1,
+     "ann_vol": 0.1,
+     "sizing": "trail",
+     "resize": 0.0
+    },
+    0.3565,
+    "1h"
+   ]
+  ]
+ },
+ "symbols": [
+  "XAUUSD"
+ ],
+ "freq": "15m",
+ "config_hash": "412b49744bae62e9",
+ "standard_version": "1.1.1",
+ "gates": {
+  "G1": {
+   "gate": "G1",
+   "status": "pass",
+   "metrics": {
+    "causal": true,
+    "deterministic": true,
+    "placebo_mean_sr": -3.144044287832002,
+    "placebo_max_sr": -1.5289092903731132,
+    "timing_p": 0.047619047619047616,
+    "tripwire": false
+   },
+   "notes": []
+  },
+  "G2": {
+   "gate": "G2",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_1x": 7.991673365441501e-05,
+    "mean_ret_1.5x": 4.9762874187893876e-05,
+    "mean_ret_2x": 2.147810432206251e-05,
+    "mean_ret_optimistic": 7.991673365441501e-05,
+    "breakeven_cost_mult": 2.3675326503623504
+   },
+   "notes": []
+  },
+  "G3": {
+   "gate": "G3",
+   "status": "pass",
+   "metrics": {
+    "window_days": 2446,
+    "sharpe_annual_raw": 0.6408778268806676,
+    "average_exposure": 0.01028658340854443,
+    "sharpe_annual_timing_only": 0.617245319790312,
+    "static_return_annual": 0.0007948323051101611,
+    "timing_return_annual": 0.020759816911156595,
+    "sharpe_se_annual": 0.2797498859142386,
+    "confirmation_looks_charged": 8.0,
+    "deflated_sharpe": 0.6972477075578469,
+    "psr_vs_zero": 0.972824492415908,
+    "trimmed_sharpe_positive": false
+   },
+   "notes": [
+    "profit depends on the best 1% of days"
+   ]
+  },
+  "G4": {
+   "gate": "G4",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "selection used discovery data only; the confirmation window is the out-of-sample test"
+   ]
+  },
+  "G5": {
+   "gate": "G5",
+   "status": "pass",
+   "metrics": {
+    "mean_ret_delay": 6.79737969411078e-05,
+    "mean_ret_slippage": 7.017524541875823e-05,
+    "mean_ret_missed_trades": 8.035445202187426e-05,
+    "fails": 0
+   },
+   "notes": []
+  },
+  "G6": {
+   "gate": "G6",
+   "status": "n/a",
+   "metrics": {},
+   "notes": [
+    "lockbox not opened"
+   ]
+  }
+ },
+ "stats": {
+  "holdout": true,
+  "n_days": 2446,
+  "n_trades": 1864,
+  "ppy": 269.7138412772951,
+  "sr_ann": 0.6408778268806676,
+  "sr_full_dev": 0.25300009117090916,
+  "mean_ret": 7.991673365441501e-05,
+  "g1_ok": true,
+  "placebo_mean_sr": -3.144044287832002,
+  "timing_p": 0.047619047619047616,
+  "g2_ok": true,
+  "breakeven_cost_mult": 2.3675326503623504,
+  "thin": false,
+  "dsr": 0.6972477075578469,
+  "psr0": 0.972824492415908,
+  "trim_ok": false,
+  "n_used": 8.0,
+  "avg_exposure": 0.01028658340854443,
+  "sr_resid": 0.617245319790312,
+  "sr_se_ann": 0.2797498859142386,
+  "has_grid": false,
+  "pbo": null,
+  "median_oos_sr": 0.617245319790312,
+  "g5_fails": 0,
+  "n_selections": 8.0,
+  "selection_bias_sr": 0.46806459757885893,
+  "shrunk_sr": 0.14918072221145312
+ },
+ "verdict": {
+  "label": "PARK",
+  "grade": "F",
+  "planning_sharpe": 0.10442650554801718,
+  "reasons": [
+   "downgraded: profit depends on a handful of best days",
+   "evidence too weak after downgrades"
+  ]
+ },
+ "created": "2026-11-11T00:49:32Z"
+}

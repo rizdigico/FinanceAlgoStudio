@@ -27,8 +27,18 @@ Candidate mechanisms, each to be tested and not assumed: stop and liquidity clus
   confirmation look, decided by the orchestrating session)
 
 ## Log
-Dated notes: what was tried, what was learned, what was abandoned and why.
+- 2026-11-10: Research survey, statistical atlas, market-structure toolkit and US release
+  calendar built. Families F1 (levels, 372 configurations), F2 (structure, 365), F3 (trend
+  and volatility, 260), F4 (calendar and cross-asset, 283) and F5 (machine learning, 112)
+  run on discovery data. No family nominated anything.
+- 2026-11-10: Confirmation look 1, basket E1: net Sharpe 0.45 on 2022-01 to 2024-06, Reject.
+  Look 2, E2: 0.63, Reject.
+- 2026-11-11: Gold 2003-2014 downloaded; pre-history window declared (judged from 2006).
+  Look 3, E1 on 2006-2014: 0.64, Park. Look 4, E2 on 2006-2014: -0.22, Reject.
+  Member breakdown and the London-morning pair are in `candidates/REPLICATION-2006-2014.md`.
 
 ## Outcome
-Verdicts are written to `verdicts/` by the gauntlet. Summarise here when the mission closes,
-including what did NOT work.
+Open. Four of eight looks used; lockbox unopened. No candidate has been accepted. The most
+persistent finding is a modest London-morning break-continuation effect (Sharpe about 0.7
+across 2006 to mid-2024 for the pair of rules that held up), which is not validated: see the
+replication note for why.
