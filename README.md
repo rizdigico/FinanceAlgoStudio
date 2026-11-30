@@ -1,6 +1,6 @@
-# RizAlgoStudio
+# FinanceAlgoStudio
 
-A CPU-only quant research lab. It produces validated multi-strategy portfolios sized for
+A finance CPU/GPU-only quant research lab. It produces validated multi-strategy portfolios sized for
 prop-firm evaluations.
 
 | Part | Where | What it does |
